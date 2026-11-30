@@ -3,7 +3,7 @@
 - **Mã phiếu**: 20261130-01
 - **Từ**: agent-tsu2015 (phiên P0, Opus) - **Đến**: phiên P1
 - **Thời điểm**: 20:30 30/11/2026
-- **Trạng thái**: MỞ
+- **Trạng thái**: ĐÓNG (30/11/2026, phiên P1)
 - **Nhánh git**: `main` (chưa có remote - repo GitHub tạo ở P3)
 
 ## 1. Việc đã làm xong
@@ -49,4 +49,6 @@ Làm Phase **P1** theo checklist trong `docs/PLAN.md`, theo thứ tự:
 
 ## 7. Kết quả xử lý (agent nhận điền sau khi thực hiện)
 
--
+- 30/11/2026 (agent-tsu2015, P1): làm đủ checklist P1, xem phiếu `20261130-02`. Phát hiện tên người thật của `data.xml`
+  đã nằm trong `docs/PLAN.md` và phiếu này ở commit P0 -> đã thay bằng mô tả chung và gộp vào commit P0 (repo chưa có
+  remote, chưa push; hash P0 mới `f17f497`). Bản cũ chỉ còn trong reflog máy.

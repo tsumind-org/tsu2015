@@ -39,7 +39,7 @@ xuất tại repo `tsudev-standards` theo `.standards/docs/SYNC.md` mục 1.
 
 - **Sản phẩm**: **Tsu 2015** - bảo tàng số các website đồ án thời sinh viên năm 2015 của TsuMIND (Cáp treo Núi Cấm,
   Kỷ niệm 20/11, Núi Cấm THK5), giữ diện mạo 2015, nền tảng 2026.
-- **Loại**: website (hình trạng A). **Stack**: Astro 5 + TypeScript, islands TS thuần, Cloudflare Workers (static
+- **Loại**: website (hình trạng A). **Stack**: Astro 7 + TypeScript (ADR-0002), islands TS thuần, Cloudflare Workers (static
   assets + Hono) + D1 + Durable Objects + R2 + Turnstile + Access, Pagefind. Lý do: `docs/adr/ADR-0001-kien-truc-tsu2015.md`.
 - **Tên miền**: `https://2015.tsumind.com` (staging `2015-staging.tsumind.com` sau Access). **Repo**: `tsumind-org/tsu2015` (Public).
 - **Kế hoạch theo Phase**: `docs/PLAN.md` - MỘT Phase mỗi ngữ cảnh, xong thì bàn giao và DỪNG.

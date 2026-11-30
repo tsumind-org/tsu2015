@@ -56,18 +56,31 @@
 src/ public/` = 0 kết quả ngoài trích dẫn nguồn hợp lệ; ảnh gốc ở `src/assets/goc/` đã xoá EXIF; `npm run check` xanh.
 **Mô hình**: Sonnet
 
-- [ ] Khởi tạo Astro 5 + TypeScript strict tối thiểu (chỉ để có `astro check` + content collections; layout làm ở P2)
-- [ ] Script `scripts/trich-noi-dung.ts` (chạy 1 lần): đọc `legacy/goc/**/*.html` (UTF-8, CRLF) -> Markdown sạch (bỏ
+- [x] Khởi tạo Astro 5 + TypeScript strict tối thiểu (chỉ để có `astro check` + content collections; layout làm ở P2)
+- [x] Script `scripts/trich-noi-dung.ts` (chạy 1 lần): đọc `legacy/goc/**/*.html` (UTF-8, CRLF) -> Markdown sạch (bỏ
       `<font>`, `<marquee>`, script quảng cáo) + frontmatter `site`, `slug`, `title`, `order`, `anh[]`, `nguon[]`
-- [ ] Schema `src/content.config.ts`: collection `trang` (3 site: `nui-cam`, `20-11`, `thk5`), collection `hieu-ung`
+- [x] Schema `src/content.config.ts`: collection `trang` (3 site: `nui-cam`, `20-11`, `thk5`), collection `hieu-ung`
       (sao rơi, hoa rơi, đồng hồ số, logo, banner - thông số trích từ `CODE SAO RƠI.txt` + `data.xml`), quan hệ
       `reference()` chặt giữa trang <-> ảnh <-> menu để link gãy là lỗi build
-- [ ] Pháp lý (Q4/Q6): gỡ quảng cáo/nhúng ngoài; bài AGO -> trích <= 2 câu + link nguồn; nhạc -> link nguồn chính thức;
+- [x] Pháp lý (Q4/Q6): gỡ quảng cáo/nhúng ngoài; bài AGO -> trích <= 2 câu + link nguồn; nhạc -> link nguồn chính thức;
       gỡ tên người ở banner; ảnh tải từ web khác: ghi nguồn hoặc thay ảnh tự chụp/ảnh giấy phép mở (ghi vào CONTENT_MAP)
-- [ ] Phông Thư pháp Công Thủy: kiểm giấy phép (vectordep.vn). Không chứng minh được quyền dùng web -> thay phông mở
+- [x] Phông Thư pháp Công Thủy: kiểm giấy phép (vectordep.vn). Không chứng minh được quyền dùng web -> thay phông mở
       hỗ trợ tiếng Việt (ghi quyết định vào ADR-0002); được dùng -> subset + WOFF2 tự host
-- [ ] Ảnh: sao `legacy/goc` -> `src/assets/goc/<site>/` tên kebab-case không dấu, `exiftool -all=`, giữ bản tỉ lệ gốc
-- [ ] Cổng kiểm + `astro check`; cập nhật STATE; commit; phiếu bàn giao P1
+- [x] Ảnh: sao `legacy/goc` -> `src/assets/goc/<site>/` tên kebab-case không dấu, `exiftool -all=`, giữ bản tỉ lệ gốc
+- [x] Cổng kiểm + `astro check`; cập nhật STATE; commit; phiếu bàn giao P1
+
+**Kết quả P1 (30/11/2026)** - lệch so với kế hoạch, lý do ở ADR-0002:
+- Astro **7.4.13** thay Astro 5 (Astro 5.x có lỗ hổng critical/high, bản vá chỉ ở 7.x).
+- `trich-noi-dung.ts` (parse5) ghi bản NHÁP vào `.cache/trich/` (gitignore) vì nháp còn nguyên văn bên thứ ba + dữ liệu
+  cá nhân; `src/content/trang/**` là bản biên tập pháp lý từ nháp. Trường đường dẫn tên `duongDan` (glob loader lấy
+  `slug` làm id).
+- Collection: `trang`, `site`, `anh-goc` (kiểm kê 100% ảnh 2015), `anh-mo` (15 ảnh Wikimedia Commons có giấy phép),
+  `hieu-ung` (12 `.swf` + Flash nhúng ngoài + marquee). Astro không làm build thất bại khi `reference()` gãy -> thêm cổng
+  `scripts/kiem-noi-dung.ts` (trong `npm run check`).
+- Ảnh: KHÔNG ảnh 2015 nào vào repo (không chứng minh được quyền); ảnh Núi Cấm thay bằng ảnh mở ở `src/assets/goc/nui-cam/`,
+  20/11 chờ minh hoạ SVG ở P2. EXIF xoá bằng `scripts/xoa-exif.ts` (không cần exiftool).
+- Phông: Dancing Script (OFL-1.1) thay Thư pháp Công Thủy (không có giấy phép web).
+
 
 ## Phase P2 - Khung giao diện 2015 + 3 site + trang cổng
 

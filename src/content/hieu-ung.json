@@ -1,0 +1,114 @@
+[
+  {
+    "id": "sao-roi",
+    "ten": "Sao rơi",
+    "tepGoc": ["Code Sao/SAO RƠI.swf", "Code Sao/SAO RƠI.fla", "Code Sao/CODE SAO RƠI.txt", "data/SaoRoi.swf", "data/SaoRoi.fla", "data/Sao.swf", "data/Sao.fla", "data/Untitled-1.swf", "data/Untitled-2.fla"],
+    "quyetDinh": "thay",
+    "lyDo": "Hiệu ứng tự viết bằng ActionScript 2 (mã còn trong CODE SAO RƠI.txt). Sao.swf và Untitled-1.swf là bản thử cùng mã kèm chữ phông Thư pháp Công Thủy (không rõ quyền web - ADR-0002).",
+    "thayBang": "canvas",
+    "trang": [],
+    "trungBay": true,
+    "thongSo": { "soLuong": 100, "tiLeMin": 10, "tiLeMax": 69, "tocDoMin": 1, "tocDoMax": 4, "chuKyTaoMs": 100, "nguon": "CODE SAO RƠI.txt: random(60)+10; Math.random()*3+1; setInterval 100" }
+  },
+  {
+    "id": "sao-goc-noi",
+    "ten": "Ô sao lấp lánh góc phải dưới",
+    "tepGoc": ["data/Sao1.swf", "data/Sao1.fla"],
+    "quyetDinh": "thay",
+    "lyDo": "Ô nổi cố định góc phải dưới (148x91) có nút Ẩn/Mở; bản 2015 bấm vào dẫn sang website doanh nghiệp bên thứ ba - bản mới dẫn về trang cổng Tsu 2015.",
+    "thayBang": "canvas",
+    "trang": ["nui-cam/trang-chu", "nui-cam/gioi-thieu", "nui-cam/ho-tro", "nui-cam/tin-tuc"],
+    "thongSo": { "rong": 148, "cao": 91, "viTri": "co-dinh-phai-duoi", "nutAn": "Ẩn liên kết đến trang chính" }
+  },
+  {
+    "id": "logo-thk5",
+    "ten": "Ô chữ động THK5",
+    "tepGoc": ["data/THK5.swf", "data/THK5.fla"],
+    "quyetDinh": "thay",
+    "lyDo": "Ô 250x90 nền đen cạnh menu. Chữ dùng phông thương mại (Jokerman, Milano LET) và Thư pháp Công Thủy - dựng lại bằng phông mở (ADR-0002). Khung hình xuất ở P4.",
+    "thayBang": "css",
+    "trang": ["nui-cam/trang-chu", "nui-cam/gioi-thieu", "nui-cam/ho-tro", "nui-cam/tin-tuc"],
+    "thongSo": { "rong": 250, "cao": 90, "nen": "#000000" }
+  },
+  {
+    "id": "cac-thanh-vien",
+    "ten": "Khung chữ Các thành viên",
+    "tepGoc": ["data/CacTV.swf", "data/CacTV.fla"],
+    "quyetDinh": "thay",
+    "lyDo": "Khung chữ trên trang Hỗ trợ giới thiệu thành viên nhóm. Không đưa tên thật (PLAN Q5) - bản mới chỉ ghi TsuMIND; P4 xem khung hình để giữ bố cục, không chép chữ.",
+    "thayBang": "css",
+    "trang": ["nui-cam/ho-tro"],
+    "thongSo": { "rong": 300 }
+  },
+  {
+    "id": "hoa-roi-theo-chuot",
+    "ten": "Di chuột hoa rơi",
+    "tepGoc": ["data/DI CHUỘT HOA RƠI.swf", "data/DI CHUỘT HOA RƠI.fla"],
+    "quyetDinh": "thay",
+    "lyDo": "Hiệu ứng tự làm, không trang nào nhúng ở 2015 - làm lại để trưng bày; tắt khi prefers-reduced-motion.",
+    "thayBang": "canvas",
+    "trang": [],
+    "trungBay": true
+  },
+  {
+    "id": "dong-ho-so",
+    "ten": "Đồng hồ số",
+    "tepGoc": ["data/DongHoSo.swf", "data/DongHoSo.fla"],
+    "quyetDinh": "thay",
+    "lyDo": "Đồng hồ tự viết (getDay/getHours..., tên thứ tiếng Việt), phông Copperplate Gothic thương mại - làm lại bằng TypeScript + phông mở.",
+    "thayBang": "css",
+    "trang": [],
+    "trungBay": true,
+    "thongSo": { "dinhDang": "Thứ <thứ>, ngày/tháng/năm giờ:phút:giây", "capNhatMs": 1000 }
+  },
+  {
+    "id": "logo-dong",
+    "ten": "Logo động",
+    "tepGoc": ["data/LOGO1.swf", "data/LOGO1.fla"],
+    "quyetDinh": "thay",
+    "lyDo": "Nhúng ảnh chụp có ghi nhiếp ảnh gia khác (siêu dữ liệu PhuongPhoto) - dựng lại bằng ảnh mở (anh-mo) + chuyển động CSS.",
+    "thayBang": "css",
+    "trang": [],
+    "trungBay": true
+  },
+  {
+    "id": "logo-banner",
+    "ten": "Banner logo",
+    "tepGoc": ["data/LOGOBanner.swf", "data/LOGOBanner.fla"],
+    "quyetDinh": "thay",
+    "lyDo": "Nhúng ảnh chụp của nhiếp ảnh gia khác (siêu dữ liệu PhuongPhoto) - dựng lại bằng ảnh mở + CSS.",
+    "thayBang": "css",
+    "trang": [],
+    "trungBay": true
+  },
+  {
+    "id": "banner-trinh-chieu",
+    "ten": "Banner trình chiếu",
+    "tepGoc": ["banner_images/banner.swf", "banner_images/swfobject.js", "data.xml"],
+    "quyetDinh": "thay",
+    "lyDo": "Bộ banner Flash tải sẵn (mã + ảnh mẫu của bên thứ ba), không trang nào gọi; data.xml chứa tên người (gỡ theo Q6). Chỉ giữ thông số hành vi, dùng ảnh mở.",
+    "thayBang": "canvas",
+    "trang": [],
+    "trungBay": true,
+    "thongSo": { "rong": 816, "cao": 220, "kieuChuyenCanh": 5, "treCoDinhGiay": 2, "trePerTuGiay": 0.5, "tocDoChuyenCanh": 8, "mo": true, "ngauNhien": true, "dongHoDem": true, "nutSo": true, "tuChay": true, "coChu": 14 }
+  },
+  {
+    "id": "hoa-sen-nhung-ngoai",
+    "ten": "Cột Flash hoa sen nhúng ngoài",
+    "tepGoc": ["hoasen1.swf (nhúng từ website bên thứ ba, xem docs/CONTENT_MAP.md)"],
+    "quyetDinh": "go",
+    "lyDo": "Flash của website khác nhúng trực tiếp làm cột quảng cáo trái - nội dung bên thứ ba (Q4), Flash ngừng hỗ trợ.",
+    "thayBang": "khong",
+    "trang": []
+  },
+  {
+    "id": "chu-chay",
+    "ten": "Chữ chạy và ảnh chạy (marquee)",
+    "tepGoc": ["<marquee> trong TrangChu/GioiThieu/HoTro/TinTuc.html và Su-KTlan2/*.html"],
+    "quyetDinh": "thay",
+    "lyDo": "Thẻ <marquee> đã lỗi thời - làm lại bằng CSS animation, dừng khi rê chuột/focus, tắt khi prefers-reduced-motion.",
+    "thayBang": "css",
+    "trang": ["nui-cam/trang-chu", "nui-cam/gioi-thieu", "nui-cam/ho-tro", "nui-cam/tin-tuc", "20-11/trang-chu", "20-11/loi-tri-an", "20-11/y-nghia"],
+    "thongSo": { "tocDoGoc": 6, "kieuBanner": "alternate", "dungKhiRe": true }
+  }
+]

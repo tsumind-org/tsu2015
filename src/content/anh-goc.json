@@ -1,0 +1,732 @@
+[
+  {
+    "id": "20-11-015",
+    "site": "20-11",
+    "tepGoc": "Su-KTlan2/bai kt/anh dong/015.gif",
+    "rong": 50,
+    "cao": 50,
+    "quyetDinh": "thay",
+    "lyDo": "Ảnh 2015 lấy từ web khác, không rõ tác giả/giấy phép (kích thước thumbnail tìm kiếm ảnh hoặc ảnh của trang du lịch) - chưa có ảnh mở phù hợp, thay minh hoạ tự làm.",
+    "thayTuLam": "hoa-svg-css-p4",
+    "alt": "Hoa trang trí"
+  },
+  {
+    "id": "20-11-nhac",
+    "site": "20-11",
+    "tepGoc": "Su-KTlan2/bai kt/anh dong/nhac.gif",
+    "rong": 450,
+    "cao": 50,
+    "quyetDinh": "thay",
+    "lyDo": "Ảnh 2015 lấy từ web khác, không rõ tác giả/giấy phép (kích thước thumbnail tìm kiếm ảnh hoặc ảnh của trang du lịch) - chưa có ảnh mở phù hợp, thay minh hoạ tự làm.",
+    "thayTuLam": "not-nhac-css-p4",
+    "alt": "Biểu tượng nốt nhạc"
+  },
+  {
+    "id": "20-11-anh-nen-1",
+    "site": "20-11",
+    "tepGoc": "Su-KTlan2/bai kt/hinh/anh nen 1.jpg",
+    "rong": 284,
+    "cao": 177,
+    "quyetDinh": "go",
+    "lyDo": "Ảnh web trong thư mục bài kiểm tra nhưng không trang nào dùng."
+  },
+  {
+    "id": "20-11-anh-nen",
+    "site": "20-11",
+    "tepGoc": "Su-KTlan2/bai kt/hinh/anh nen.jpg",
+    "rong": 284,
+    "cao": 177,
+    "quyetDinh": "go",
+    "lyDo": "Ảnh web trong thư mục bài kiểm tra nhưng không trang nào dùng."
+  },
+  {
+    "id": "20-11-anh-tri-an-2",
+    "site": "20-11",
+    "tepGoc": "Su-KTlan2/bai kt/hinh/anh tri an 2.jpg",
+    "rong": 288,
+    "cao": 156,
+    "quyetDinh": "go",
+    "lyDo": "Ảnh web trong thư mục bài kiểm tra nhưng không trang nào dùng."
+  },
+  {
+    "id": "20-11-anh-tri-an-3",
+    "site": "20-11",
+    "tepGoc": "Su-KTlan2/bai kt/hinh/anh tri an 3.jpg",
+    "rong": 358,
+    "cao": 496,
+    "quyetDinh": "thay",
+    "lyDo": "Ảnh 2015 lấy từ web khác, không rõ tác giả/giấy phép (kích thước thumbnail tìm kiếm ảnh hoặc ảnh của trang du lịch) - chưa có ảnh mở phù hợp, thay minh hoạ tự làm.",
+    "thayTuLam": "minh-hoa-svg-20-11-p2",
+    "alt": "Minh hoạ tri ân thầy cô"
+  },
+  {
+    "id": "20-11-anh-tri-an-4",
+    "site": "20-11",
+    "tepGoc": "Su-KTlan2/bai kt/hinh/anh tri an 4.jpg",
+    "rong": 849,
+    "cao": 1163,
+    "quyetDinh": "thay",
+    "lyDo": "Ảnh 2015 lấy từ web khác, không rõ tác giả/giấy phép (kích thước thumbnail tìm kiếm ảnh hoặc ảnh của trang du lịch) - chưa có ảnh mở phù hợp, thay minh hoạ tự làm.",
+    "thayTuLam": "minh-hoa-svg-20-11-p2",
+    "alt": "Minh hoạ tri ân thầy cô"
+  },
+  {
+    "id": "20-11-anh-tri-an",
+    "site": "20-11",
+    "tepGoc": "Su-KTlan2/bai kt/hinh/anh tri an.jpg",
+    "rong": 259,
+    "cao": 194,
+    "quyetDinh": "thay",
+    "lyDo": "Ảnh 2015 lấy từ web khác, không rõ tác giả/giấy phép (kích thước thumbnail tìm kiếm ảnh hoặc ảnh của trang du lịch) - chưa có ảnh mở phù hợp, thay minh hoạ tự làm.",
+    "thayTuLam": "minh-hoa-svg-20-11-p2",
+    "alt": "Minh hoạ tri ân thầy cô"
+  },
+  {
+    "id": "20-11-anh",
+    "site": "20-11",
+    "tepGoc": "Su-KTlan2/bai kt/hinh/anh.jpg",
+    "rong": 194,
+    "cao": 259,
+    "quyetDinh": "thay",
+    "lyDo": "Ảnh 2015 lấy từ web khác, không rõ tác giả/giấy phép (kích thước thumbnail tìm kiếm ảnh hoặc ảnh của trang du lịch) - chưa có ảnh mở phù hợp, thay minh hoạ tự làm.",
+    "thayTuLam": "minh-hoa-svg-20-11-p2",
+    "alt": "Minh hoạ tri ân thầy cô"
+  },
+  {
+    "id": "20-11-hinh-nen-2",
+    "site": "20-11",
+    "tepGoc": "Su-KTlan2/bai kt/hinh/hinh nen 2.jpg",
+    "rong": 318,
+    "cao": 159,
+    "quyetDinh": "go",
+    "lyDo": "Ảnh web trong thư mục bài kiểm tra nhưng không trang nào dùng."
+  },
+  {
+    "id": "20-11-images",
+    "site": "20-11",
+    "tepGoc": "Su-KTlan2/bai kt/hinh/images.jpg",
+    "rong": 260,
+    "cao": 194,
+    "quyetDinh": "thay",
+    "lyDo": "Ảnh 2015 lấy từ web khác, không rõ tác giả/giấy phép (kích thước thumbnail tìm kiếm ảnh hoặc ảnh của trang du lịch) - chưa có ảnh mở phù hợp, thay minh hoạ tự làm.",
+    "thayTuLam": "minh-hoa-svg-20-11-p2",
+    "alt": "Banner ngày Nhà giáo Việt Nam 20/11"
+  },
+  {
+    "id": "20-11-loi-tri-an",
+    "site": "20-11",
+    "tepGoc": "Su-KTlan2/bai kt/hinh/loi tri an.jpg",
+    "rong": 500,
+    "cao": 362,
+    "quyetDinh": "thay",
+    "lyDo": "Ảnh 2015 lấy từ web khác, không rõ tác giả/giấy phép (kích thước thumbnail tìm kiếm ảnh hoặc ảnh của trang du lịch) - chưa có ảnh mở phù hợp, thay minh hoạ tự làm.",
+    "thayTuLam": "minh-hoa-svg-20-11-p2",
+    "alt": "Minh hoạ lời tri ân"
+  },
+  {
+    "id": "20-11-nen22",
+    "site": "20-11",
+    "tepGoc": "Su-KTlan2/bai kt/hinh/nen22.jpg",
+    "rong": 570,
+    "cao": 575,
+    "quyetDinh": "go",
+    "lyDo": "Ảnh web trong thư mục bài kiểm tra nhưng không trang nào dùng."
+  },
+  {
+    "id": "20-11-net-but",
+    "site": "20-11",
+    "tepGoc": "Su-KTlan2/bai kt/hinh/net but.jpg",
+    "rong": 1026,
+    "cao": 767,
+    "quyetDinh": "thay",
+    "lyDo": "Ảnh 2015 lấy từ web khác, không rõ tác giả/giấy phép (kích thước thumbnail tìm kiếm ảnh hoặc ảnh của trang du lịch) - chưa có ảnh mở phù hợp, thay minh hoạ tự làm.",
+    "thayTuLam": "minh-hoa-svg-20-11-p2",
+    "alt": "Minh hoạ nét bút"
+  },
+  {
+    "id": "20-11-nhu-loi-tri-an",
+    "site": "20-11",
+    "tepGoc": "Su-KTlan2/bai kt/hinh/nhu loi tri an.jpg",
+    "rong": 639,
+    "cao": 511,
+    "quyetDinh": "thay",
+    "lyDo": "Ảnh 2015 lấy từ web khác, không rõ tác giả/giấy phép (kích thước thumbnail tìm kiếm ảnh hoặc ảnh của trang du lịch) - chưa có ảnh mở phù hợp, thay minh hoạ tự làm.",
+    "thayTuLam": "minh-hoa-svg-20-11-p2",
+    "alt": "Minh hoạ lời tri ân"
+  },
+  {
+    "id": "20-11-on-thay-khac-ghi",
+    "site": "20-11",
+    "tepGoc": "Su-KTlan2/bai kt/hinh/on thay khac ghi.jpg",
+    "rong": 400,
+    "cao": 640,
+    "quyetDinh": "thay",
+    "lyDo": "Ảnh 2015 lấy từ web khác, không rõ tác giả/giấy phép (kích thước thumbnail tìm kiếm ảnh hoặc ảnh của trang du lịch) - chưa có ảnh mở phù hợp, thay minh hoạ tự làm.",
+    "thayTuLam": "minh-hoa-svg-20-11-p2",
+    "alt": "Minh hoạ ơn thầy khắc ghi"
+  },
+  {
+    "id": "20-11-on-thay-tro-xua",
+    "site": "20-11",
+    "tepGoc": "Su-KTlan2/bai kt/hinh/on thay tro xua.jpg",
+    "rong": 250,
+    "cao": 315,
+    "quyetDinh": "thay",
+    "lyDo": "Ảnh 2015 lấy từ web khác, không rõ tác giả/giấy phép (kích thước thumbnail tìm kiếm ảnh hoặc ảnh của trang du lịch) - chưa có ảnh mở phù hợp, thay minh hoạ tự làm.",
+    "thayTuLam": "minh-hoa-svg-20-11-p2",
+    "alt": "Minh hoạ ơn thầy trò xưa"
+  },
+  {
+    "id": "20-11-on-thay",
+    "site": "20-11",
+    "tepGoc": "Su-KTlan2/bai kt/hinh/on thay.jpg",
+    "rong": 300,
+    "cao": 168,
+    "quyetDinh": "thay",
+    "lyDo": "Ảnh 2015 lấy từ web khác, không rõ tác giả/giấy phép (kích thước thumbnail tìm kiếm ảnh hoặc ảnh của trang du lịch) - chưa có ảnh mở phù hợp, thay minh hoạ tự làm.",
+    "thayTuLam": "minh-hoa-svg-20-11-p2",
+    "alt": "Minh hoạ ơn thầy"
+  },
+  {
+    "id": "20-11-tri-an-thay",
+    "site": "20-11",
+    "tepGoc": "Su-KTlan2/bai kt/hinh/tri an thay.jpg",
+    "rong": 244,
+    "cao": 206,
+    "quyetDinh": "thay",
+    "lyDo": "Ảnh 2015 lấy từ web khác, không rõ tác giả/giấy phép (kích thước thumbnail tìm kiếm ảnh hoặc ảnh của trang du lịch) - chưa có ảnh mở phù hợp, thay minh hoạ tự làm.",
+    "thayTuLam": "minh-hoa-svg-20-11-p2",
+    "alt": "Minh hoạ tri ân thầy cô"
+  },
+  {
+    "id": "20-11-tri-an",
+    "site": "20-11",
+    "tepGoc": "Su-KTlan2/bai kt/hinh/tri an.jpg",
+    "rong": 192,
+    "cao": 263,
+    "quyetDinh": "go",
+    "lyDo": "Ảnh web trong thư mục bài kiểm tra nhưng không trang nào dùng."
+  },
+  {
+    "id": "thk5-conho",
+    "site": "thk5",
+    "tepGoc": "THK5/image/ConHo.jpg",
+    "rong": 182,
+    "cao": 243,
+    "quyetDinh": "go",
+    "lyDo": "Ảnh có trong thư mục nhưng không trang nào dùng; nguồn web không rõ quyền."
+  },
+  {
+    "id": "thk5-danhthang",
+    "site": "thk5",
+    "tepGoc": "THK5/image/DanhThang.jpg",
+    "rong": 192,
+    "cao": 76,
+    "quyetDinh": "thay",
+    "lyDo": "Ảnh 2015 lấy từ web khác, không rõ tác giả/giấy phép (kích thước thumbnail tìm kiếm ảnh hoặc ảnh của trang du lịch) - thay ảnh giấy phép mở cùng chủ đề.",
+    "thayBang": "chua-phat-lon",
+    "alt": "Danh thắng chùa Phật Lớn trên núi Cấm"
+  },
+  {
+    "id": "thk5-duonglennuicam",
+    "site": "thk5",
+    "tepGoc": "THK5/image/DuongLenNuiCam.jpg",
+    "rong": 277,
+    "cao": 182,
+    "quyetDinh": "thay",
+    "lyDo": "Ảnh 2015 lấy từ web khác, không rõ tác giả/giấy phép (kích thước thumbnail tìm kiếm ảnh hoặc ảnh của trang du lịch) - thay ảnh giấy phép mở cùng chủ đề.",
+    "thayBang": "duong-len-nui-cam",
+    "alt": "Đường lên núi Cấm"
+  },
+  {
+    "id": "thk5-hinhbanner",
+    "site": "thk5",
+    "tepGoc": "THK5/image/HinhBanner.PNG",
+    "rong": 998,
+    "cao": 256,
+    "quyetDinh": "thay",
+    "lyDo": "Banner 2015 dùng nguyên ảnh + logo nhãn hiệu của doanh nghiệp du lịch (bên thứ ba) - dựng lại banner bằng ảnh mở + chữ \"Khu du lịch Núi Cấm - Kính chào Quý khách!\" bằng CSS, không logo.",
+    "thayBang": "ho-thuy-liem-nui-cam",
+    "thayTuLam": "banner-css-p2",
+    "alt": "Banner Khu du lịch Núi Cấm"
+  },
+  {
+    "id": "thk5-logo",
+    "site": "thk5",
+    "tepGoc": "THK5/image/LOGO.PNG",
+    "rong": 239,
+    "cao": 136,
+    "quyetDinh": "go",
+    "lyDo": "Logo nhãn hiệu doanh nghiệp du lịch (bên thứ ba) - không dùng nhãn hiệu người khác."
+  },
+  {
+    "id": "thk5-nuicamvedem",
+    "site": "thk5",
+    "tepGoc": "THK5/image/Nuicamvedem.jpg",
+    "rong": 800,
+    "cao": 480,
+    "quyetDinh": "thay",
+    "lyDo": "Ảnh 2015 lấy từ web khác, không rõ tác giả/giấy phép (kích thước thumbnail tìm kiếm ảnh hoặc ảnh của trang du lịch) - thay ảnh giấy phép mở cùng chủ đề.",
+    "thayBang": "nui-cam-an-giang",
+    "alt": "Khu du lịch Núi Cấm"
+  },
+  {
+    "id": "thk5-suoithanhlong",
+    "site": "thk5",
+    "tepGoc": "THK5/image/SuoiThanhLong.jpg",
+    "rong": 107,
+    "cao": 80,
+    "quyetDinh": "go",
+    "lyDo": "Ảnh có trong thư mục nhưng không trang nào dùng; nguồn web không rõ quyền."
+  },
+  {
+    "id": "thk5-toancanhnc",
+    "site": "thk5",
+    "tepGoc": "THK5/image/ToanCanhNC.jpg",
+    "rong": 306,
+    "cao": 165,
+    "quyetDinh": "thay",
+    "lyDo": "Ảnh 2015 lấy từ web khác, không rõ tác giả/giấy phép (kích thước thumbnail tìm kiếm ảnh hoặc ảnh của trang du lịch) - thay ảnh giấy phép mở cùng chủ đề.",
+    "thayBang": "cam-mountain",
+    "alt": "Toàn cảnh núi Cấm"
+  },
+  {
+    "id": "thk5-tuongdilac",
+    "site": "thk5",
+    "tepGoc": "THK5/image/TuongDiLac.jpg",
+    "rong": 800,
+    "cao": 526,
+    "quyetDinh": "thay",
+    "lyDo": "Ảnh 2015 lấy từ web khác, không rõ tác giả/giấy phép (kích thước thumbnail tìm kiếm ảnh hoặc ảnh của trang du lịch) - thay ảnh giấy phép mở cùng chủ đề.",
+    "thayBang": "tuong-phat-di-lac",
+    "alt": "Tượng Phật Di Lặc trên núi Cấm"
+  },
+  {
+    "id": "thk5-uudainuicam",
+    "site": "thk5",
+    "tepGoc": "THK5/image/UuDaiNuiCam.jpg",
+    "rong": 660,
+    "cao": 440,
+    "quyetDinh": "go",
+    "lyDo": "Ảnh minh hoạ bài báo AGO (bản quyền tòa soạn) - bài chỉ giữ trích dẫn ngắn + nguồn (Q4)."
+  },
+  {
+    "id": "nui-cam-myb-banner1",
+    "site": "nui-cam",
+    "tepGoc": "banner_images/MYB_Banner1.jpg",
+    "rong": 816,
+    "cao": 220,
+    "quyetDinh": "go",
+    "lyDo": "Ảnh mẫu đi kèm bộ banner Flash tải sẵn (quảng cáo tạp chí, bản quyền bên thứ ba); banner.swf không được trang nào nhúng."
+  },
+  {
+    "id": "nui-cam-myb-banner2",
+    "site": "nui-cam",
+    "tepGoc": "banner_images/MYB_Banner2.jpg",
+    "rong": 816,
+    "cao": 221,
+    "quyetDinh": "go",
+    "lyDo": "Ảnh mẫu đi kèm bộ banner Flash tải sẵn (quảng cáo tạp chí, bản quyền bên thứ ba); banner.swf không được trang nào nhúng."
+  },
+  {
+    "id": "nui-cam-myb-banner3",
+    "site": "nui-cam",
+    "tepGoc": "banner_images/MYB_Banner3.jpg",
+    "rong": 816,
+    "cao": 221,
+    "quyetDinh": "go",
+    "lyDo": "Ảnh mẫu đi kèm bộ banner Flash tải sẵn (quảng cáo tạp chí, bản quyền bên thứ ba); banner.swf không được trang nào nhúng."
+  },
+  {
+    "id": "nui-cam-myb-banner4",
+    "site": "nui-cam",
+    "tepGoc": "banner_images/MYB_Banner4.jpg",
+    "rong": 800,
+    "cao": 216,
+    "quyetDinh": "go",
+    "lyDo": "Ảnh mẫu đi kèm bộ banner Flash tải sẵn (quảng cáo tạp chí, bản quyền bên thứ ba); banner.swf không được trang nào nhúng."
+  },
+  {
+    "id": "nui-cam-fdsfds",
+    "site": "nui-cam",
+    "tepGoc": "data/fdsfds.jpg",
+    "rong": 800,
+    "cao": 480,
+    "quyetDinh": "go",
+    "lyDo": "Bản trùng của ảnh GioiThieu1 (ảnh web), không trang nào dùng."
+  },
+  {
+    "id": "nui-cam-banner1",
+    "site": "nui-cam",
+    "tepGoc": "image/Banner1.jpg",
+    "rong": 270,
+    "cao": 187,
+    "quyetDinh": "thay",
+    "lyDo": "Ảnh 2015 lấy từ web khác, không rõ tác giả/giấy phép (kích thước thumbnail tìm kiếm ảnh hoặc ảnh của trang du lịch) - thay ảnh giấy phép mở cùng chủ đề.",
+    "thayBang": "nui-cam-toan-canh",
+    "alt": "Ảnh banner chạy Núi Cấm"
+  },
+  {
+    "id": "nui-cam-banner2",
+    "site": "nui-cam",
+    "tepGoc": "image/Banner2.jpg",
+    "rong": 259,
+    "cao": 194,
+    "quyetDinh": "thay",
+    "lyDo": "Ảnh 2015 lấy từ web khác, không rõ tác giả/giấy phép (kích thước thumbnail tìm kiếm ảnh hoặc ảnh của trang du lịch) - thay ảnh giấy phép mở cùng chủ đề.",
+    "thayBang": "chua-van-linh",
+    "alt": "Ảnh banner chạy Núi Cấm"
+  },
+  {
+    "id": "nui-cam-banner3",
+    "site": "nui-cam",
+    "tepGoc": "image/Banner3.jpg",
+    "rong": 600,
+    "cao": 436,
+    "quyetDinh": "thay",
+    "lyDo": "Ảnh 2015 lấy từ web khác, không rõ tác giả/giấy phép (kích thước thumbnail tìm kiếm ảnh hoặc ảnh của trang du lịch) - thay ảnh giấy phép mở cùng chủ đề.",
+    "thayBang": "ho-thuy-liem-nui-cam",
+    "alt": "Ảnh banner chạy Núi Cấm"
+  },
+  {
+    "id": "nui-cam-banner4",
+    "site": "nui-cam",
+    "tepGoc": "image/Banner4.jpg",
+    "rong": 259,
+    "cao": 194,
+    "quyetDinh": "thay",
+    "lyDo": "Ảnh 2015 lấy từ web khác, không rõ tác giả/giấy phép (kích thước thumbnail tìm kiếm ảnh hoặc ảnh của trang du lịch) - thay ảnh giấy phép mở cùng chủ đề.",
+    "thayBang": "lam-vien-nui-cam",
+    "alt": "Ảnh banner chạy Núi Cấm"
+  },
+  {
+    "id": "nui-cam-banner5",
+    "site": "nui-cam",
+    "tepGoc": "image/Banner5.jpg",
+    "rong": 800,
+    "cao": 526,
+    "quyetDinh": "thay",
+    "lyDo": "Ảnh 2015 lấy từ web khác, không rõ tác giả/giấy phép (kích thước thumbnail tìm kiếm ảnh hoặc ảnh của trang du lịch) - thay ảnh giấy phép mở cùng chủ đề.",
+    "thayBang": "tuong-phat-di-lac",
+    "alt": "Ảnh banner chạy Núi Cấm"
+  },
+  {
+    "id": "nui-cam-banner6",
+    "site": "nui-cam",
+    "tepGoc": "image/Banner6.jpg",
+    "rong": 263,
+    "cao": 192,
+    "quyetDinh": "thay",
+    "lyDo": "Ảnh 2015 lấy từ web khác, không rõ tác giả/giấy phép (kích thước thumbnail tìm kiếm ảnh hoặc ảnh của trang du lịch) - thay ảnh giấy phép mở cùng chủ đề.",
+    "thayBang": "duong-len-nui-cam",
+    "alt": "Ảnh banner chạy Núi Cấm"
+  },
+  {
+    "id": "nui-cam-congvaocaptreo",
+    "site": "nui-cam",
+    "tepGoc": "image/CongVaoCapTreo.jpg",
+    "rong": 259,
+    "cao": 194,
+    "quyetDinh": "thay",
+    "lyDo": "Ảnh 2015 lấy từ web khác, không rõ tác giả/giấy phép (kích thước thumbnail tìm kiếm ảnh hoặc ảnh của trang du lịch) - thay ảnh giấy phép mở cùng chủ đề.",
+    "thayBang": "lam-vien-nui-cam",
+    "alt": "Lối vào khu du lịch Lâm Viên Núi Cấm"
+  },
+  {
+    "id": "nui-cam-dc",
+    "site": "nui-cam",
+    "tepGoc": "image/DC.png",
+    "rong": 16,
+    "cao": 16,
+    "quyetDinh": "thay",
+    "lyDo": "Biểu tượng 16px lấy từ web, đi kèm khối liên hệ có thông tin cá nhân (đã gỡ) - P2 dùng biểu tượng SVG tự vẽ nếu cần.",
+    "thayTuLam": "icon-svg-p2"
+  },
+  {
+    "id": "nui-cam-dt",
+    "site": "nui-cam",
+    "tepGoc": "image/DT.png",
+    "rong": 16,
+    "cao": 16,
+    "quyetDinh": "thay",
+    "lyDo": "Biểu tượng 16px lấy từ web, đi kèm khối liên hệ có thông tin cá nhân (đã gỡ) - P2 dùng biểu tượng SVG tự vẽ nếu cần.",
+    "thayTuLam": "icon-svg-p2"
+  },
+  {
+    "id": "nui-cam-duonglennui",
+    "site": "nui-cam",
+    "tepGoc": "image/DuongLenNui.jpg",
+    "rong": 107,
+    "cao": 80,
+    "quyetDinh": "go",
+    "lyDo": "Ảnh nhỏ 107x80 không trang nào dùng; nguồn web không rõ quyền."
+  },
+  {
+    "id": "nui-cam-email",
+    "site": "nui-cam",
+    "tepGoc": "image/Email.png",
+    "rong": 16,
+    "cao": 16,
+    "quyetDinh": "thay",
+    "lyDo": "Biểu tượng 16px lấy từ web, đi kèm khối liên hệ có thông tin cá nhân (đã gỡ) - P2 dùng biểu tượng SVG tự vẽ nếu cần.",
+    "thayTuLam": "icon-svg-p2"
+  },
+  {
+    "id": "nui-cam-gioithieu1",
+    "site": "nui-cam",
+    "tepGoc": "image/GioiThieu1.jpg",
+    "rong": 800,
+    "cao": 480,
+    "quyetDinh": "thay",
+    "lyDo": "Ảnh 2015 lấy từ web khác, không rõ tác giả/giấy phép (kích thước thumbnail tìm kiếm ảnh hoặc ảnh của trang du lịch) - thay ảnh giấy phép mở cùng chủ đề.",
+    "thayBang": "nui-cam-an-giang",
+    "alt": "Khu du lịch Núi Cấm"
+  },
+  {
+    "id": "nui-cam-gioithieu2",
+    "site": "nui-cam",
+    "tepGoc": "image/GioiThieu2.jpg",
+    "rong": 800,
+    "cao": 526,
+    "quyetDinh": "thay",
+    "lyDo": "Ảnh 2015 lấy từ web khác, không rõ tác giả/giấy phép (kích thước thumbnail tìm kiếm ảnh hoặc ảnh của trang du lịch) - thay ảnh giấy phép mở cùng chủ đề.",
+    "thayBang": "tuong-phat-di-lac",
+    "alt": "Tượng Phật Di Lặc trên núi Cấm"
+  },
+  {
+    "id": "nui-cam-logo1",
+    "site": "nui-cam",
+    "tepGoc": "image/LOGO1.jpg",
+    "rong": 210,
+    "cao": 240,
+    "quyetDinh": "go",
+    "lyDo": "Logo nhãn hiệu bên thứ ba (\"Miền Phù Sa\"), không trang nào dùng."
+  },
+  {
+    "id": "nui-cam-nd1",
+    "site": "nui-cam",
+    "tepGoc": "image/ND1.jpg",
+    "rong": 310,
+    "cao": 163,
+    "quyetDinh": "thay",
+    "lyDo": "Ảnh 2015 lấy từ web khác, không rõ tác giả/giấy phép (kích thước thumbnail tìm kiếm ảnh hoặc ảnh của trang du lịch) - thay ảnh giấy phép mở cùng chủ đề.",
+    "thayBang": "phong-canh-nui-cam",
+    "alt": "Ảnh minh hoạ cảnh núi Cấm bên bài thơ"
+  },
+  {
+    "id": "nui-cam-nd2",
+    "site": "nui-cam",
+    "tepGoc": "image/ND2.jpg",
+    "rong": 281,
+    "cao": 179,
+    "quyetDinh": "thay",
+    "lyDo": "Ảnh 2015 lấy từ web khác, không rõ tác giả/giấy phép (kích thước thumbnail tìm kiếm ảnh hoặc ảnh của trang du lịch) - thay ảnh giấy phép mở cùng chủ đề.",
+    "thayBang": "tren-dinh-nui-cam",
+    "alt": "Ảnh minh hoạ cảnh núi Cấm bên bài thơ"
+  },
+  {
+    "id": "nui-cam-nd3",
+    "site": "nui-cam",
+    "tepGoc": "image/ND3.jpg",
+    "rong": 274,
+    "cao": 184,
+    "quyetDinh": "thay",
+    "lyDo": "Ảnh 2015 lấy từ web khác, không rõ tác giả/giấy phép (kích thước thumbnail tìm kiếm ảnh hoặc ảnh của trang du lịch) - thay ảnh giấy phép mở cùng chủ đề.",
+    "thayBang": "nui-o-an-giang",
+    "alt": "Ảnh minh hoạ cảnh núi Cấm bên bài thơ"
+  },
+  {
+    "id": "nui-cam-nd4",
+    "site": "nui-cam",
+    "tepGoc": "image/ND4.jpg",
+    "rong": 500,
+    "cao": 333,
+    "quyetDinh": "thay",
+    "lyDo": "Ảnh 2015 lấy từ web khác, không rõ tác giả/giấy phép (kích thước thumbnail tìm kiếm ảnh hoặc ảnh của trang du lịch) - thay ảnh giấy phép mở cùng chủ đề.",
+    "thayBang": "that-son",
+    "alt": "Ảnh minh hoạ cảnh núi Cấm bên bài thơ"
+  },
+  {
+    "id": "nui-cam-nd5",
+    "site": "nui-cam",
+    "tepGoc": "image/ND5.jpg",
+    "rong": 184,
+    "cao": 274,
+    "quyetDinh": "thay",
+    "lyDo": "Ảnh 2015 lấy từ web khác, không rõ tác giả/giấy phép (kích thước thumbnail tìm kiếm ảnh hoặc ảnh của trang du lịch) - thay ảnh giấy phép mở cùng chủ đề.",
+    "thayBang": "vo-bo-hong",
+    "alt": "Ảnh minh hoạ cảnh núi Cấm bên bài thơ"
+  },
+  {
+    "id": "nui-cam-ndr1",
+    "site": "nui-cam",
+    "tepGoc": "image/NDR1.jpg",
+    "rong": 240,
+    "cao": 133,
+    "quyetDinh": "go",
+    "lyDo": "Banner liên kết doanh nghiệp/cổng du lịch bên thứ ba ở cột phải - gỡ (Q4); P2 thay bằng ô quảng cáo giả lập trỏ sản phẩm TsuMIND."
+  },
+  {
+    "id": "nui-cam-ndr2",
+    "site": "nui-cam",
+    "tepGoc": "image/NDR2.jpg",
+    "rong": 240,
+    "cao": 96,
+    "quyetDinh": "go",
+    "lyDo": "Banner liên kết doanh nghiệp/cổng du lịch bên thứ ba ở cột phải - gỡ (Q4); P2 thay bằng ô quảng cáo giả lập trỏ sản phẩm TsuMIND."
+  },
+  {
+    "id": "nui-cam-ndr3",
+    "site": "nui-cam",
+    "tepGoc": "image/NDR3.jpg",
+    "rong": 240,
+    "cao": 96,
+    "quyetDinh": "go",
+    "lyDo": "Banner liên kết doanh nghiệp/cổng du lịch bên thứ ba ở cột phải - gỡ (Q4); P2 thay bằng ô quảng cáo giả lập trỏ sản phẩm TsuMIND."
+  },
+  {
+    "id": "nui-cam-ndr4",
+    "site": "nui-cam",
+    "tepGoc": "image/NDR4.jpg",
+    "rong": 240,
+    "cao": 95,
+    "quyetDinh": "go",
+    "lyDo": "Banner liên kết doanh nghiệp/cổng du lịch bên thứ ba ở cột phải - gỡ (Q4); P2 thay bằng ô quảng cáo giả lập trỏ sản phẩm TsuMIND."
+  },
+  {
+    "id": "nui-cam-ndr5",
+    "site": "nui-cam",
+    "tepGoc": "image/NDR5.jpg",
+    "rong": 50,
+    "cao": 50,
+    "quyetDinh": "go",
+    "lyDo": "Biểu tượng nhỏ không trang nào dùng, nguồn không rõ."
+  },
+  {
+    "id": "nui-cam-qcl1",
+    "site": "nui-cam",
+    "tepGoc": "image/QCL1.jpg",
+    "rong": 271,
+    "cao": 186,
+    "quyetDinh": "go",
+    "lyDo": "Ảnh quảng cáo trái (không trang nào dùng; vị trí đó là Flash nhúng ngoài) - quảng cáo bên thứ ba (Q4)."
+  },
+  {
+    "id": "nui-cam-qcl2",
+    "site": "nui-cam",
+    "tepGoc": "image/QCL2.jpg",
+    "rong": 289,
+    "cao": 174,
+    "quyetDinh": "go",
+    "lyDo": "Ảnh quảng cáo trái (không trang nào dùng; vị trí đó là Flash nhúng ngoài) - quảng cáo bên thứ ba (Q4)."
+  },
+  {
+    "id": "nui-cam-qcl3",
+    "site": "nui-cam",
+    "tepGoc": "image/QCL3.jpg",
+    "rong": 300,
+    "cao": 168,
+    "quyetDinh": "go",
+    "lyDo": "Ảnh quảng cáo trái (không trang nào dùng; vị trí đó là Flash nhúng ngoài) - quảng cáo bên thứ ba (Q4)."
+  },
+  {
+    "id": "nui-cam-qcl4",
+    "site": "nui-cam",
+    "tepGoc": "image/QCL4.jpg",
+    "rong": 291,
+    "cao": 173,
+    "quyetDinh": "go",
+    "lyDo": "Ảnh quảng cáo trái (không trang nào dùng; vị trí đó là Flash nhúng ngoài) - quảng cáo bên thứ ba (Q4)."
+  },
+  {
+    "id": "nui-cam-qcl5",
+    "site": "nui-cam",
+    "tepGoc": "image/QCL5.jpg",
+    "rong": 259,
+    "cao": 194,
+    "quyetDinh": "go",
+    "lyDo": "Ảnh quảng cáo trái (không trang nào dùng; vị trí đó là Flash nhúng ngoài) - quảng cáo bên thứ ba (Q4)."
+  },
+  {
+    "id": "nui-cam-qcl6",
+    "site": "nui-cam",
+    "tepGoc": "image/QCL6.jpg",
+    "rong": 275,
+    "cao": 183,
+    "quyetDinh": "go",
+    "lyDo": "Ảnh quảng cáo trái (không trang nào dùng; vị trí đó là Flash nhúng ngoài) - quảng cáo bên thứ ba (Q4)."
+  },
+  {
+    "id": "nui-cam-qcr1",
+    "site": "nui-cam",
+    "tepGoc": "image/QCR1.jpg",
+    "rong": 274,
+    "cao": 184,
+    "quyetDinh": "go",
+    "lyDo": "Ảnh cột quảng cáo phải trỏ website thiết kế bên thứ ba (quảng cáo - Q4; tên miền ghi ở docs/CONTENT_MAP.md)."
+  },
+  {
+    "id": "nui-cam-qcr2",
+    "site": "nui-cam",
+    "tepGoc": "image/QCR2.jpg",
+    "rong": 259,
+    "cao": 194,
+    "quyetDinh": "go",
+    "lyDo": "Ảnh cột quảng cáo phải trỏ website thiết kế bên thứ ba (quảng cáo - Q4; tên miền ghi ở docs/CONTENT_MAP.md)."
+  },
+  {
+    "id": "nui-cam-qcr3",
+    "site": "nui-cam",
+    "tepGoc": "image/QCR3.jpg",
+    "rong": 259,
+    "cao": 194,
+    "quyetDinh": "go",
+    "lyDo": "Ảnh cột quảng cáo phải trỏ website thiết kế bên thứ ba (quảng cáo - Q4; tên miền ghi ở docs/CONTENT_MAP.md)."
+  },
+  {
+    "id": "nui-cam-qcr4",
+    "site": "nui-cam",
+    "tepGoc": "image/QCR4.jpg",
+    "rong": 275,
+    "cao": 183,
+    "quyetDinh": "go",
+    "lyDo": "Ảnh cột quảng cáo phải trỏ website thiết kế bên thứ ba (quảng cáo - Q4; tên miền ghi ở docs/CONTENT_MAP.md)."
+  },
+  {
+    "id": "nui-cam-qcr5",
+    "site": "nui-cam",
+    "tepGoc": "image/QCR5.jpg",
+    "rong": 259,
+    "cao": 194,
+    "quyetDinh": "go",
+    "lyDo": "Ảnh cột quảng cáo phải trỏ website thiết kế bên thứ ba (quảng cáo - Q4; tên miền ghi ở docs/CONTENT_MAP.md)."
+  },
+  {
+    "id": "nui-cam-tintuc",
+    "site": "nui-cam",
+    "tepGoc": "image/TinTuc.JPG",
+    "rong": 540,
+    "cao": 405,
+    "quyetDinh": "thay",
+    "lyDo": "Ảnh báo chí 2015 (bản quyền tòa soạn) - thay ảnh giấy phép mở cùng chủ đề.",
+    "thayBang": "ho-thuy-liem",
+    "alt": "Ảnh minh hoạ: hồ nước trên núi Cấm"
+  },
+  {
+    "id": "nui-cam-untitled-1",
+    "site": "nui-cam",
+    "tepGoc": "image/Untitled-1.gif",
+    "rong": 567,
+    "cao": 425,
+    "quyetDinh": "go",
+    "lyDo": "Bản khác của logo nhãn hiệu bên thứ ba (\"Miền Phù Sa\"), không trang nào dùng."
+  },
+  {
+    "id": "nui-cam-anhbanner1",
+    "site": "nui-cam",
+    "tepGoc": "image/AnhBanner1.jpg",
+    "quyetDinh": "thay",
+    "lyDo": "Tệp nền banner bị thiếu ngay từ bản 2015 (tham chiếu gãy) - thay nền màu bằng token CSS.",
+    "thayTuLam": "nen-mau-css-p2"
+  }
+]

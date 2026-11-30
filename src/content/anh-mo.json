@@ -1,0 +1,212 @@
+[
+  {
+    "id": "nui-cam-toan-canh",
+    "tep": "../assets/goc/nui-cam/nui-cam-toan-canh.jpg",
+    "alt": "Toàn cảnh núi Cấm nhìn từ xa, rừng xanh phủ kín sườn núi",
+    "rong": 1280,
+    "cao": 960,
+    "nguon": {
+      "ten": "Wikimedia Commons - Núi Cấm.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:N%C3%BAi_C%E1%BA%A5m.jpg",
+      "tacGia": "Bùi Thụy Đào Nguyên",
+      "giayPhep": "CC BY-SA 3.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+  },
+  {
+    "id": "chua-van-linh",
+    "tep": "../assets/goc/nui-cam/chua-van-linh.jpg",
+    "alt": "Chùa Vạn Linh trên núi Cấm với bảo tháp nhiều tầng",
+    "rong": 1280,
+    "cao": 960,
+    "nguon": {
+      "ten": "Wikimedia Commons - Chùa Vạn Linh trên núi Cấm.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Ch%C3%B9a_V%E1%BA%A1n_Linh_tr%C3%AAn_n%C3%BAi_C%E1%BA%A5m.jpg",
+      "tacGia": "Bùi Thụy Đào Nguyên",
+      "giayPhep": "CC BY-SA 3.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+  },
+  {
+    "id": "ho-thuy-liem-nui-cam",
+    "tep": "../assets/goc/nui-cam/ho-thuy-liem-nui-cam.jpg",
+    "alt": "Từ đỉnh núi Cấm nhìn xuống hồ Thủy Liêm và tượng Phật Di Lặc",
+    "rong": 1280,
+    "cao": 960,
+    "nguon": {
+      "ten": "Wikimedia Commons - Hồ Thủy Liêm núi Cấm.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:H%E1%BB%93_Th%E1%BB%A7y_Li%C3%AAm_n%C3%BAi_C%E1%BA%A5m.jpg",
+      "tacGia": "Bùi Thụy Đào Nguyên",
+      "giayPhep": "CC BY-SA 3.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+  },
+  {
+    "id": "ho-thuy-liem",
+    "tep": "../assets/goc/nui-cam/ho-thuy-liem.jpg",
+    "alt": "Mặt hồ Thủy Liêm trên núi Cấm, nơi đặt tượng Phật Di Lặc",
+    "rong": 1280,
+    "cao": 960,
+    "nguon": {
+      "ten": "Wikimedia Commons - Hồ Thủy Liêm.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:H%E1%BB%93_Th%E1%BB%A7y_Li%C3%AAm.jpg",
+      "tacGia": "Bùi Thụy Đào Nguyên",
+      "giayPhep": "CC BY-SA 3.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+  },
+  {
+    "id": "lam-vien-nui-cam",
+    "tep": "../assets/goc/nui-cam/lam-vien-nui-cam.jpg",
+    "alt": "Đường vào khu du lịch Lâm Viên Núi Cấm",
+    "rong": 1280,
+    "cao": 859,
+    "nguon": {
+      "ten": "Wikimedia Commons - Lâm viên Núi Cấm.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:L%C3%A2m_vi%C3%AAn_N%C3%BAi_C%E1%BA%A5m.jpg",
+      "tacGia": "Bùi Thụy Đào Nguyên",
+      "giayPhep": "CC BY-SA 3.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+  },
+  {
+    "id": "tuong-phat-di-lac",
+    "tep": "../assets/goc/nui-cam/tuong-phat-di-lac.jpg",
+    "alt": "Tượng Phật Di Lặc bằng đá trắng trên đỉnh núi Cấm",
+    "rong": 1280,
+    "cao": 859,
+    "nguon": {
+      "ten": "Wikimedia Commons - Tượng Phật Di Lặc (núi Cấm).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:T%C6%B0%E1%BB%A3ng_Ph%E1%BA%ADt_Di_L%E1%BA%B7c_(n%C3%BAi_C%E1%BA%A5m).jpg",
+      "tacGia": "Bùi Thụy Đào Nguyên",
+      "giayPhep": "CC BY-SA 3.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+  },
+  {
+    "id": "duong-len-nui-cam",
+    "tep": "../assets/goc/nui-cam/duong-len-nui-cam.jpg",
+    "alt": "Con đường quanh co dẫn lên núi Cấm",
+    "rong": 1280,
+    "cao": 960,
+    "nguon": {
+      "ten": "Wikimedia Commons - Đường lên núi Cấm.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:%C4%90%C6%B0%E1%BB%9Dng_l%C3%AAn_n%C3%BAi_C%E1%BA%A5m.jpg",
+      "tacGia": "Bùi Thụy Đào Nguyên",
+      "giayPhep": "CC BY-SA 3.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+  },
+  {
+    "id": "phong-canh-nui-cam",
+    "tep": "../assets/goc/nui-cam/phong-canh-nui-cam.jpg",
+    "alt": "Phong cảnh nhìn từ đỉnh núi Cấm xuống đồng bằng",
+    "rong": 1280,
+    "cao": 960,
+    "nguon": {
+      "ten": "Wikimedia Commons - Phong cảnh núi Cấm.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Phong_c%E1%BA%A3nh_n%C3%BAi_C%E1%BA%A5m.jpg",
+      "tacGia": "Thuydaonguyen",
+      "giayPhep": "CC BY-SA 3.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+  },
+  {
+    "id": "tren-dinh-nui-cam",
+    "tep": "../assets/goc/nui-cam/tren-dinh-nui-cam.jpg",
+    "alt": "Cây cối và lối đi trên đỉnh núi Cấm",
+    "rong": 1280,
+    "cao": 960,
+    "nguon": {
+      "ten": "Wikimedia Commons - Trên đỉnh núi Cấm.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Tr%C3%AAn_%C4%91%E1%BB%89nh_n%C3%BAi_C%E1%BA%A5m.jpg",
+      "tacGia": "Bùi Thụy Đào Nguyên",
+      "giayPhep": "CC BY-SA 3.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+  },
+  {
+    "id": "nui-o-an-giang",
+    "tep": "../assets/goc/nui-cam/nui-o-an-giang.jpg",
+    "alt": "Các ngọn núi vùng Bảy Núi An Giang nhìn từ núi Cấm",
+    "rong": 1280,
+    "cao": 960,
+    "nguon": {
+      "ten": "Wikimedia Commons - Núi ở An Giang.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:N%C3%BAi_%E1%BB%9F_An_Giang.jpg",
+      "tacGia": "Bùi Thụy Đào Nguyên",
+      "giayPhep": "CC BY-SA 3.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+  },
+  {
+    "id": "that-son",
+    "tep": "../assets/goc/nui-cam/that-son.jpg",
+    "alt": "Dãy Thất Sơn trùng điệp, An Giang",
+    "rong": 1280,
+    "cao": 850,
+    "nguon": {
+      "ten": "Wikimedia Commons - Thất Sơn.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Th%E1%BA%A5t_S%C6%A1n.jpg",
+      "tacGia": "Bem photography (Flickr)",
+      "giayPhep": "CC BY 2.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by/2.0"
+    }
+  },
+  {
+    "id": "vo-bo-hong",
+    "tep": "../assets/goc/nui-cam/vo-bo-hong.jpg",
+    "alt": "Vồ Bồ Hong, đỉnh cao nhất trên núi Cấm",
+    "rong": 1280,
+    "cao": 960,
+    "nguon": {
+      "ten": "Wikimedia Commons - Vồ Bồ Hong trên dỉnh núi Cấm.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:V%E1%BB%93_B%E1%BB%93_Hong_tr%C3%AAn_d%E1%BB%89nh_n%C3%BAi_C%E1%BA%A5m.jpg",
+      "tacGia": "Bùi Thụy Đào Nguyên",
+      "giayPhep": "CC BY-SA 3.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+  },
+  {
+    "id": "nui-cam-an-giang",
+    "tep": "../assets/goc/nui-cam/nui-cam-an-giang.jpg",
+    "alt": "Núi Cấm, An Giang nhìn từ chân núi",
+    "rong": 1280,
+    "cao": 854,
+    "nguon": {
+      "ten": "Wikimedia Commons - Núi Cấm An Giang Việt Nam.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:N%C3%BAi_C%E1%BA%A5m_An_Giang_Vi%E1%BB%87t_Nam.jpg",
+      "tacGia": "Tú Woody",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  {
+    "id": "chua-phat-lon",
+    "tep": "../assets/goc/nui-cam/chua-phat-lon.jpg",
+    "alt": "Toàn cảnh chùa Phật Lớn trên đỉnh núi Cấm",
+    "rong": 1280,
+    "cao": 960,
+    "nguon": {
+      "ten": "Wikimedia Commons - Chùa Phật Lớn núi Cấm.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Ch%C3%B9a_Ph%E1%BA%ADt_L%E1%BB%9Bn_n%C3%BAi_C%E1%BA%A5m.jpg",
+      "tacGia": "Bùi Thụy Đào Nguyên",
+      "giayPhep": "CC BY-SA 3.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+  },
+  {
+    "id": "cam-mountain",
+    "tep": "../assets/goc/nui-cam/cam-mountain.jpg",
+    "alt": "Núi Cấm thuộc Tịnh Biên, An Giang",
+    "rong": 1280,
+    "cao": 960,
+    "nguon": {
+      "ten": "Wikimedia Commons - Cấm mountain.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:C%E1%BA%A5m_mountain.jpg",
+      "tacGia": "TUIBAJAVE",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  }
+]

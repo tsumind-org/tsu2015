@@ -1,6 +1,6 @@
 # ADR-0001 - Kiến trúc Tsu 2015
 
-- **Trạng thái**: Chấp nhận - 30/11/2026
+- **Trạng thái**: Chấp nhận - 30/11/2026; sửa một phần bởi ADR-0002 (Astro 5 -> Astro 7 do lỗ hổng bảo mật)
 - **Bối cảnh quyết định**: chủ dự án chốt Q1-Q7 (xem `docs/PLAN.md`)
 
 ## 1. Bối cảnh
@@ -14,7 +14,7 @@ công nghệ 2026, chi phí 0 đồng, bảo mật và tốc độ ở mức cao
 
 | Lớp | Chọn | Lý do | Đã cân nhắc |
 | --- | --- | --- | --- |
-| Khung site | **Astro 5 + TypeScript strict**, xuất tĩnh | Mặc định 0 KB JS, HTML dựng sẵn lúc build -> nhanh nhất có thể; content collections + Zod + `reference()` biến link/ảnh gãy thành lỗi build ("liên kết logic chặt chẽ"); đã dùng ở `sound-db` | Next.js (mặc định `LANGUAGE_SELECTION.md`) - SSR/React runtime thừa cho site nội dung tĩnh, nặng hơn |
+| Khung site | **Astro 7 + TypeScript strict** (ban đầu Astro 5, xem ADR-0002 mục 4), xuất tĩnh | Mặc định 0 KB JS, HTML dựng sẵn lúc build -> nhanh nhất có thể; content collections + Zod + `reference()` biến link/ảnh gãy thành lỗi build ("liên kết logic chặt chẽ"); đã dùng ở `sound-db` | Next.js (mặc định `LANGUAGE_SELECTION.md`) - SSR/React runtime thừa cho site nội dung tĩnh, nặng hơn |
 | Tương tác | **Islands TypeScript thuần** (không React/Vue) | Mỗi hiệu ứng vài KB, không runtime framework | Preact islands - không cần |
 | Hiệu ứng thay Flash | **Canvas 2D + CSS animation** | Q2; GPU, 60 fps, tôn trọng reduced-motion | Ruffle - chủ dự án không chọn |
 | Phục vụ | **Cloudflare Workers + Static Assets** (một Worker cho tĩnh + API) | Miễn phí không giới hạn yêu cầu tài nguyên tĩnh, biên SIN/HKG gần VN, một nơi đặt header/CSP | Cloudflare Pages - đang hợp nhất vào Workers; Vercel - phi thương mại, xa hơn |
