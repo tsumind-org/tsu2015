@@ -1,0 +1,76 @@
+# AGENTS.md - tsu2015
+
+> **ĐỌC FILE NÀY ĐẦU TIÊN trong mọi phiên làm việc mới.**
+
+## Phần A - Quy ước chung của hệ sinh thái (KHÔNG SỬA Ở ĐÂY)
+
+Toàn bộ quy ước chung nằm trong bản sao chỉ-đọc tại
+[`.standards/AGENTS.md`](.standards/AGENTS.md). `MUST` đọc file đó trước.
+
+Bản quy ước repo này đang dùng: xem [`.standards-version`](.standards-version).
+
+| Cần gì | Đọc file nào |
+| --- | --- |
+| Điểm vào, nguyên tắc chung | `.standards/AGENTS.md` |
+| Quy trình phiên, khóa file, bàn giao | `.standards/docs/AGENT_PROTOCOL.md` |
+| Bảo mật bắt buộc | `.standards/docs/SECURITY_BASELINE.md` |
+| Quy tắc `.gitignore` | `.standards/docs/GITIGNORE_POLICY.md` |
+| Nhánh, commit, PR, phát hành | `.standards/docs/GIT_WORKFLOW.md` |
+| Đăng nhập, đăng ký, xác minh tài khoản | `.standards/docs/AUTH_AND_ACCOUNT.md` |
+| Giao diện và token | `.standards/docs/DESIGN_SYSTEM.md` |
+| Bảng bản ghi, bộ chọn số bản ghi | `.standards/docs/DATA_TABLE.md` |
+| Logo, favicon, icon ứng dụng | `.standards/docs/BRAND_ASSETS.md` |
+| tsudev.com, ảnh đại diện, trang hồ sơ | `.standards/docs/ECOSYSTEM_IDENTITY.md` |
+| Cấu trúc thư mục | `.standards/docs/PROJECT_STRUCTURE.md` |
+| Chọn ngôn ngữ, framework | `.standards/docs/LANGUAGE_SELECTION.md` |
+| Hạ tầng 0 đồng | `.standards/docs/FREE_TIER_STACK.md` |
+| Trình soạn thảo nội dung | `.standards/docs/RICH_TEXT_EDITOR.md` |
+| Tìm kiếm và lọc tiếng Việt | `.standards/docs/SEARCH_AND_FILTER.md` |
+| Kiểm thử và chất lượng mã | `.standards/docs/TESTING_QUALITY.md` |
+| Khả năng truy cập | `.standards/docs/ACCESSIBILITY.md` |
+
+`MUST NOT` sửa bất kỳ file nào trong `.standards/`. Cần đổi quy ước thì mở đề
+xuất tại repo `tsudev-standards` theo `.standards/docs/SYNC.md` mục 1.
+
+
+## Phần B - Riêng của repo này
+
+### B.1. Repo này là gì
+
+- **Sản phẩm**: **Tsu 2015** - bảo tàng số các website đồ án thời sinh viên năm 2015 của TsuMIND (Cáp treo Núi Cấm,
+  Kỷ niệm 20/11, Núi Cấm THK5), giữ diện mạo 2015, nền tảng 2026.
+- **Loại**: website (hình trạng A). **Stack**: Astro 5 + TypeScript, islands TS thuần, Cloudflare Workers (static
+  assets + Hono) + D1 + Durable Objects + R2 + Turnstile + Access, Pagefind. Lý do: `docs/adr/ADR-0001-kien-truc-tsu2015.md`.
+- **Tên miền**: `https://2015.tsumind.com` (staging `2015-staging.tsumind.com` sau Access). **Repo**: `tsumind-org/tsu2015` (Public).
+- **Kế hoạch theo Phase**: `docs/PLAN.md` - MỘT Phase mỗi ngữ cảnh, xong thì bàn giao và DỪNG.
+
+### B.2. Chạy trong 5 phút
+
+```bash
+npm ci --ignore-scripts      # từ P1
+npm run dev                  # Astro dev + wrangler (từ P5)
+npm run check && npm test    # astro check, lint, Vitest, Playwright
+./scripts/check-standards.sh
+```
+
+### B.3. Ranh giới sở hữu file
+
+| Đường dẫn | Chủ | Ghi chú |
+| --- | --- | --- |
+| `.standards/` | repo bộ quy ước | Chỉ đọc, cập nhật bằng `scripts/sync-standards.sh` |
+| `legacy/goc/` | chủ dự án | Bản gốc 2015, gitignore, chỉ đọc. KHÔNG BAO GIỜ commit (bản quyền bên thứ ba + tên người) |
+| `src/content/` | phiên P1 trở đi | Nội dung đã làm sạch pháp lý - đối chiếu `docs/CONTENT_MAP.md` |
+| còn lại | agent Phase hiện hành | Khoá theo `logs/LOCKS.md` |
+
+### B.4. Điểm lệch chuẩn đã biết
+
+- Dùng Astro thay Next.js mặc định - hợp lệ cho site nội dung tĩnh, ghi ở ADR-0001 mục 6.
+
+### B.5. Việc riêng của repo cần biết trước khi sửa
+
+- Tác giả chỉ ghi **TsuMIND**; không họ tên thật, không trường. Tên người xuất hiện trong bản gốc (`data.xml`) MUST NOT
+  vào repo.
+- Nội dung bên thứ ba (quảng cáo, nhúng ngoài, bài báo AGO, 2 bài hát) xử lý theo PLAN Q4 - KHÔNG chép lại nguyên văn.
+- Không có đăng nhập/đăng ký cho khách. Quản trị chỉ qua Cloudflare Access + Worker tự xác minh JWT.
+- Không văn bản "do AI thực hiện" trong README/giao diện/commit (quy tắc máy chủ dự án).
+- Token: chỉ nạp `set -a; . ~/.config/tsumind/<tệp>.env; set +a`, không in giá trị.

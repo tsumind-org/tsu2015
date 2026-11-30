@@ -1,0 +1,212 @@
+# KẾ HOẠCH - Tsu 2015 (bảo tàng số website đồ án thời sinh viên)
+
+> Mẫu theo `.standards/docs/AGENT_PROTOCOL.md` mục 4.2. **Một Phase mỗi ngữ cảnh**: xong Phase -> đánh `[x]` -> cập nhật
+> `logs/STATE.md` -> commit (+ push/PR khi đã có remote) -> phiếu bàn giao -> AKB -> DỪNG, báo một dòng
+> `✅ Phase <id> xong. Gõ /clear rồi "tiếp" để sang Phase <id kế>.` Kiến trúc: `docs/adr/ADR-0001-kien-truc-tsu2015.md`.
+
+- **Mục tiêu**: biến 3 website học sinh/sinh viên năm 2015 (Cáp treo Núi Cấm, Kỷ niệm 20/11, Núi Cấm THK5) thành
+  **"Tsu 2015" - bảo tàng số** tại `https://2015.tsumind.com`: giữ đúng giao diện năm 2015, chạy chính xác trên mọi
+  hệ điều hành/thiết bị, tải tức thì, bảo mật đạt mức khắt khe nhất, chi phí 0 đồng.
+- **Ràng buộc đã chốt với chủ dự án (30/11/2026)**:
+  - Q1 Định hướng: **bảo tàng số** - trang cổng phong cách 2015 dẫn vào cả 3 site gốc, khôi phục nguyên vẹn bố cục.
+  - Q2 Flash: **viết lại toàn bộ** bằng CSS/Canvas/TypeScript (không Ruffle, không tệp `.swf` trên website).
+  - Q3 Tính năng động: **sổ lưu bút + bộ đếm/người đang xem realtime**, **tìm kiếm toàn site**, **trang quản trị nội
+    dung** (sau Cloudflare Access). **KHÔNG** có đăng nhập/đăng ký cho khách (form Đăng ký 2015 chỉ trưng bày dạng ảnh/
+    bản vô hiệu, không thu dữ liệu). Định vị: *website giới thiệu cá nhân trong đồ án tốt nghiệp - dự án nổi bật thời
+    sinh viên*.
+  - Q4 Bản quyền: **tuân thủ pháp lý** - gỡ quảng cáo vietdesigner.net, Flash violet.vn, ảnh photobucket; bài báo AGO
+    chỉ giữ trích dẫn ngắn + link nguồn; 2 bài hát ("Người thầy", "An Giang ơi") thay bằng link nghe chính thức.
+  - Q5 Tác giả: chỉ ghi **TsuMIND** ("Tsu 2015 - dự án thời sinh viên của TsuMIND"), không họ tên thật/trường.
+  - Q6 Tên người thật trong `data.xml` (mục banner đầu tiên): **gỡ** khỏi nội dung; bản gốc chỉ ở `legacy/goc/` (gitignore),
+    KHÔNG BAO GIỜ commit.
+  - Q7 Tên miền **`2015.tsumind.com`** (staging `2015-staging.tsumind.com` sau Access); repo **`tsumind-org/tsu2015`
+    Public**; tên sản phẩm "Tsu 2015", slug `tsu2015`.
+  - Chi phí 0 đồng (`FREE_TIER_STACK.md`); chủ dự án cấp token qua `~/.config/tsumind/*.env`, thu hồi sau.
+- **Ngoài phạm vi**: tài khoản người dùng/đăng nhập khách, bình luận không kiểm duyệt, quảng cáo thật, theo dõi bằng
+  cookie, tải về tệp `.fla/.swf/.doc/.mp3` gốc, app di động/desktop.
+
+## Ngân sách chất lượng (áp dụng cho MỌI Phase từ P2)
+
+| Hạng mục | Ngưỡng bắt buộc (CI chặn merge) |
+| --- | --- |
+| Lighthouse (di động, 4G mô phỏng) | Performance/Accessibility/Best Practices/SEO = 100 (cho phép >= 98 Performance trên CI) |
+| Core Web Vitals | LCP < 1,2 s; CLS = 0; INP < 100 ms; TTFB < 200 ms từ biên SIN/HKG |
+| JavaScript | <= 30 KB gzip mỗi trang (islands TS thuần, không framework runtime); 0 JS ở trang chỉ đọc khi tắt hiệu ứng |
+| Ảnh | AVIF/WebP + `srcset`, có `width/height`, xoá EXIF; tổng trang đầu <= 400 KB |
+| Realtime | Cập nhật người đang xem/sổ lưu bút tới mọi tab < 300 ms (WebSocket Durable Object, gợi ý vị trí `apac`) |
+| Bảo mật | Mozilla Observatory A+, securityheaders.com A+, CSP không `unsafe-inline`/`unsafe-eval`, Trusted Types |
+| Truy cập | WCAG 2.1 AA (axe 0 lỗi), `prefers-reduced-motion` tắt mọi hiệu ứng chạy, điều khiển được bằng bàn phím |
+| Trình duyệt | Playwright: Chromium, Firefox, WebKit × máy tính 1366, máy tính bảng 768, điện thoại 360 |
+
+## Phase P0 - Khởi tạo dự án + kế hoạch
+
+**Nghiệm thu**: thư mục `~/projects/tsu2015` có git, `.standards` v10.7.1, `AGENTS.md`, `CLAUDE.md`, PLAN, ADR-0001,
+`logs/STATE.md`, `logs/LOCKS.md`, phiếu bàn giao P0; `./scripts/check-standards.sh` chạy được; commit đầu tiên.
+**Mô hình**: Opus (lập kế hoạch, kiến trúc)
+
+- [x] Khảo sát bản gốc `C:\Users\tsumind\Downloads\tsu2015` (119 tệp, 3 site, 12 `.swf`) + hỏi chủ dự án Q1-Q7
+- [x] Tạo repo máy, đồng bộ bộ quy ước, chép bản gốc vào `legacy/goc/` (gitignore)
+- [x] `docs/PLAN.md`, `docs/adr/ADR-0001-kien-truc-tsu2015.md`, `AGENTS.md`, `CLAUDE.md`, `README.md`, `logs/*`
+- [x] Cổng kiểm; cập nhật `logs/STATE.md`; commit; phiếu `logs/handover/20261130-01_*`
+
+## Phase P1 - Kiểm kê + làm sạch nội dung (content collections)
+
+**Nghiệm thu**: `docs/CONTENT_MAP.md` liệt kê 100% trang/ảnh/hiệu ứng gốc -> đích (giữ/thay/gỡ + lý do);
+`src/content/**` (Markdown + frontmatter) cho 13 trang gốc qua schema Zod; `grep -ri "khoa\|vietdesigner\|violet\|photobucket"
+src/ public/` = 0 kết quả ngoài trích dẫn nguồn hợp lệ; ảnh gốc ở `src/assets/goc/` đã xoá EXIF; `npm run check` xanh.
+**Mô hình**: Sonnet
+
+- [ ] Khởi tạo Astro 5 + TypeScript strict tối thiểu (chỉ để có `astro check` + content collections; layout làm ở P2)
+- [ ] Script `scripts/trich-noi-dung.ts` (chạy 1 lần): đọc `legacy/goc/**/*.html` (UTF-8, CRLF) -> Markdown sạch (bỏ
+      `<font>`, `<marquee>`, script quảng cáo) + frontmatter `site`, `slug`, `title`, `order`, `anh[]`, `nguon[]`
+- [ ] Schema `src/content.config.ts`: collection `trang` (3 site: `nui-cam`, `20-11`, `thk5`), collection `hieu-ung`
+      (sao rơi, hoa rơi, đồng hồ số, logo, banner - thông số trích từ `CODE SAO RƠI.txt` + `data.xml`), quan hệ
+      `reference()` chặt giữa trang <-> ảnh <-> menu để link gãy là lỗi build
+- [ ] Pháp lý (Q4/Q6): gỡ quảng cáo/nhúng ngoài; bài AGO -> trích <= 2 câu + link nguồn; nhạc -> link nguồn chính thức;
+      gỡ tên người ở banner; ảnh tải từ web khác: ghi nguồn hoặc thay ảnh tự chụp/ảnh giấy phép mở (ghi vào CONTENT_MAP)
+- [ ] Phông Thư pháp Công Thủy: kiểm giấy phép (vectordep.vn). Không chứng minh được quyền dùng web -> thay phông mở
+      hỗ trợ tiếng Việt (ghi quyết định vào ADR-0002); được dùng -> subset + WOFF2 tự host
+- [ ] Ảnh: sao `legacy/goc` -> `src/assets/goc/<site>/` tên kebab-case không dấu, `exiftool -all=`, giữ bản tỉ lệ gốc
+- [ ] Cổng kiểm + `astro check`; cập nhật STATE; commit; phiếu bàn giao P1
+
+## Phase P2 - Khung giao diện 2015 + 3 site + trang cổng
+
+**Nghiệm thu**: `npm run build` ra site tĩnh đủ 13 trang gốc + cổng + "Về đồ án" + 404; so ảnh chụp với bản gốc
+(Playwright, máy tính 1366) đúng bố cục; điện thoại 360 không cuộn ngang; html-validate 0 lỗi; axe 0 lỗi; JS 0 KB
+(chưa hiệu ứng).
+**Mô hình**: Sonnet
+
+- [ ] Token giao diện `src/styles/tokens.css` từ màu gốc (`#FFFFCC`, `#00FFFF`, `#000099`, `#0000FF`...) - cấm hard-code
+      ngoài tệp token; kiểm tương phản (`.standards/scripts/check-contrast.mjs`), chỉnh nhẹ màu chữ nếu < 4.5:1 và ghi lại
+- [ ] Component Astro: `KhungBang` (bảng 1050px -> CSS Grid co giãn), `TieuDe`, `BannerTruot`, `Menu`, `ChuChay`
+      (marquee bằng CSS animation, dừng khi rê chuột/focus), `CotQuangCao` (ô quảng cáo giả lập 2015 trỏ sản phẩm
+      tsumind, ẩn < 1000px như bản gốc), `ChanTrang` (TsuMIND, liên kết pháp lý)
+- [ ] Layout riêng cho từng site: `nui-cam` (4 trang), `20-11` (Trang chủ, Lời tri ân, Ý nghĩa, Đăng ký = bản trưng bày
+      vô hiệu, không `<form action>`), `thk5` (5 trang)
+- [ ] Trang cổng `/` phong cách 2015 (giới thiệu bảo tàng, 3 thẻ site, dòng thời gian 2015 -> 2026) + `/ve-do-an`
+      (bối cảnh đồ án, công nghệ 2015: XHTML/Dreamweaver/Flash vs 2026) + `/404`
+- [ ] Đường dẫn: `/nui-cam/gioi-thieu`... tiếng Việt không dấu; chuyển hướng 301 tên tệp gốc (`/TrangChu.html` ->
+      `/nui-cam/`) qua `_redirects`/Worker
+- [ ] Vitest (tiện ích), Playwright smoke + so ảnh, html-validate, axe; cập nhật STATE; commit; phiếu P2
+
+## Phase P3 - GitHub + CI/CD + hạ tầng Cloudflare + lần triển khai đầu
+
+**Nghiệm thu**: repo `tsumind-org/tsu2015` Public có ruleset `main` (PR + CI bắt buộc, cấm force-push), secret
+scanning + push protection + CodeQL + Dependabot bật; CI xanh; `https://2015.tsumind.com` trả 200 qua Worker static
+assets; Observatory A+; `2015-staging.tsumind.com` sau Access; `curl -I` thấy đủ header mục ADR-0001 §5.
+**Mô hình**: Opus (bảo mật, quyền, hạ tầng)
+
+- [ ] Kiểm `~/.config/tsumind/` bằng `noleak-inspect.py` (KHÔNG in giá trị); thiếu token/quyền -> ghi việc OWNER, làm
+      phần còn lại
+- [ ] Tạo repo bằng `GH_TOKEN=$(gh auth token --user tsudev-tsudev) gh repo create tsumind-org/tsu2015 --public`
+      (đọc memory `gh-shared-account-protocol` trước); bật bảo mật repo; ruleset; mô tả + topics
+- [ ] Workflow `ci.yml` (Action ghim SHA, `permissions: read`, `npm ci --ignore-scripts`): lint, `astro check`, Vitest,
+      build, Playwright 3 trình duyệt, html-validate, axe, lychee (link gãy), Lighthouse CI theo ngân sách, gitleaks
+      (binary ghim sha256), OSV-Scanner, `check-standards.sh`; `codeql.yml`; `dependabot.yml`
+- [ ] `wrangler.jsonc`: Worker `tsu2015` + static assets, `compatibility_date` ghim, route custom domain
+      `2015.tsumind.com`, `observability` bật; header bảo mật + CSP băm (hash) do build sinh (`scripts/sinh-csp.ts`)
+- [ ] Workflow `deploy.yml`: merge `main` -> deploy production; PR -> staging (token Cloudflare phạm vi hẹp trong
+      GitHub Secrets, môi trường `production` có duyệt). Ghi chú: trước khi có token dùng `wrangler deploy` ở máy
+- [ ] Cloudflare: DNS proxied, WAF managed rules + rule chặn phương thức lạ/đường dẫn quét (`/wp-*`, `.php`, `.env`),
+      Bot Fight Mode, Access app cho `2015-staging`; ghi cấu hình vào `docs/HA_TANG.md` (hoặc `tsumind-infra` qua phiếu)
+- [ ] Cập nhật STATE; PR + merge; phiếu P3
+
+## Phase P4 - Hiệu ứng thay Flash (CSS/Canvas, TypeScript)
+
+**Nghiệm thu**: thay đủ 12 hiệu ứng Flash theo `CONTENT_MAP.md`; 60 fps trên điện thoại tầm trung (Performance panel,
+CPU throttle 4x: không frame > 50 ms); tạm dừng khi tab ẩn/ra khỏi màn hình; `prefers-reduced-motion` -> ảnh tĩnh;
+JS hiệu ứng <= 12 KB gzip/trang; Lighthouse vẫn 100.
+**Mô hình**: Sonnet
+
+- [ ] `src/hieu-ung/sao-roi.ts` (Canvas, 100 sao, tốc độ/scale như `CODE SAO RƠI.txt`), `hoa-roi-theo-chuot.ts`,
+      `dong-ho-so.ts`, `logo-dong.ts`, `banner-trinh-chieu.ts` (thay `banner.swf` + `data.xml`: chuyển cảnh, nút số, tự
+      chạy), `CacTV`/`THK5`/`LOGOBanner` theo nội dung khung hình trích từ `.swf` (xuất khung hình bằng công cụ ngoại
+      tuyến, chỉ lấy ảnh/chữ tự làm)
+- [ ] Chung: `IntersectionObserver` + `visibilitychange` tạm dừng, `requestAnimationFrame`, `devicePixelRatio` giới hạn 2,
+      OffscreenCanvas khi có; nút "Tắt hiệu ứng" (nhớ bằng `localStorage` bọc try/catch)
+- [ ] Test: Vitest (logic), Playwright (hiệu ứng có/không theo reduced-motion), đo khung hình; STATE; PR; phiếu P4
+
+## Phase P5 - API realtime: sổ lưu bút + bộ đếm + người đang xem
+
+**Nghiệm thu**: gửi lời lưu bút -> chờ duyệt (không hiện công khai trước khi duyệt); bản đã duyệt và số người đang xem
+đẩy tới mọi tab < 300 ms; Turnstile bắt buộc; giới hạn 3 lời/giờ/IP-băm; payload > 2 KB, HTML, link -> 4xx; test tích
+hợp Workers (`@cloudflare/vitest-pool-workers`) xanh; không lưu IP thô.
+**Mô hình**: Opus (thiết kế dữ liệu + chống lạm dụng), thực thi Sonnet
+
+- [ ] `src/worker/` Hono: `GET /api/luu-but` (phân trang con trỏ), `POST /api/luu-but` (Zod: tên <= 40, lời <= 500 ký
+      tự, chuẩn hoá NFC, chặn URL/HTML), `GET /api/thong-ke`, `GET /api/truc-tiep` (WebSocket nâng cấp vào DO)
+- [ ] D1 migration `0001_luu_but.sql` (`luu_but`: id, ten, loi, tao_luc, trang_thai `cho|duyet|an`; `luot_xem` theo ngày
+      và theo trang); truy vấn tham số hoá 100%
+- [ ] Durable Object `PhongTrucTiep` (SQLite, WebSocket Hibernation API): đếm người đang xem theo trang, phát lời mới
+      duyệt; ping/pong; giới hạn kết nối/IP
+- [ ] Chống lạm dụng: Turnstile siteverify phía máy chủ; rate limit binding Workers; IP chỉ dùng HMAC(IP, khoá xoay theo
+      ngày) giữ 24 giờ; lọc từ ngữ thô tục cơ bản tiếng Việt; tất cả lời mới ở `cho`
+- [ ] Giao diện 2015: "Sổ lưu bút" + "Bộ đếm truy cập" kiểu đồng hồ số + "Đang online: N" (island TS, tự kết nối lại
+      có backoff, ngắt khi tab ẩn lâu); STATE; PR; phiếu P5
+
+## Phase P6 - Trang quản trị nội dung (sau Cloudflare Access)
+
+**Nghiệm thu**: `/quan-tri` và `/api/quan-tri/*` chỉ truy cập được qua Access (email chủ dự án); Worker xác minh JWT
+`Cf-Access-Jwt-Assertion` (JWKS, `aud`, `iss`, `exp`) - thiếu/sai -> 403 dù Access bị cấu hình nhầm; duyệt/ẩn/xoá lời
+lưu bút, sửa thông báo, tải ảnh lên R2 (chỉ JPEG/PNG/WebP/AVIF <= 5 MB, kiểm magic bytes, xoá EXIF); nhật ký kiểm toán
+D1; test xanh.
+**Mô hình**: Opus (xác thực, quyền)
+
+- [ ] Access application + policy (email chủ dự án, phiên 12 giờ, bắt buộc passkey/OTP) - qua API nếu token đủ quyền,
+      không thì ghi việc OWNER kèm hướng dẫn từng bước
+- [ ] Middleware xác minh Access JWT (`jose`, JWKS cache), CSRF: chỉ nhận `Content-Type: application/json` + kiểm
+      `Origin`; mọi thao tác ghi `nhat_ky_quan_tri`
+- [ ] Giao diện quản trị gọn (không cần phong cách 2015): bảng lời chờ duyệt (`DATA_TABLE.md`), mục "Thông báo" (Markdown
+      an toàn, `RICH_TEXT_EDITOR.md` nếu có soạn thảo), thư viện ảnh R2 (`cdn` qua Worker, `Cache-Control` immutable)
+- [ ] Nội dung bảo tàng 2015 vẫn tĩnh trong git (bất biến là tính năng); quản trị chỉ quản lý phần động; STATE; PR; phiếu P6
+
+## Phase P7 - Tìm kiếm + SEO + hoạt động ngoại tuyến
+
+**Nghiệm thu**: tìm "nui cam" (không dấu) ra trang có "Núi Cấm" < 50 ms sau khi gõ; `sitemap.xml`, `robots.txt`,
+dữ liệu có cấu trúc (`WebSite`, `CreativeWork`, `BreadcrumbList`) hợp lệ; Open Graph + ảnh chia sẻ; mở lại site khi mất
+mạng vẫn xem được các trang đã ghé; Lighthouse 100.
+**Mô hình**: Sonnet
+
+- [ ] Pagefind (chỉ mục tĩnh lúc build, tải theo mảnh) + chuẩn hoá tiếng Việt không dấu theo `SEARCH_AND_FILTER.md`;
+      ô tìm kiếm kiểu 2015 ở thanh menu, phím `/` để focus
+- [ ] SEO: `@astrojs/sitemap`, canonical, `hreflang vi`, meta mô tả từng trang, ảnh OG sinh lúc build
+- [ ] Service worker (Workbox hoặc tự viết tối giản): precache khung + stale-while-revalidate trang; không cache `/api`
+      và `/quan-tri`; manifest PWA + bộ biểu tượng từ `.standards` brand
+- [ ] Cloudflare Web Analytics (không cookie) nếu chủ dự án đồng ý - mặc định TẮT; STATE; PR; phiếu P7
+
+## Phase P8 - Pháp lý + gia cố bảo mật + kiểm thử xâm nhập
+
+**Nghiệm thu**: trang `/chinh-sach-rieng-tu`, `/dieu-khoan`, `/ban-quyen-nguon` theo `.standards/templates/legal`;
+`/.well-known/security.txt` (ký, hạn 1 năm); HSTS preload đủ điều kiện; OWASP ZAP baseline 0 cảnh báo mức Medium+;
+`npm audit`/OSV 0 lỗ hổng High+; phiếu `SECURITY_REVIEW` đóng; `check-central-login.sh` 0 nghi vấn.
+**Mô hình**: Opus (rà soát bảo mật trước phát hành)
+
+- [ ] Đối chiếu `LEGAL_COMPLIANCE.md` + `SECURITY_BASELINE.md` (Luật An ninh mạng, Luật Bảo vệ dữ liệu cá nhân, Nghị định
+      13/2023, quy định nền tảng Google/Microsoft/Apple): dữ liệu thu = tên hiển thị + lời lưu bút; thời hạn lưu; quyền
+      yêu cầu xoá (`DSR_PROCEDURE.md`)
+- [ ] Rà CSP/Trusted Types (Report-Only -> Enforce), `Permissions-Policy` khoá hết API không dùng, COOP/CORP, SRI
+- [ ] ZAP baseline + thử thủ công: XSS lưu bút, CSRF quản trị, bypass Access, WebSocket flood, cache poisoning
+- [ ] Phiếu `logs/handover/YYYYMMDD-LOGIN1_*` (một cổng đăng nhập: website không có đăng nhập - đạt); STATE; PR; phiếu P8
+
+## Phase P9 - Nghiệm thu đa thiết bị + phát hành v1.0.0
+
+**Nghiệm thu**: ma trận thật (Windows/Edge, macOS/Safari, Android/Chrome, iOS/Safari, Linux/Firefox) qua Playwright +
+BrowserStack miễn phí cho mã nguồn mở nếu có; mọi cổng xanh; tag `v1.0.0` + GitHub Release + CHANGELOG; README có ảnh
+chụp; AKB tổng kết; báo chủ dự án thu hồi token.
+**Mô hình**: Sonnet (Opus duyệt cuối)
+
+- [ ] Chạy toàn bộ ngân sách chất lượng trên production, ghi số liệu vào `docs/NGHIEM_THU.md`
+- [ ] Sửa lỗi tồn đọng; CHANGELOG; tag + release; liên kết từ `tsumind.com/apps` (phiếu sang repo `tsumind`)
+- [ ] Phiếu đóng dự án; nhắc chủ dự án thu hồi token; AKB `sync`
+
+## Việc cần chủ dự án (agent không tự làm được)
+
+- [ ] Trước P3: tạo token Cloudflare phạm vi hẹp, hạn 30 ngày, lưu `~/.config/tsumind/tsu2015-cloudflare.env`
+      (`chmod 600`, dạng `CLOUDFLARE_API_TOKEN=...` + `CLOUDFLARE_ACCOUNT_ID=...`). Quyền: Account - Workers Scripts Edit,
+      D1 Edit, Workers R2 Storage Edit, Turnstile Sites Edit, Access: Apps and Policies Edit, Account Settings Read;
+      Zone `tsumind.com` - Workers Routes Edit, DNS Edit, Zone WAF Edit, Config Rules Edit, Zone Read
+- [ ] Trước P3: xác nhận tài khoản `gh` `tsudev-tsudev` còn quyền admin org `tsumind-org` (hoặc tạo `github.env` theo
+      `TSUMIND_MIGRATION.md` mục 0.7)
+- [ ] P6: email đăng nhập Cloudflare Access cho trang quản trị (agent không ghi email vào repo)
+- [ ] P1: nếu có ảnh tự chụp/tư liệu gốc thay cho ảnh lấy từ web khác - cung cấp vào `legacy/bo-sung/`
+- [ ] P9: thu hồi mọi token đã cấp
