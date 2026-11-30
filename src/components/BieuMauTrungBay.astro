@@ -1,0 +1,132 @@
+---
+/**
+ * Biểu mẫu 2015 chỉ trưng bày (PLAN Q3): mọi ô `disabled`, KHÔNG có <form>/action, không gửi, không lưu dữ liệu.
+ */
+interface Props {
+  loai: 'ho-tro' | 'dang-ky';
+}
+const { loai } = Astro.props;
+const ngay = Array.from({ length: 31 }, (_, i) => i + 1);
+const thang = Array.from({ length: 12 }, (_, i) => i + 1);
+---
+
+<fieldset class="bieu-mau" disabled>
+  <legend>
+    {loai === 'ho-tro' ? 'Gửi Email' : 'Đăng ký'} - bản trưng bày năm 2015 (đã vô hiệu, không gửi dữ liệu)
+  </legend>
+  {
+    loai === 'ho-tro' ? (
+      <div class="bieu-mau__luoi">
+        <label for="bm-ten">Tên*</label>
+        <input id="bm-ten" type="text" size="30" />
+        <label for="bm-email">Email*</label>
+        <input id="bm-email" type="text" size="30" />
+        <label for="bm-tieu-de">Tiêu đề*</label>
+        <input id="bm-tieu-de" type="text" size="30" />
+        <label for="bm-noi-dung">Nội dung*</label>
+        <textarea id="bm-noi-dung" rows="5" cols="30"></textarea>
+        <span />
+        <span class="bieu-mau__nut">
+          <button type="button">Gửi</button>
+        </span>
+      </div>
+    ) : (
+      <div class="bieu-mau__luoi">
+        <label for="bm-ho-ten">Họ và tên:</label>
+        <input id="bm-ho-ten" type="text" size="30" />
+        <label for="bm-ten-dn">Tên đăng nhập:</label>
+        <input id="bm-ten-dn" type="text" size="30" />
+        <label for="bm-mk">Mật khẩu:</label>
+        <input id="bm-mk" type="password" size="25" autocomplete="new-password" />
+        <label for="bm-mk2">Nhập lại mật khẩu:</label>
+        <input id="bm-mk2" type="password" size="25" autocomplete="new-password" />
+        <label for="bm-email-dk">Email:</label>
+        <input id="bm-email-dk" type="text" size="30" />
+        <span id="bm-gt">Giới tính:</span>
+        <span role="radiogroup" aria-labelledby="bm-gt">
+          <label>
+            <input type="radio" name="gioi-tinh" value="nam" /> Nam
+          </label>{' '}
+          <label>
+            <input type="radio" name="gioi-tinh" value="nu" /> Nữ
+          </label>
+        </span>
+        <span id="bm-ns">Ngày sinh:</span>
+        <span role="group" aria-labelledby="bm-ns">
+          <label>
+            Ngày{' '}
+            <select>
+              {ngay.map((n) => (
+                <option>{n}</option>
+              ))}
+            </select>
+          </label>{' '}
+          <label>
+            Tháng{' '}
+            <select>
+              {thang.map((n) => (
+                <option>{n}</option>
+              ))}
+            </select>
+          </label>{' '}
+          <label>
+            Năm <input type="text" size="3" />
+          </label>
+        </span>
+        <span />
+        <span class="bieu-mau__nut">
+          <button type="button">Đăng Ký</button> <button type="button">Nhập lại</button>
+        </span>
+      </div>
+    )
+  }
+</fieldset>
+
+<style>
+  .bieu-mau {
+    max-width: 34rem;
+    margin: 1rem auto;
+    text-align: left;
+    border: 1px solid var(--mau-ghi-chu);
+  }
+
+  .bieu-mau legend {
+    font-weight: bold;
+    padding: 0 4px;
+  }
+
+  .bieu-mau__luoi {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: 8px 10px;
+    align-items: center;
+  }
+
+  .bieu-mau__luoi > label:not(:has(input)),
+  .bieu-mau__luoi > span[id] {
+    text-align: right;
+  }
+
+  .bieu-mau input[type='text'],
+  .bieu-mau input[type='password'],
+  .bieu-mau textarea {
+    width: 100%;
+    max-width: 20rem;
+    font: inherit;
+  }
+
+  .bieu-mau label > input[type='text'] {
+    width: 4em;
+  }
+
+  @media (max-width: 479px) {
+    .bieu-mau__luoi {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .bieu-mau__luoi > label:not(:has(input)),
+    .bieu-mau__luoi > span[id] {
+      text-align: left;
+    }
+  }
+</style>

@@ -1,0 +1,104 @@
+---
+/** Khung trang cổng / Về đồ án / 404 theo phong cách 2015 (bảng 1050px, tiêu đề cyan, nền kem). */
+import Goc from './Goc.astro';
+import KhungBang from '../components/KhungBang.astro';
+import TieuDe from '../components/TieuDe.astro';
+import ChuChay from '../components/ChuChay.astro';
+import ChanTrang from '../components/ChanTrang.astro';
+import type { AnhMo } from '../lib/du-lieu';
+
+interface Props {
+  title: string;
+  description: string;
+  tieuDe: string;
+  phuDe?: string;
+  chuChay?: string;
+  ghiCong?: AnhMo[];
+  khongChiMuc?: boolean;
+}
+const { title, description, tieuDe, phuDe, chuChay, ghiCong = [], khongChiMuc = false } = Astro.props;
+const MENU = [
+  { nhan: 'Trang cổng', href: '/' },
+  { nhan: 'Núi Cấm', href: '/nui-cam/' },
+  { nhan: '20/11', href: '/20-11/' },
+  { nhan: 'THK5', href: '/thk5/' },
+  { nhan: 'Về đồ án', href: '/ve-do-an/' },
+];
+const hienTai = Astro.url.pathname.replace(/\/?$/, '/');
+---
+
+<Goc title={title} description={description} lop="trang-cong" khongChiMuc={khongChiMuc}>
+  <KhungBang kieu="cong">
+    <header class="cong-tieu-de" data-vung="tieu-de">
+      <TieuDe kieu="cong">{tieuDe}</TieuDe>
+      {phuDe && <p class="cong-phu-de">{phuDe}</p>}
+    </header>
+    <nav class="cong-menu" aria-label="Menu Tsu 2015" data-vung="menu">
+      <ul>
+        {
+          MENU.map((m) => (
+            <li>
+              <a href={m.href} aria-current={m.href === hienTai ? 'page' : undefined}>
+                {m.nhan}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+    {chuChay && <ChuChay chu={chuChay} id="dung-chu-chay" kieu="cong" />}
+    <main id="noi-dung" class="cong-noi-dung" data-vung="noi-dung">
+      <slot />
+    </main>
+    <ChanTrang kieu="cong" anh={ghiCong} />
+  </KhungBang>
+</Goc>
+
+<style>
+  .cong-tieu-de {
+    min-height: 120px;
+    padding: 12px;
+    display: grid;
+    place-content: center;
+    background: var(--nc-nen-tieu-de);
+  }
+
+  .cong-phu-de {
+    margin: 4px 0 0;
+    text-align: center;
+    font-weight: bold;
+    color: var(--nc-chu-tieu-de);
+  }
+
+  .cong-menu ul {
+    list-style: none;
+    margin: 0;
+    padding: 6px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px 18px;
+    min-height: 50px;
+    align-items: center;
+  }
+
+  .cong-menu a {
+    display: inline-block;
+    padding: 8px 2px;
+    font-weight: bold;
+  }
+
+  .cong-menu a[aria-current='page'] {
+    text-decoration-thickness: 3px;
+  }
+
+  .cong-noi-dung {
+    padding: 16px 16px 28px;
+  }
+
+  .cong-noi-dung :global(h2) {
+    color: var(--nc-chu-tieu-de);
+    text-align: center;
+    margin-top: 1.6em;
+  }
+</style>

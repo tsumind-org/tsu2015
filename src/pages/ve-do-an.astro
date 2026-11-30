@@ -1,0 +1,167 @@
+---
+/** Về đồ án: bối cảnh, công nghệ 2015 so với 2026, khác biệt so với bản gốc, bản quyền và nguồn. */
+import { getCollection } from 'astro:content';
+import LayoutCong from '../layouts/LayoutCong.astro';
+import { duongDanTrang } from '../lib/duong-dan';
+
+const TEN_SITE: Record<string, string> = { 'nui-cam': 'Núi Cấm', '20-11': '20/11', thk5: 'THK5' };
+const THU_TU = ['nui-cam', '20-11', 'thk5'];
+const trang = (await getCollection('trang')).sort(
+  (a, b) => THU_TU.indexOf(a.data.site) - THU_TU.indexOf(b.data.site) || a.data.order - b.data.order,
+);
+const hieuUng = await getCollection('hieu-ung');
+const anhMo = (await getCollection('anh-mo')).sort((a, b) => a.data.alt.localeCompare(b.data.alt, 'vi'));
+const CACH: Record<string, string> = {
+  canvas: 'Canvas + TypeScript (P4)',
+  css: 'CSS animation (P4)',
+  svg: 'SVG (P4)',
+  khong: 'Không làm lại (nội dung bên thứ ba)',
+};
+const nguonVanBan = trang.flatMap((t) => t.data.nguon.map((n) => ({ trang: t, n })));
+---
+
+<LayoutCong
+  title="Về đồ án"
+  description="Bối cảnh 3 website đồ án năm 2015, công nghệ 2015 so với 2026, những gì Tsu 2015 đã thay đổi so với bản gốc, bản quyền và nguồn."
+  tieuDe="Về đồ án"
+  phuDe="Năm 2015 làm web thế nào - và Tsu 2015 đã thay đổi gì"
+>
+  <h1 class="an-nhin">Về đồ án Tsu 2015</h1>
+
+  <h2 id="boi-canh">Bối cảnh</h2>
+  <p>
+    Ba website trong bảo tàng là sản phẩm học làm web năm 2015: một đồ án nhóm giới thiệu Khu du lịch Cáp treo Núi Cấm,
+    một bài kiểm tra chủ đề ngày Nhà giáo Việt Nam 20/11 và phiên bản đầu của website Núi Cấm làm trong giờ thực hành lớp
+    THK5. Tsu 2015 là website giới thiệu cá nhân trong đồ án tốt nghiệp của TsuMIND - trưng bày những dự án nổi bật thời
+    sinh viên.
+  </p>
+
+  <h2 id="cong-nghe">Công nghệ 2015 so với 2026</h2>
+  <section class="cuon-bang" tabindex="0" aria-label="Bảng: So sánh công nghệ">
+    <table>
+      <caption>So sánh công nghệ</caption>
+      <thead>
+        <tr><th scope="col">Hạng mục</th><th scope="col">Bản 2015</th><th scope="col">Tsu 2015 (2026)</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Ngôn ngữ trang</th><td>XHTML 1.0 Transitional, thẻ <code>&lt;font&gt;</code>, <code>bgcolor</code></td><td>HTML5 ngữ nghĩa, CSS token</td></tr>
+        <tr><th scope="row">Bố cục</th><td>Bảng cố định 1050-1200px (Dreamweaver)</td><td>CSS Grid co giãn, giữ số đo bản gốc ở màn rộng</td></tr>
+        <tr><th scope="row">Chữ chạy</th><td><code>&lt;marquee&gt;</code></td><td>CSS animation, có nút dừng, tôn trọng “giảm chuyển động”</td></tr>
+        <tr><th scope="row">Hiệu ứng</th><td>Flash <code>.swf</code> (ActionScript 2)</td><td>CSS/Canvas/TypeScript (Phase P4)</td></tr>
+        <tr><th scope="row">Quảng cáo trôi</th><td>JavaScript <code>setTimeout</code> 1 ms + <code>document.write</code></td><td>Cột “quảng cáo giả lập” bằng CSS, 0 JavaScript</td></tr>
+        <tr><th scope="row">Phông tiêu đề</th><td>Thư pháp cài trên máy (không nhúng)</td><td>Dancing Script (SIL OFL) tự lưu trữ</td></tr>
+        <tr><th scope="row">Ảnh</th><td>Ảnh sưu tầm trên web</td><td>Ảnh giấy phép mở (Wikimedia Commons) hoặc minh hoạ tự vẽ, AVIF/WebP</td></tr>
+        <tr><th scope="row">Lưu trữ</th><td>Thư mục trên máy, nộp bài</td><td>Cloudflare Workers, chi phí 0 đồng</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <h2 id="khac-biet">Khác biệt so với bản 2015</h2>
+  <ul>
+    <li>Ảnh lấy từ web khác (không rõ tác giả, giấy phép) được thay bằng ảnh giấy phép mở có ghi công, hoặc minh hoạ SVG tự vẽ đúng kích thước gốc.</li>
+    <li>Văn bản bên thứ ba (bài báo, bài thơ, lời bài hát, bài văn sưu tầm) chỉ giữ trích dẫn ngắn kèm nguồn; nhạc nền đã gỡ, thay bằng chỉ dẫn nơi nghe.</li>
+    <li>Quảng cáo bên ngoài, Flash nhúng từ website khác, ảnh lưu trên dịch vụ ngoài và bản đồ nhúng đã gỡ (bảo mật, quyền riêng tư).</li>
+    <li>Dữ liệu cá nhân (họ tên, số điện thoại, email, lớp, trường) đã lược bỏ; tác giả chỉ ghi TsuMIND.</li>
+    <li>Biểu mẫu “Hỗ trợ” và “Đăng ký” chỉ trưng bày, đã vô hiệu, không thu thập dữ liệu nào.</li>
+    <li>Liên kết hỏng của bản gốc (mục menu trỏ <code>#</code>) giữ nguyên hiển thị nhưng không bấm được; menu thống nhất trong từng site.</li>
+    <li>Một số màu chữ chỉnh đậm nhẹ để đủ độ tương phản đọc được (WCAG 2.1 AA).</li>
+  </ul>
+
+  <h2 id="trang-goc">13 trang gốc</h2>
+  <section class="cuon-bang" tabindex="0" aria-label="Bảng: Đối chiếu trang 2015 và đường dẫn mới">
+    <table>
+      <caption>Đối chiếu trang 2015 và đường dẫn mới</caption>
+      <thead>
+        <tr><th scope="col">Site</th><th scope="col">Tiêu đề gốc</th><th scope="col">Tệp 2015</th><th scope="col">Trang Tsu 2015</th></tr>
+      </thead>
+      <tbody>
+        {
+          trang.map((t) => (
+            <tr>
+              <td>{TEN_SITE[t.data.site]}</td>
+              <td>{t.data.titleGoc}</td>
+              <td><code>{t.data.tepGoc}</code></td>
+              <td><a href={duongDanTrang(t.data.site, t.data.duongDan)}>{t.data.title}</a></td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </section>
+
+  <h2 id="hieu-ung">Hiệu ứng Flash 2015</h2>
+  <section class="cuon-bang" tabindex="0" aria-label="Bảng: Hiệu ứng Flash và cách làm lại">
+    <table>
+      <caption>Hiệu ứng Flash và cách làm lại</caption>
+      <thead>
+        <tr><th scope="col">Hiệu ứng</th><th scope="col">Cách làm lại</th><th scope="col">Ghi chú</th></tr>
+      </thead>
+      <tbody>
+        {
+          hieuUng.map((h) => (
+            <tr>
+              <td>{h.data.ten}</td>
+              <td>{CACH[h.data.thayBang]}</td>
+              <td>{h.data.trungBay ? 'Trưng bày ở trang này' : `${h.data.trang.length} trang dùng`}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </section>
+
+  <h2 id="ban-quyen">Bản quyền và nguồn</h2>
+  <p>
+    Mã nguồn và nội dung do TsuMIND viết thuộc về TsuMIND. Nội dung bên thứ ba giữ quyền của tác giả, được dùng ở mức
+    trích dẫn ngắn hoặc theo giấy phép mở ghi dưới đây. Phông Dancing Script của Impallari Type, giấy phép
+    <a href="https://openfontlicense.org" rel="noopener noreferrer license external">SIL Open Font License 1.1</a>.
+  </p>
+  <h3>Ảnh giấy phép mở</h3>
+  <p class="ghi-chu">Ảnh được thu nhỏ và đổi định dạng (AVIF/WebP), đã xoá siêu dữ liệu.</p>
+  <ul>
+    {
+      anhMo.map((a) => (
+        <li>
+          <a href={a.data.nguon.url} rel="noopener noreferrer external">{a.data.alt}</a> - {a.data.nguon.tacGia},{' '}
+          {a.data.nguon.giayPhepUrl ? (
+            <a href={a.data.nguon.giayPhepUrl} rel="noopener noreferrer license external">{a.data.nguon.giayPhep}</a>
+          ) : (
+            a.data.nguon.giayPhep
+          )}
+          , {a.data.nguon.ten}
+        </li>
+      ))
+    }
+  </ul>
+  <h3>Nguồn văn bản</h3>
+  <ul>
+    {
+      nguonVanBan.map(({ trang: t, n }) => (
+        <li>
+          <a href={duongDanTrang(t.data.site, t.data.duongDan)}>{TEN_SITE[t.data.site]} - {t.data.title}</a>:{' '}
+          {n.url ? <a href={n.url} rel="noopener noreferrer external">{n.ten}</a> : n.ten}
+          {n.giayPhep && <> ({n.giayPhepUrl ? <a href={n.giayPhepUrl} rel="noopener noreferrer license external">{n.giayPhep}</a> : n.giayPhep})</>}
+          {n.ghiChu && <span class="ghi-chu"> - {n.ghiChu}</span>}
+        </li>
+      ))
+    }
+  </ul>
+</LayoutCong>
+
+<style>
+  .cuon-bang {
+    overflow-x: auto;
+    margin: 0 0 1em;
+  }
+
+  .cuon-bang table {
+    width: 100%;
+    min-width: 520px;
+    background: var(--cong-nen-the);
+  }
+
+  caption {
+    font-weight: bold;
+    padding: 4px;
+  }
+</style>

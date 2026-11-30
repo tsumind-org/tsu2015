@@ -1,0 +1,48 @@
+---
+/**
+ * Khung HTML chung mọi trang: <head>, phông, token, liên kết bỏ qua. KHÔNG có <script> (P2: 0 KB JavaScript).
+ */
+// ADR-0002 mục 1: độ đậm 400 và 700. Dùng tệp gộp vì chỉ nó khai `unicode-range` cho từng subset (latin, latin-ext,
+// vietnamese): trình duyệt chỉ tải subset có ký tự trên trang. Tệp `latin-400.css`... không có unicode-range.
+import '@fontsource/dancing-script/400.css';
+import '@fontsource/dancing-script/700.css';
+import '../styles/tokens.css';
+import '../styles/chung.css';
+
+interface Props {
+  /** Tiêu đề trang (không kèm hậu tố). */
+  title: string;
+  description: string;
+  /** Lớp gắn lên <body> để đổi nền theo site. */
+  lop?: string;
+  khongChiMuc?: boolean;
+}
+
+const { title, description, lop, khongChiMuc = false } = Astro.props;
+const tieuDeDay = title === 'Tsu 2015' ? title : `${title} - Tsu 2015`;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+---
+
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>{tieuDeDay}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content="TsuMIND" />
+    {khongChiMuc ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="vi_VN" />
+    <meta property="og:site_name" content="Tsu 2015" />
+    <meta property="og:title" content={tieuDeDay} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+  </head>
+  <body class={lop}>
+    <a class="bo-qua" href="#noi-dung">Bỏ qua, tới nội dung chính</a>
+    <slot />
+  </body>
+</html>

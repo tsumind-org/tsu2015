@@ -1,0 +1,151 @@
+---
+/** Trang cổng Tsu 2015: giới thiệu bảo tàng số, 3 thẻ site, dòng thời gian 2015 -> 2026. */
+import { getEntry } from 'astro:content';
+import { Picture } from 'astro:assets';
+import LayoutCong from '../layouts/LayoutCong.astro';
+import MinhHoa from '../components/MinhHoa.astro';
+import { laySite, trangCuaSite, type AnhMo } from '../lib/du-lieu';
+
+const sites = await Promise.all(['nui-cam', '20-11', 'thk5'].map((id) => laySite(id)));
+const ANH_THE: Record<string, string | undefined> = { 'nui-cam': 'nui-cam-toan-canh', thk5: 'ho-thuy-liem-nui-cam' };
+const GIOI_THIEU: Record<string, string> = {
+  'nui-cam': 'Đồ án nhóm: website giới thiệu Khu du lịch Cáp treo Núi Cấm (An Giang) - banner ảnh chạy, chữ chạy, thơ về vùng Bảy Núi, Flash sao rơi.',
+  '20-11': 'Bài kiểm tra thiết kế web: trang kỷ niệm ngày Nhà giáo Việt Nam 20/11 - menu ô hồng, cột ảnh, lời tri ân thầy cô.',
+  thk5: 'Phiên bản đầu của website Núi Cấm, làm trong giờ thực hành lớp THK5 - bảng nền cyan, menu xanh, cột giới thiệu.',
+};
+const the = await Promise.all(
+  sites.map(async (s) => {
+    const idAnh = ANH_THE[s.id];
+    const anh: AnhMo | undefined = idAnh ? await getEntry('anh-mo', idAnh) : undefined;
+    return { site: s, anh, soTrang: (await trangCuaSite(s.id)).length };
+  }),
+);
+const ghiCong = the.flatMap((t) => (t.anh ? [t.anh] : []));
+---
+
+<LayoutCong
+  title="Tsu 2015"
+  description="Tsu 2015 - bảo tàng số 3 website đồ án thời sinh viên năm 2015 của TsuMIND: Cáp treo Núi Cấm, Kỷ niệm 20/11, Núi Cấm THK5."
+  tieuDe="Tsu 2015"
+  phuDe="Bảo tàng số - dự án thời sinh viên của TsuMIND"
+  chuChay="Chào mừng bạn đã ghé thăm Tsu 2015 - nơi trưng bày 3 website đồ án làm năm 2015 bằng XHTML, bảng và Flash, nay chạy lại trên nền tảng 2026."
+  ghiCong={ghiCong}
+>
+  <h1 class="cong-h1">Bảo tàng số các website đồ án năm 2015</h1>
+  <p class="cong-dan">
+    Năm 2015, trong những học kỳ đầu học làm web, TsuMIND cùng các bạn cùng lớp dựng 3 website bằng Dreamweaver: bảng
+    lồng bảng, chữ chạy <code>&lt;marquee&gt;</code>, hiệu ứng Flash. Tsu 2015 giữ lại diện mạo ấy - màu sắc, bố cục,
+    phông thư pháp - nhưng viết lại bằng công nghệ hôm nay để chạy trên mọi máy, kể cả điện thoại.
+  </p>
+
+  <h2>Ba website</h2>
+  <ul class="cong-the">
+    {
+      the.map(({ site, anh, soTrang }) => (
+        <li class="the-site">
+          <a class="the-site__lien-ket" href={site.data.duongDan}>
+            {anh ? (
+              <Picture src={anh.data.tep} alt="" formats={['avif', 'webp']} width={320} height={180} densities={[1, 2]} fit="cover" />
+            ) : (
+              <MinhHoa kieu="banner-20-11" rong={1080} cao={262} alt="" />
+            )}
+            <span class="the-site__ten">{site.data.ten}</span>
+          </a>
+          <p>{GIOI_THIEU[site.id]}</p>
+          <p class="ghi-chu">
+            {soTrang} trang - năm 2015 - <span lang="vi">tiêu đề gốc: “{site.data.tenGoc}”</span>
+          </p>
+        </li>
+      ))
+    }
+  </ul>
+
+  <h2>Dòng thời gian</h2>
+  <ol class="cong-moc">
+    <li>
+      <strong>2015</strong> - Làm 3 website bằng XHTML 1.0 Transitional, bảng bố cục, thẻ <code>&lt;marquee&gt;</code>,
+      <code>&lt;font&gt;</code> và hoạt hình Flash (ActionScript 2).
+    </li>
+    <li><strong>09/11/2015</strong> - Lần cập nhật cuối của trang Giới thiệu website Núi Cấm (ghi trên trang).</li>
+    <li><strong>31/12/2020</strong> - Adobe ngừng hỗ trợ Flash Player; các hiệu ứng Flash năm 2015 không còn chạy trên trình duyệt.</li>
+    <li>
+      <strong>30/11/2026</strong> - Khởi động Tsu 2015: kiểm kê từng tệp, gỡ nội dung không rõ bản quyền và dữ liệu cá nhân.
+    </li>
+    <li>
+      <strong>2026</strong> - Phục dựng giao diện bằng Astro + CSS, viết lại hiệu ứng Flash bằng CSS/Canvas, chạy trên
+      Cloudflare với chi phí 0 đồng.
+    </li>
+  </ol>
+  <p class="cong-dan"><a href="/ve-do-an/">Đọc thêm: bối cảnh đồ án và khác biệt so với bản 2015 →</a></p>
+</LayoutCong>
+
+<style>
+  .cong-h1 {
+    margin: 0.4em 0;
+    text-align: center;
+    font-size: 1.6rem;
+    color: var(--nc-chu-tieu-de);
+  }
+
+  .cong-dan {
+    max-width: 46rem;
+    margin: 0.8em auto;
+    text-align: center;
+  }
+
+  .cong-the {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    gap: 16px;
+  }
+
+  .the-site {
+    padding: 10px;
+    background: var(--cong-nen-the);
+    border: 3px double var(--cong-vien-the);
+    text-align: center;
+  }
+
+  .the-site__lien-ket {
+    display: grid;
+    gap: 8px;
+    justify-items: center;
+  }
+
+  .the-site__lien-ket :global(img),
+  .the-site__lien-ket :global(svg) {
+    display: block;
+    width: 320px;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+
+  .the-site__lien-ket :global(svg) {
+    background: var(--nh-giay);
+  }
+
+  .the-site__ten {
+    font-family: var(--phong-thu-phap);
+    font-weight: 700;
+    font-size: 1.6rem;
+    color: var(--cong-vien-the);
+  }
+
+  .cong-moc {
+    max-width: 46rem;
+    margin: 0 auto;
+    padding: 0;
+    list-style: none;
+    border-left: 4px solid var(--cong-vien-the);
+  }
+
+  .cong-moc li {
+    margin: 0 0 10px;
+    padding: 8px 12px;
+    background: var(--cong-nen-moc);
+  }
+</style>

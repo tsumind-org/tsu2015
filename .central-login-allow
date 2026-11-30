@@ -1,0 +1,2 @@
+# Ngoại lệ lưới quét "một cổng đăng nhập" (.standards/scripts/check-central-login.sh). Mỗi dòng: <LUẬT> <glob> # lý do
+L1-o-mat-khau src/components/BieuMauTrungBay.astro # Biểu mẫu Đăng ký năm 2015 chỉ trưng bày trong bảo tàng: fieldset disabled, không có form/action, không gửi/lưu dữ liệu (PLAN Q3) - không phải màn đăng nhập/đăng ký thật

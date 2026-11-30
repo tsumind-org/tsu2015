@@ -89,18 +89,23 @@ src/ public/` = 0 kết quả ngoài trích dẫn nguồn hợp lệ; ảnh gố
 (chưa hiệu ứng).
 **Mô hình**: Sonnet
 
-- [ ] Token giao diện `src/styles/tokens.css` từ màu gốc (`#FFFFCC`, `#00FFFF`, `#000099`, `#0000FF`...) - cấm hard-code
+- [x] Token giao diện `src/styles/tokens.css` từ màu gốc (`#FFFFCC`, `#00FFFF`, `#000099`, `#0000FF`...) - cấm hard-code
       ngoài tệp token; kiểm tương phản (`.standards/scripts/check-contrast.mjs`), chỉnh nhẹ màu chữ nếu < 4.5:1 và ghi lại
-- [ ] Component Astro: `KhungBang` (bảng 1050px -> CSS Grid co giãn), `TieuDe`, `BannerTruot`, `Menu`, `ChuChay`
+- [x] Component Astro: `KhungBang` (bảng 1050px -> CSS Grid co giãn), `TieuDe`, `BannerTruot`, `Menu`, `ChuChay`
       (marquee bằng CSS animation, dừng khi rê chuột/focus), `CotQuangCao` (ô quảng cáo giả lập 2015 trỏ sản phẩm
       tsumind, ẩn < 1000px như bản gốc), `ChanTrang` (TsuMIND, liên kết pháp lý)
-- [ ] Layout riêng cho từng site: `nui-cam` (4 trang), `20-11` (Trang chủ, Lời tri ân, Ý nghĩa, Đăng ký = bản trưng bày
+- [x] Layout riêng cho từng site: `nui-cam` (4 trang), `20-11` (Trang chủ, Lời tri ân, Ý nghĩa, Đăng ký = bản trưng bày
       vô hiệu, không `<form action>`), `thk5` (5 trang)
-- [ ] Trang cổng `/` phong cách 2015 (giới thiệu bảo tàng, 3 thẻ site, dòng thời gian 2015 -> 2026) + `/ve-do-an`
+- [x] Trang cổng `/` phong cách 2015 (giới thiệu bảo tàng, 3 thẻ site, dòng thời gian 2015 -> 2026) + `/ve-do-an`
       (bối cảnh đồ án, công nghệ 2015: XHTML/Dreamweaver/Flash vs 2026) + `/404`
-- [ ] Đường dẫn: `/nui-cam/gioi-thieu`... tiếng Việt không dấu; chuyển hướng 301 tên tệp gốc (`/TrangChu.html` ->
+- [x] Đường dẫn: `/nui-cam/gioi-thieu`... tiếng Việt không dấu; chuyển hướng 301 tên tệp gốc (`/TrangChu.html` ->
       `/nui-cam/`) qua `_redirects`/Worker
-- [ ] Vitest (tiện ích), Playwright smoke + so ảnh, html-validate, axe; cập nhật STATE; commit; phiếu P2
+- [x] Vitest (tiện ích), Playwright smoke + so ảnh, html-validate, axe; cập nhật STATE; commit; phiếu P2
+
+**Kết quả (30/11/2026)**: 16 trang (13 gốc + `/` + `/ve-do-an` + `/404`), 0 JS, 0 `style=`; `npm run check` xanh (thêm
+`kiem-tuong-phan` 35 cặp, `kiem-giao-dien`, `sinh-chuyen-huong --kiem`); Vitest 28; html-validate 0 lỗi; Playwright 103 đạt
+(Chromium 1366 + 360: axe 0 lỗi, không cuộn ngang, so bố cục với `legacy/goc` ở 1366). Lệch hệ thiết kế: ADR-0003.
+Firefox/WebKit + 768px vào ma trận CI ở P3.
 
 ## Phase P3 - GitHub + CI/CD + hạ tầng Cloudflare + lần triển khai đầu
 

@@ -1,0 +1,80 @@
+import AxeBuilder from '@axe-core/playwright';
+import { expect, test } from '@playwright/test';
+import { TAT_CA } from './tuyen';
+
+for (const duongDan of TAT_CA) {
+  test.describe(duongDan, () => {
+    test('tải được, đúng 1 h1, không JavaScript, không cuộn ngang', async ({ page }) => {
+      const tl = await page.goto(duongDan);
+      expect(tl?.status()).toBe(200);
+      await expect(page.locator('h1')).toHaveCount(1);
+      await expect(page.locator('html')).toHaveAttribute('lang', 'vi');
+      await expect(page.locator('main#noi-dung')).toHaveCount(1);
+      expect(await page.locator('script').count()).toBe(0);
+      const tran = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      expect(tran, 'trang không được cuộn ngang').toBeLessThanOrEqual(0);
+    });
+
+    test('axe WCAG 2.1 AA: 0 lỗi', async ({ page }) => {
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await page.goto(duongDan);
+      const kq = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'best-practice']).analyze();
+      expect(kq.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`)).toEqual([]);
+    });
+
+    test('ảnh đều có width/height (CLS = 0) và alt', async ({ page }) => {
+      await page.goto(duongDan);
+      const thieu = await page.$$eval('img', (ds) =>
+        ds.filter((i) => !i.getAttribute('width') || !i.getAttribute('height') || i.getAttribute('alt') === null).map((i) => i.src),
+      );
+      expect(thieu).toEqual([]);
+    });
+  });
+}
+
+test('404: trang lỗi phong cách 2015 có lối về 3 site', async ({ page }) => {
+  const tl = await page.goto('/khong-co-trang-nay/');
+  expect(tl?.status()).toBe(404);
+  await expect(page.locator('h1')).toHaveText('Trang này không có trong bảo tàng');
+  await expect(page.locator('main a[href="/thk5/"]')).toBeVisible();
+  const kq = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
+  expect(kq.violations).toEqual([]);
+});
+
+test('menu: trang hiện tại có aria-current, mục 2015 chưa làm không bấm được', async ({ page }) => {
+  await page.goto('/thk5/gioi-thieu/');
+  const menu = page.getByRole('navigation', { name: 'Menu THK5' });
+  await expect(menu.getByRole('link', { name: 'GIỚI THIỆU' })).toHaveAttribute('aria-current', 'page');
+  await expect(menu.getByText('KHÁCH SẠN')).toBeVisible();
+  await expect(menu.getByRole('link', { name: /KHÁCH SẠN/ })).toHaveCount(0);
+});
+
+test('biểu mẫu trưng bày: không có <form>, mọi ô bị vô hiệu', async ({ page }) => {
+  for (const duongDan of ['/20-11/dang-ky/', '/nui-cam/ho-tro/']) {
+    await page.goto(duongDan);
+    await expect(page.locator('form')).toHaveCount(0);
+    await expect(page.locator('fieldset[disabled]')).toHaveCount(1);
+    for (const o of await page.locator('input, select, textarea, button').all()) {
+      if (await o.evaluate((e) => e.closest('fieldset[disabled]') !== null)) await expect(o).toBeDisabled();
+    }
+  }
+});
+
+test('chữ chạy: có ô dừng, chạy khi bình thường, đứng yên khi giảm chuyển động', async ({ page }) => {
+  await page.goto('/nui-cam/');
+  const chu = page.locator('.chu-chay__chu');
+  expect(await chu.evaluate((e) => getComputedStyle(e).animationName)).not.toBe('none');
+  await page.getByLabel('Dừng chữ chạy').check();
+  expect(await chu.evaluate((e) => getComputedStyle(e).animationName)).toBe('none');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.reload();
+  expect(await chu.evaluate((e) => getComputedStyle(e).animationName)).toBe('none');
+});
+
+test('cột quảng cáo giả lập: hiện ở >= 1000px, ẩn ở màn hẹp', async ({ page }, info) => {
+  await page.goto('/nui-cam/');
+  const qc = page.locator('.cot-qc');
+  await expect(qc).toHaveCount(2);
+  if (info.project.name === 'may-tinh-1366') await expect(qc.first()).toBeVisible();
+  else await expect(qc.first()).toBeHidden();
+});

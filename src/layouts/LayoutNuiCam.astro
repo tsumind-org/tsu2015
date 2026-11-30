@@ -1,0 +1,209 @@
+---
+/**
+ * Site "Khu du lịch Cáp treo Núi Cấm" (bảng 1050px): tiêu đề cyan 120px, banner chạy 189px, menu 50px + ô logo THK5
+ * 250x90, chữ chạy 40px, nội dung + cột phải 250px, chân trang; hai cột quảng cáo giả lập 150px ở màn >= 1000px.
+ */
+import Goc from './Goc.astro';
+import KhungBang from '../components/KhungBang.astro';
+import TieuDe from '../components/TieuDe.astro';
+import BannerTruot from '../components/BannerTruot.astro';
+import Menu from '../components/Menu.astro';
+import ChuChay from '../components/ChuChay.astro';
+import CotQuangCao from '../components/CotQuangCao.astro';
+import ChanTrang from '../components/ChanTrang.astro';
+import AnhKhungHien from '../components/AnhKhungHien.astro';
+import MinhHoa from '../components/MinhHoa.astro';
+import BieuMauTrungBay from '../components/BieuMauTrungBay.astro';
+import type { PropsSite } from './kieu';
+
+type Props = PropsSite;
+const { trang, site, menu, hienTai, anh, banner, ghiCong, chuChay, coH1 } = Astro.props;
+const d = trang.data;
+const icon = anh.filter((a) => a.loai === 'tu-lam' && a.kieu === 'icon-svg-p2');
+const anhKhac = anh.filter((a) => !(a.loai === 'tu-lam' && a.kieu === 'icon-svg-p2'));
+---
+
+<Goc title={`${d.title} - ${site.data.ten}`} description={d.moTa} lop="trang-nc">
+  <div class="nc-trang">
+    <CotQuangCao ben="trai" />
+    <KhungBang kieu="nc">
+      <header class="nc-dau">
+        <div class="nc-tieu-de" data-vung="tieu-de">
+          <TieuDe kieu="nc">{site.data.tenGoc}</TieuDe>
+        </div>
+        <BannerTruot anh={banner} id="dung-banner" />
+        <div class="nc-hang-menu">
+        <Menu muc={menu} hienTai={hienTai} kieu="nc" nhan="Menu Núi Cấm" />
+        <div class="nc-logo" role="img" aria-label="Logo THK5 (bản 2015 là Flash, dựng lại bằng CSS)">
+            <span class="nc-logo__chu">THK5</span>
+          </div>
+        </div>
+      </header>
+      {chuChay && <ChuChay chu={chuChay} id="dung-chu-chay" kieu="nc" />}
+      <div class="nc-giua">
+        <main id="noi-dung" class="nc-noi-dung" data-vung="noi-dung">
+          {!coH1 && <h1 class="an-nhin">{d.title}</h1>}
+          {d.capNhatGoc && <p class="ghi-chu">Cập nhật lần cuối (bản 2015): {d.capNhatGoc}</p>}
+          <slot />
+          {d.bieuMauTrungBay && <BieuMauTrungBay loai="ho-tro" />}
+          {
+            icon.length > 0 && (
+              <ul class="nc-lien-he">
+                {icon.map((a) => (
+                  <li>
+                    <AnhKhungHien anh={a} rong={16} cao={16} />
+                    <span>
+                      {a.id.endsWith('-dt') ? 'Điện thoại' : a.id.endsWith('-email') ? 'Email' : 'Địa chỉ'}: (đã lược bỏ -
+                      dữ liệu cá nhân năm 2015)
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            )
+          }
+          {anhKhac.map((a) => <AnhKhungHien anh={a} rong={300} />)}
+        </main>
+        <aside class="nc-cot-phai" aria-label="Liên kết">
+          <p><strong>Liên kết</strong></p>
+          <p class="ghi-chu">Bản 2015 có 4 ảnh liên kết doanh nghiệp và 2 bản đồ nhúng - đã thay bằng liên kết thường.</p>
+          <ul>
+            <li><a href="https://vi.wikipedia.org/wiki/An_Giang" rel="noopener noreferrer external">Trung tâm Hành chính Tỉnh An Giang</a></li>
+            <li>
+              <a href="https://www.openstreetmap.org/search?query=N%C3%BAi%20C%E1%BA%A5m%2C%20An%20Giang" rel="noopener noreferrer external">
+                Bản đồ Núi Cấm (OpenStreetMap)
+              </a>
+            </li>
+            <li><a href="/thk5/">Phiên bản đầu: website THK5</a></li>
+          </ul>
+          <MinhHoa kieu="hoa-svg-css-p4" rong={60} cao={60} alt="" />
+        </aside>
+      </div>
+      <ChanTrang kieu="nc" chuSite={site.data.chanTrang} nguon={[...d.nguon, ...site.data.nguon]} anh={ghiCong} />
+    </KhungBang>
+    <CotQuangCao ben="phai" />
+  </div>
+</Goc>
+
+<style>
+  .nc-trang {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    justify-content: center;
+  }
+
+  @media (min-width: 1000px) {
+    .nc-trang {
+      grid-template-columns: var(--cot-qc) minmax(0, var(--khung-nc)) var(--cot-qc);
+    }
+  }
+
+  .nc-dau > * {
+    border-bottom: 1px solid var(--mau-vien-trang);
+  }
+
+  .nc-tieu-de {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 120px;
+    padding: 8px;
+    background: var(--nc-nen-tieu-de);
+  }
+
+  .nc-hang-menu {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 250px;
+    border-bottom: 0;
+  }
+
+  .nc-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 90px;
+    background: var(--nc-nen-logo);
+    border-left: 1px solid var(--mau-vien-trang);
+  }
+
+  .nc-logo__chu {
+    font-family: var(--phong-thu-phap);
+    font-weight: 700;
+    font-size: 2.5rem;
+    color: var(--mau-chu-trang);
+  }
+
+  .nc-giua {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 250px;
+  }
+
+  .nc-noi-dung {
+    padding: 16px 12px 24px;
+    text-align: center;
+  }
+
+  .nc-noi-dung :global(h2) {
+    color: var(--nc-chu-chay);
+  }
+
+  .nc-noi-dung :global(img) {
+    width: 300px;
+  }
+
+  .nc-cot-phai {
+    padding: 12px;
+    background: var(--nc-nen-cot-phai);
+    border-left: 1px solid var(--mau-vien-trang);
+    text-align: center;
+  }
+
+  .nc-cot-phai ul {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 12px;
+  }
+
+  .nc-cot-phai li {
+    margin-bottom: 12px;
+  }
+
+  .nc-cot-phai .ghi-chu {
+    color: var(--mau-chu);
+  }
+
+  .nc-cot-phai :global(svg) {
+    margin: 0 auto;
+  }
+
+  .nc-lien-he {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 6px;
+    justify-content: center;
+  }
+
+  .nc-lien-he li {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  @media (max-width: 767px) {
+    .nc-hang-menu,
+    .nc-giua {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .nc-logo,
+    .nc-cot-phai {
+      border-left: 0;
+      border-top: 1px solid var(--mau-vien-trang);
+    }
+
+    .nc-logo {
+      min-height: 60px;
+    }
+  }
+</style>

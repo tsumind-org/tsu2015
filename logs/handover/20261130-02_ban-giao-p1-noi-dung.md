@@ -3,7 +3,7 @@
 - **Mã phiếu**: 20261130-02
 - **Từ**: agent-tsu2015 (phiên P1) - **Đến**: phiên P2
 - **Thời điểm**: 21:10 30/11/2026
-- **Trạng thái**: MỞ
+- **Trạng thái**: ĐÃ XỬ LÝ
 - **Nhánh git**: `main` (chưa có remote - repo GitHub tạo ở P3)
 
 ## 1. Việc đã làm xong
@@ -58,4 +58,6 @@ Làm Phase **P2** theo `docs/PLAN.md`. Lưu ý thêm từ P1:
 
 ## 7. Kết quả xử lý (agent nhận điền sau khi thực hiện)
 
--
+- 30/11/2026 (phiên P2): đủ mọi mục ở phần 2 (route, menu, ảnh khung `thayBang`/`thayTuLam` với ô đúng kích thước,
+  ghi công ảnh ở chân trang + `/ve-do-an#ban-quyen`, Dancing Script, biểu mẫu trưng bày, ChuChay, `/ve-do-an`, test
+  route khớp 13 trang). Bàn giao tiếp: phiếu `20261130-03_ban-giao-p2-giao-dien.md`.

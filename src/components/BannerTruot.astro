@@ -1,0 +1,102 @@
+---
+/**
+ * Banner ảnh chạy qua lại (`<marquee behavior="alternate">` 2015) - CSS animation trong khung cắt (không làm trang
+ * cuộn ngang), có ô Dừng, đứng yên khi giảm chuyển động. Nền thay `AnhBanner1.jpg` (tham chiếu gãy năm 2015) = dải màu.
+ */
+import type { AnhKhung } from '../lib/du-lieu';
+import AnhKhungHien from './AnhKhungHien.astro';
+
+interface Props {
+  anh: AnhKhung[];
+  id: string;
+  cao?: number;
+}
+const { anh, id, cao = 187 } = Astro.props;
+const anhMo = anh.filter((a) => a.loai === 'mo');
+---
+
+<div class="banner-truot" data-vung="banner">
+  <div class="banner-truot__khung">
+    <div class="banner-truot__dai">
+      {
+        anhMo.map((a, i) => (
+          <AnhKhungHien
+            anh={a}
+            cao={cao}
+            rong={Math.round((cao * (a.rong ?? 4)) / (a.cao ?? 3))}
+            lop="banner-truot__anh"
+            uuTien={i < 2}
+          />
+        ))
+      }
+    </div>
+  </div>
+  <label class="nut-dung banner-truot__nut"><input type="checkbox" id={id} class="banner-truot__dung" /> Dừng ảnh chạy</label>
+</div>
+
+<style>
+  .banner-truot {
+    position: relative;
+    background: linear-gradient(135deg, var(--nc-banner-1), var(--nc-banner-2));
+    min-height: 189px;
+    padding: 1px 0;
+  }
+
+  .banner-truot__khung {
+    overflow: hidden;
+    container-type: inline-size;
+  }
+
+  .banner-truot__dai {
+    display: flex;
+    width: max-content;
+    gap: 4px;
+    animation: banner-qua-lai 24s ease-in-out infinite alternate;
+  }
+
+  .banner-truot__dai :global(.banner-truot__anh) {
+    display: block;
+    height: 187px;
+    width: auto;
+    max-width: none;
+  }
+
+  .banner-truot:hover .banner-truot__dai,
+  .banner-truot:focus-within .banner-truot__dai {
+    animation-play-state: paused;
+  }
+
+  .banner-truot:has(.banner-truot__dung:checked) .banner-truot__dai {
+    animation: none;
+  }
+
+  .banner-truot__nut {
+    position: absolute;
+    right: 4px;
+    bottom: 4px;
+    background: var(--mau-nen-kem);
+    padding: 2px 6px;
+  }
+
+  @keyframes banner-qua-lai {
+    to {
+      transform: translateX(min(0px, calc(100cqw - 100%)));
+    }
+  }
+
+  @media (max-width: 767px) {
+    .banner-truot {
+      min-height: 125px;
+    }
+
+    .banner-truot__dai :global(.banner-truot__anh) {
+      height: 123px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .banner-truot__dai {
+      animation: none;
+    }
+  }
+</style>

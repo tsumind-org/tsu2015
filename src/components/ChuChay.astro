@@ -1,0 +1,100 @@
+---
+/**
+ * Dòng chữ chạy thay thẻ <marquee> 2015: CSS animation, dừng khi rê chuột/tiêu điểm hoặc bật ô "Dừng" (WCAG 2.2.2),
+ * đứng yên khi người dùng chọn giảm chuyển động. 0 JavaScript.
+ */
+interface Props {
+  chu: string;
+  /** id duy nhất trong trang cho ô dừng. */
+  id: string;
+  /** Kiểu màu theo site. */
+  kieu?: 'nc' | 'nh' | 'cong';
+}
+const { chu, id, kieu = 'nc' } = Astro.props;
+const thoiLuong = chu.length > 120 ? 'dai' : chu.length > 60 ? 'vua' : 'ngan';
+---
+
+<section class={`chu-chay chu-chay--${kieu}`} aria-label="Dòng chữ chạy">
+  <p class="chu-chay__khung">
+    <span class={`chu-chay__chu chu-chay__chu--${thoiLuong}`}>{chu}</span>
+  </p>
+  <label class="nut-dung"><input type="checkbox" id={id} class="chu-chay__dung" /> Dừng chữ chạy</label>
+</section>
+
+<style>
+  .chu-chay {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 0 6px;
+  }
+
+  .chu-chay__khung {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    font-weight: bold;
+  }
+
+  .chu-chay--nc .chu-chay__khung {
+    color: var(--nc-chu-chay);
+  }
+
+  .chu-chay--nh .chu-chay__khung {
+    color: var(--nh-chu);
+    font-weight: normal;
+  }
+
+  .chu-chay--cong .chu-chay__khung {
+    color: var(--nc-chu-tieu-de);
+  }
+
+  .chu-chay__chu {
+    display: inline-block;
+    padding-left: 100%;
+    animation: chu-chay-qua 22s linear infinite;
+  }
+
+  .chu-chay__chu--vua {
+    animation-duration: 30s;
+  }
+
+  .chu-chay__chu--dai {
+    animation-duration: 45s;
+  }
+
+  .chu-chay:hover .chu-chay__chu,
+  .chu-chay:focus-within .chu-chay__chu,
+  .chu-chay:has(.chu-chay__dung:checked) .chu-chay__chu {
+    animation-play-state: paused;
+  }
+
+  .chu-chay:has(.chu-chay__dung:checked) .chu-chay__chu {
+    animation: none;
+    padding-left: 0;
+  }
+
+  .chu-chay:has(.chu-chay__dung:checked) .chu-chay__khung {
+    white-space: normal;
+  }
+
+  @keyframes chu-chay-qua {
+    to {
+      transform: translateX(-100%);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .chu-chay__chu {
+      animation: none;
+      padding-left: 0;
+    }
+
+    .chu-chay__khung {
+      white-space: normal;
+    }
+  }
+</style>

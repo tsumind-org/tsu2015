@@ -1,0 +1,48 @@
+---
+/**
+ * Bảng bố cục 2015 (`<table width=1050 border=1>`) dựng lại bằng CSS: rộng tối đa đúng số đo gốc, co giãn theo màn
+ * hình, viền ô theo `bordercolor`. Các hàng bên trong do layout từng site sắp bằng CSS Grid.
+ */
+interface Props {
+  kieu: 'nc' | 'nh' | 't5' | 'cong';
+}
+const { kieu } = Astro.props;
+---
+
+<div class={`khung-bang khung-bang--${kieu}`} data-vung="bang"><slot /></div>
+
+<style>
+  .khung-bang {
+    width: 100%;
+    margin: 0 auto;
+    border: 1px solid var(--mau-vien-trang);
+  }
+
+  .khung-bang--nc,
+  .khung-bang--cong {
+    max-width: var(--khung-nc);
+  }
+
+  .khung-bang--nh {
+    max-width: var(--khung-nh);
+    border: 1px solid var(--nh-vien);
+    padding: 5px;
+  }
+
+  .khung-bang--t5 {
+    max-width: var(--khung-t5);
+    background: var(--t5-nen-bang);
+  }
+
+  .khung-bang > :global(*) {
+    border-bottom: 1px solid var(--mau-vien-trang);
+  }
+
+  .khung-bang--nh > :global(*) {
+    border-bottom: 0;
+  }
+
+  .khung-bang > :global(:last-child) {
+    border-bottom: 0;
+  }
+</style>

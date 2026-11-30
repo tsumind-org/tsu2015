@@ -49,7 +49,8 @@ xuất tại repo `tsudev-standards` theo `.standards/docs/SYNC.md` mục 1.
 ```bash
 npm ci --ignore-scripts      # từ P1
 npm run dev                  # Astro dev + wrangler (từ P5)
-npm run check && npm test    # astro check, lint, Vitest, Playwright
+npm run check && npm test    # astro check, cổng nội dung/tương phản/màu/chuyển hướng, Vitest
+npm run build && npm run kiem-html && npm run test:e2e   # html-validate + Playwright (axe, 360px, so bản 2015)
 ./scripts/check-standards.sh
 ```
 
@@ -65,6 +66,9 @@ npm run check && npm test    # astro check, lint, Vitest, Playwright
 ### B.4. Điểm lệch chuẩn đã biết
 
 - Dùng Astro thay Next.js mặc định - hợp lệ cho site nội dung tĩnh, ghi ở ADR-0001 mục 6.
+- Bảng màu 2015 riêng (`src/styles/tokens.css`), chỉ chế độ Sáng, không theo token/bản sắc của hệ thiết kế chung -
+  ADR-0003. Ngưỡng tương phản vẫn giữ (`scripts/kiem-tuong-phan.ts`).
+- `.central-login-allow`: biểu mẫu Đăng ký 2015 chỉ trưng bày (vô hiệu, không `<form>`), không phải màn đăng nhập.
 
 ### B.5. Việc riêng của repo cần biết trước khi sửa
 
