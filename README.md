@@ -30,4 +30,8 @@ npm run kiem-html && npm run test:e2e
 - [Nghiệm thu](docs/NGHIEM_THU.md), [nhật ký thay đổi](CHANGELOG.md), [kế hoạch](docs/PLAN.md)
 - [Báo lỗ hổng](SECURITY.md)
 
+## Giấy phép
+
+Mã nguồn theo [AGPL-3.0-only](LICENSE). Ảnh, thơ trích dẫn, phông và tên TsuMIND có điều kiện riêng, xem [NOTICE](NOTICE).
+
 © 2015-2026 TsuMIND.

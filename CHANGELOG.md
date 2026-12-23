@@ -15,6 +15,7 @@ Dự kiến là 1.0.0, gắn tag sau lần triển khai đầu tiên.
 - Tìm kiếm không dấu, dữ liệu có cấu trúc, ảnh chia sẻ, đọc lại khi mất mạng.
 - Chính sách dữ liệu cá nhân, điều khoản, `security.txt`.
 - CI, quét bảo mật và script triển khai.
+- Giấy phép AGPL-3.0-only cho mã nguồn.
 
 ### Sửa
 

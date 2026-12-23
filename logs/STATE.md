@@ -5,14 +5,13 @@
 
 ## Chờ chủ dự án
 
-1. `[OWNER]` **CI GitHub không khởi động job** (thanh toán hoặc hạn mức của tài khoản). Vì vậy PR #4 đến #10 chưa có check xanh và chưa gộp.
-2. `[OWNER]` **Gộp PR** theo thứ tự #4, #5, #6, #7, #8, #9, #10 (xếp chồng, đổi base về `main` sau mỗi lần gộp).
-3. `[OWNER]` **Token Cloudflare** cho lần triển khai đầu: `docs/HA_TANG.md` mục 1.
-4. `[OWNER]` **Turnstile**: tạo widget, `docs/HA_TANG.md` mục 2. Chưa có thì sổ lưu bút chỉ đọc.
-5. `[OWNER]` **Tên miền trang quản trị** và email được vào: `docs/HA_TANG.md` mục 3.
-6. `[OWNER]` **Sổ lưu bút lưu dữ liệu trên máy chủ**: duyệt ngày 30/11/2026, trước ADR-0008 của bộ quy ước (dữ liệu ở thiết bị). Cần
-   xác nhận ngoại lệ (phiếu NB1R).
-7. `[OWNER]` **Bên kiểm soát dữ liệu** ở `/privacy/` chỉ ghi "TsuMIND". Mẫu pháp lý muốn tên và địa chỉ đầy đủ.
+1. `[OWNER]` **Đổi repo sang Public** (agent bị chặn lệnh đổi hiển thị). Repo Public thì CI chạy miễn phí, hết tắc.
+2. `[OWNER]` **Token Cloudflare** đặt vào environment `production`: `docs/HA_TANG.md` mục 1. Turnstile do script tự tạo.
+3. `[OWNER]` **Tên miền trang quản trị** và email được vào: `docs/HA_TANG.md` mục 3. Chưa có thì lời lưu bút nằm chờ, chưa duyệt được.
+4. `[OWNER]` **Hồ sơ đánh giá tác động dữ liệu cá nhân**: ADR-0005 mục 5.
+
+Agent làm ngay sau việc 1: tạo environment `production` chỉ cho `main`, bật CodeQL, secret scanning, push protection, ruleset; chạy lại CI; gộp PR
+#4 đến #11 theo thứ tự khi xanh; đặt `TRIEN_KHAI=1` sau việc 2.
 
 ## Hàng đợi task (làm từ trên xuống)
 
@@ -47,7 +46,7 @@
 - 30/11/2026 - Giao diện 2015: bảng màu riêng (chỉnh 3 màu cho đủ tương phản), chỉ chế độ Sáng, CSS ngoài, 0 JS - `docs/adr/ADR-0003-giao-dien-2015-lech-he-thiet-ke.md`
 
 - 24/12/2026 - Quản trị là Worker riêng, tìm kiếm tự viết, API tên tiếng Anh - `docs/adr/ADR-0004-phan-dong-quan-tri-tim-kiem.md`
-- 24/12/2026 - Repo giữ Private (HD-0248, HD-0250), thay cho "repo Public" ở Q7
+- 24/12/2026 - Repo Public, AGPL-3.0-only, thông tin pháp lý ghi TsuMIND - `docs/adr/ADR-0005-repo-public-giay-phep-phap-ly.md`
 
 ## Sự cố bảo mật
 

@@ -5,7 +5,7 @@
  *   npm run trien-khai                   # Worker công khai
  *   npm run trien-khai -- --quan-tri     # Worker quản trị (sau khi Access đã phủ tên miền, docs/HA_TANG.md)
  *
- * Quyền lấy từ `wrangler login` hoặc biến CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID. Script không in giá trị bí mật nào.
+ * Quyền lấy từ biến CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID (docs/HA_TANG.md mục 1). Script không in giá trị bí mật nào.
  */
 import { execFileSync, spawnSync } from 'node:child_process';
 import { randomBytes } from 'node:crypto';
@@ -41,6 +41,29 @@ function baoDamR2(ten) {
   if (spawnSync('npx', ['wrangler', 'r2', 'bucket', 'info', ten], { stdio: 'ignore' }).status !== 0) {
     wranglerHien(['r2', 'bucket', 'create', ten, '--location', 'apac']);
   }
+}
+
+/** Tìm widget Turnstile của website, chưa có thì tạo. Trả về undefined khi token không có quyền Turnstile. */
+async function layTurnstile() {
+  const { CLOUDFLARE_API_TOKEN: token, CLOUDFLARE_ACCOUNT_ID: tk } = process.env;
+  if (!token || !tk) return undefined;
+  const goi = async (duong, than) => {
+    const tl = await fetch(`https://api.cloudflare.com/client/v4/accounts/${tk}/challenges/widgets${duong}`, {
+      method: than ? 'POST' : 'GET',
+      headers: { authorization: `Bearer ${token}`, 'content-type': 'application/json' },
+      ...(than && { body: JSON.stringify(than) }),
+      signal: AbortSignal.timeout(15_000),
+    });
+    if (tl.status === 401 || tl.status === 403) return undefined;
+    const kq = await tl.json().catch(() => undefined);
+    // Chỉ in mã lỗi: thân trả về có thể chứa secret của widget.
+    if (!tl.ok || !kq?.success) dung(`Turnstile trả ${tl.status}, mã lỗi ${(kq?.errors ?? []).map((e) => e.code).join(', ')}`);
+    return kq.result;
+  };
+  const ds = await goi('?per_page=1000');
+  if (!ds) return undefined;
+  const co = ds.find((w) => w.name === 'tsu2015' && w.domains.includes(MIEN));
+  return co ? goi(`/${co.sitekey}`) : goi('', { name: 'tsu2015', domains: [MIEN], mode: 'managed' });
 }
 
 const tenBiMat = (tep) => new Set(JSON.parse(wrangler(['secret', 'list', '--config', tep, '--format', 'json'])).map((b) => b.name));
@@ -79,6 +102,7 @@ const commit = (ten) => execFileSync('git', ['rev-parse', ten], { encoding: 'utf
 if (commit('HEAD') !== commit('origin/main')) dung('chỉ triển khai đúng commit của origin/main');
 
 const cauHinh = docCauHinh(nguon);
+let turnstile;
 if (QUAN_TRI) {
   const { QUAN_TRI_MIEN, ACCESS_NHOM, ACCESS_AUD, ACCESS_AUD_NHAY } = process.env;
   if (!QUAN_TRI_MIEN || !ACCESS_NHOM || !ACCESS_AUD || !ACCESS_AUD_NHAY) {
@@ -88,8 +112,9 @@ if (QUAN_TRI) {
   if (!tl?.headers.get('location')?.startsWith(`https://${ACCESS_NHOM}/`)) dung(`${QUAN_TRI_MIEN} chưa nằm sau Cloudflare Access`);
   cauHinh.vars = { ACCESS_NHOM, ACCESS_AUD, ACCESS_AUD_NHAY };
   cauHinh.routes = [{ pattern: QUAN_TRI_MIEN, custom_domain: true }];
-} else if (process.env.TURNSTILE_SITE_KEY) {
-  cauHinh.vars.TURNSTILE_SITE_KEY = process.env.TURNSTILE_SITE_KEY;
+} else {
+  turnstile = await layTurnstile();
+  cauHinh.vars.TURNSTILE_SITE_KEY = turnstile?.sitekey ?? process.env.TURNSTILE_SITE_KEY ?? '';
 }
 
 execFileSync('npm', ['run', 'build'], { stdio: 'inherit' });
@@ -108,6 +133,11 @@ if (QUAN_TRI) {
   if (!biMat.has('BI_MAT_BAM')) {
     wrangler(['secret', 'put', 'BI_MAT_BAM', '--config', tep], { input: randomBytes(32).toString('base64url') });
     console.log('trien-khai: đã sinh BI_MAT_BAM ngẫu nhiên và gửi thẳng lên Cloudflare, không lưu ở máy');
+  }
+  if (turnstile?.secret) {
+    wrangler(['secret', 'put', 'TURNSTILE_SECRET', '--config', tep], { input: turnstile.secret });
+    biMat.add('TURNSTILE_SECRET');
+    console.log('trien-khai: đã nối Turnstile');
   }
   if (!biMat.has('TURNSTILE_SECRET') || !cauHinh.vars.TURNSTILE_SITE_KEY) {
     console.log('CÒN THIẾU Turnstile: sổ lưu bút đang chỉ đọc (docs/HA_TANG.md mục 2)');

@@ -41,7 +41,7 @@ xuất tại repo `tsudev-standards` theo `.standards/docs/SYNC.md` mục 1.
   Kỷ niệm 20/11, Núi Cấm THK5), giữ diện mạo 2015, nền tảng 2026.
 - **Loại**: website (hình trạng A). **Stack**: Astro 7 + TypeScript (ADR-0002), islands TS thuần, Cloudflare Workers (static
   assets + Hono) + D1 + Durable Objects + R2 + Turnstile + Access; tìm kiếm tự viết (ADR-0004). Lý do: `docs/adr/ADR-0001-kien-truc-tsu2015.md`.
-- **Tên miền**: `https://2015.tsumind.com` (không có staging, xem `docs/HA_TANG.md` mục 6). **Repo**: `tsumind-org/tsu2015` (**Private**).
+- **Tên miền**: `https://2015.tsumind.com` (không có staging, xem `docs/HA_TANG.md` mục 6). **Repo**: `tsumind-org/tsu2015` (Public từ khi chủ dự án đổi, AGPL-3.0-only, ADR-0005).
 - **Nền tảng theo giai đoạn**: chỉ website. **Website sản phẩm**: chính nó (`docs/ARCHITECTURE.md`).
 - **Kế hoạch theo Phase**: `docs/PLAN.md` - MỘT Phase mỗi ngữ cảnh, xong thì bàn giao và DỪNG.
 
@@ -81,6 +81,7 @@ npm run trien-khai -- --thu  # đóng gói thử
 - Nội dung bên thứ ba (quảng cáo, nhúng ngoài, bài báo AGO, 2 bài hát) xử lý theo PLAN Q4 - KHÔNG chép lại nguyên văn.
 - Không có đăng nhập/đăng ký cho khách. Quản trị chỉ qua Cloudflare Access + Worker tự xác minh JWT.
 - Không văn bản "do AI thực hiện" trong README/giao diện/commit (quy tắc máy chủ dự án).
-- Token: chủ dự án tự nạp; agent bị chặn đọc `~/.config/tsumind`. Không in giá trị.
+- Token Cloudflare chỉ nằm trong environment `production` của GitHub (`docs/HA_TANG.md` mục 1). Agent không đọc `~/.config/tsumind`.
+- Repo Public: không ghi thông tin riêng của máy, tài khoản hay repo Private vào tệp, commit, PR.
 - `compressHTML: true` là cố ý: kiểu nén mặc định của Astro 7 nuốt dấu cách trước liên kết. Cổng ở `scripts/sinh-headers.ts` bắt lỗi này.
 - Chạy e2e riêng, không cùng lúc với cổng khác: máy quá tải làm Firefox hết giờ.

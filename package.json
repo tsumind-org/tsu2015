@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "description": "Tsu 2015 - bảo tàng số các website dự án thời sinh viên của TsuMIND",
   "type": "module",
-  "license": "UNLICENSED",
+  "license": "AGPL-3.0-only",
   "engines": {
     "node": ">=22.12.0"
   },

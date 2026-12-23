@@ -2,26 +2,38 @@
 
 ## 1. Triển khai website
 
-Cần biến `CLOUDFLARE_API_TOKEN` và `CLOUDFLARE_ACCOUNT_ID` của riêng dự án (không dùng phiên `wrangler login` chung). Quyền của token:
-Workers Scripts, D1, Workers R2 Storage (đều Edit) ở tài khoản; Workers Routes và DNS (Edit) ở zone `tsumind.com`.
+`main` xanh thì job `trien-khai` trong `ci.yml` tự chạy `npm run trien-khai`: tạo D1, R2, widget Turnstile nếu chưa có, chạy migration,
+triển khai, sinh `BI_MAT_BAM` lần đầu, rồi kiểm website đang chạy đúng bản vừa dựng. Bật bằng biến `TRIEN_KHAI=1` của repo.
+
+Token chỉ nằm trong **environment `production`** của GitHub (chỉ nhánh `main` dùng được), không lưu ở máy và agent không đọc được.
+
+### Tạo token (chủ dự án làm một lần)
+
+Dùng **User API token**, không dùng account-owned token: loại đó chưa hỗ trợ Turnstile.
+
+1. Mở <https://dash.cloudflare.com/profile/api-tokens>, chọn **Create token**, rồi tạo từ đầu (**Start from scratch** hoặc **Create Custom Token**).
+   Tên: `tsu2015-ci`.
+2. Quyền cấp tài khoản, chỉ chọn tài khoản chứa `tsumind.com`: Workers Scripts **Edit**, D1 **Edit**, Workers R2 Storage **Edit**,
+   Turnstile **Edit**, Account Settings **Read**.
+3. Quyền cấp zone, chỉ chọn zone `tsumind.com`: Workers Routes **Edit**, DNS **Edit**, Zone **Read**.
+4. Hạn dùng: 90 ngày. Không đặt lọc địa chỉ IP, vì máy chạy của GitHub đổi IP liên tục.
+5. Tạo rồi sao chép token (chỉ hiện một lần). Account ID nằm ở **Workers & Pages** > **Account Details**.
+6. Trong repo GitHub: **Settings** > **Environments** > **production** > **Add environment secret**, thêm `CLOUDFLARE_API_TOKEN` và
+   `CLOUDFLARE_ACCOUNT_ID`.
+
+R2 phải được bật sẵn cho tài khoản (**Storage & databases** > **R2** > **Overview**).
+
+### Chạy tay khi cần
 
 ```
 npm run trien-khai -- --thu     # đóng gói thử, không gửi gì
-npm run trien-khai              # từ đúng commit của origin/main
+npm run trien-khai              # từ đúng commit của origin/main, cần hai biến CLOUDFLARE_* ở trên
 ```
-
-Script tạo D1 và R2 nếu chưa có, chạy migration, triển khai, sinh `BI_MAT_BAM` lần đầu, rồi kiểm website đang chạy đúng bản vừa dựng.
-
-**Tự động từ CI**: đặt secret `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` và biến `TRIEN_KHAI=1`, `TURNSTILE_SITE_KEY` trong repo.
-Khi đó mỗi lần `main` xanh, job `trien-khai` chạy cùng script.
 
 ## 2. Turnstile cho sổ lưu bút
 
-Chưa có Turnstile thì sổ lưu bút chỉ đọc; phần còn lại của website chạy bình thường.
-
-1. Cloudflare > Turnstile > Add widget: tên `tsu2015`, hostname `2015.tsumind.com`, chế độ Managed.
-2. Đặt site key vào biến `TURNSTILE_SITE_KEY` rồi triển khai lại.
-3. `npx wrangler secret put TURNSTILE_SECRET --config wrangler.trien-khai.json`, dán secret key.
+Script tự tạo widget `tsu2015` (chế độ Managed, chỉ cho `2015.tsumind.com`) và gửi secret thẳng từ Cloudflare sang Worker. Token thiếu
+quyền Turnstile thì sổ lưu bút chỉ đọc; phần còn lại của website chạy bình thường.
 
 ## 3. Trang quản trị
 
@@ -53,4 +65,4 @@ trong 2 ngày làm việc, xoá trong 20 ngày. Lời đã xoá rời khỏi b�
 
 - **Staging**: chỉ dùng khi có Access che; hiện thay bằng `npm run preview` với D1, R2, Durable Object cục bộ.
 - **WAF, DNS, chuyển hướng cấp zone**: thuộc repo hạ tầng của `tsumind.com`.
-- **CodeQL, ruleset**: repo Private trên gói miễn phí không có. Thay bằng Semgrep, gitleaks và các cổng trong `ci.yml`.
+- **CodeQL, secret scanning, ruleset**: cấu hình ở GitHub, bật khi repo thành Public (ADR-0005).
