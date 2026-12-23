@@ -33,7 +33,7 @@ CI trên `main` xanh, gồm WebKit (Safari) 1366 và 360, OSV-Scanner và CodeQL
 | `npm run check` (kiểu, nội dung, tương phản, màu, chuyển hướng) | 0 lỗi |
 | Vitest | 54 đạt |
 | Test trong môi trường Workers (Durable Object, R2 cục bộ) | 45 đạt |
-| Playwright: Chromium 1366, 768, 360 và Firefox | 174 đạt, 15 bỏ qua |
+| Playwright: Chromium 1366, 768, 360 và Firefox | 178 đạt, 15 bỏ qua |
 | axe | 0 lỗi |
 | html-validate | 0 lỗi |
 | Semgrep, gitleaks toàn lịch sử | 0 phát hiện |

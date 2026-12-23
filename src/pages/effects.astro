@@ -183,8 +183,10 @@ const tep = (id: string): string => hieuUng.get(id)?.tepGoc[0] ?? '';
     background: var(--nc-nen-logo);
   }
 
+  /* Giữ chỗ từ đầu: hiện muộn mà đẩy trang xuống thì cú bấm ở chân trang bị trượt. */
   .hu-chieu__nut {
-    display: none;
+    display: flex;
+    visibility: hidden;
     flex-wrap: wrap;
     align-items: center;
     gap: 6px;
@@ -192,7 +194,7 @@ const tep = (id: string): string => hieuUng.get(id)?.tepGoc[0] ?? '';
   }
 
   .hu-chieu:global(.co-js) .hu-chieu__nut {
-    display: flex;
+    visibility: visible;
   }
 
   .hu-chieu button {

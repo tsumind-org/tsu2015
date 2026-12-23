@@ -38,6 +38,24 @@ test('sao rơi: chạy khi cho phép, dừng khi bấm Tắt hiệu ứng, nhớ
   expect(await page.locator('.hu-logo img').evaluate((e) => getComputedStyle(e).animationName)).toBe('none');
 });
 
+test('mã hiệu ứng tải chậm không làm trang đổi chiều cao', async ({ page }) => {
+  let mo = (): void => {};
+  const cho = new Promise<void>((xong) => (mo = xong));
+  await page.route(/_astro\/trinh-chieu/, async (r) => {
+    await cho;
+    await r.continue();
+  });
+  const cao = () => page.evaluate(() => document.documentElement.scrollHeight);
+  await page.goto('/effects/');
+  const khung = page.getByRole('group', { name: 'Banner trình chiếu', includeHidden: true });
+  await khung.scrollIntoViewIfNeeded();
+  await expect(khung).not.toHaveClass(/co-js/);
+  const truoc = await cao();
+  mo();
+  await expect(khung).toHaveClass(/co-js/);
+  expect(await cao()).toBe(truoc);
+});
+
 test('giảm chuyển động: canvas có hình tĩnh, không chuyển động', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/effects/');
