@@ -91,7 +91,7 @@ jobs:
             https://github.com/lycheeverse/lychee/releases/download/lychee-v0.24.2/lychee-x86_64-unknown-linux-gnu.tar.gz
           echo "${LYCHEE_SHA256}  $RUNNER_TEMP/lychee.tar.gz" | sha256sum -c -
           mkdir "$RUNNER_TEMP/lychee" && tar -xzf "$RUNNER_TEMP/lychee.tar.gz" -C "$RUNNER_TEMP/lychee"
-          "$(find "$RUNNER_TEMP/lychee" -type f -name lychee)" --offline --root-dir "$PWD/dist" --include-fragments --no-progress dist
+          "$(find "$RUNNER_TEMP/lychee" -type f -name lychee)" --offline --root-dir "$PWD/dist" --index-files index.html --include-fragments --no-progress dist
       - name: Không sinh tệp rác sau dựng
         run: test -z "$(git status --porcelain)" || { git status --porcelain; exit 1; }
 

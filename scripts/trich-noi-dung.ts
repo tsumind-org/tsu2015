@@ -129,7 +129,7 @@ export function sangMarkdown(node: Node, tepTrang: string): string {
     case 'a': {
       const href = thuocTinh(el, 'href') ?? '';
       const t = con().trim();
-      if (!href || href === '#' || href.startsWith('javascript:')) return t;
+      if (!href || href === '#' || /^\s*(?:javascript|data|vbscript):/i.test(href)) return t;
       return `[${t}](${href})`;
     }
     default:
