@@ -15,6 +15,7 @@ export function kiemNoiTuyen(html: string): string[] {
     if (/\bsrc\s*=/.test(tt) || /type\s*=\s*["']?application\/ld\+json/.test(tt)) continue;
     loi.push(`script nội tuyến: ${m[0]}`);
   }
+  if (html.includes('\u2014')) loi.push('gạch dài U+2014 (quy ước chỉ dùng "-")');
   if (/<style\b/i.test(html)) loi.push('thẻ <style> nội tuyến');
   if (/<[a-z][^>]*\sstyle\s*=/i.test(html)) loi.push('thuộc tính style');
   if (/<[a-z][^>]*\son[a-z]+\s*=/i.test(html)) loi.push('thuộc tính sự kiện on...');

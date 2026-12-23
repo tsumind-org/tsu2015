@@ -37,3 +37,7 @@ PLAN đặt trang quản trị ở `/quan-tri` trong Worker công khai. `CONTROL
 
 PLAN chọn Pagefind. Pagefind cần `'wasm-unsafe-eval'` trong CSP và không so khớp bỏ dấu tiếng Việt theo `SEARCH_AND_FILTER.md`.
 Website chỉ có khoảng 20 trang, nên dùng một chỉ mục JSON tĩnh sinh lúc dựng và bộ so khớp tự viết, giữ nguyên CSP.
+
+Service worker lấy trang từ mạng trước, chỉ dùng bản đã lưu khi mất mạng hoặc mạng chậm quá 4 giây. PLAN ghi
+"stale-while-revalidate"; cách đó cho người đọc thấy bản cũ ngay cả khi có mạng nên không dùng. Mọi trang chữ được lưu sẵn, ảnh chỉ
+lưu khi đã xem. Cloudflare Web Analytics để TẮT như PLAN.

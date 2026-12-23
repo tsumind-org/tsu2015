@@ -48,7 +48,7 @@ test('menu: trang hiện tại có aria-current, mục 2015 chưa làm không b�
 test('biểu mẫu trưng bày: không có <form>, mọi ô bị vô hiệu', async ({ page }) => {
   for (const duongDan of ['/20-11/dang-ky/', '/nui-cam/ho-tro/']) {
     await page.goto(duongDan);
-    await expect(page.locator('form')).toHaveCount(0);
+    await expect(page.locator('form:not([role=search])')).toHaveCount(0);
     await expect(page.locator('fieldset[disabled]')).toHaveCount(1);
     for (const o of await page.locator('input, select, textarea, button').all()) {
       if (await o.evaluate((e) => e.closest('fieldset[disabled]') !== null)) await expect(o).toBeDisabled();

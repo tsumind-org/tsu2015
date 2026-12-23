@@ -22,18 +22,18 @@ nguon:
 > _Ngồi trên cao, nghĩ mông lung_
 > _Cỏ tươi, đồng rộng, trời trong bốn bề…_
 >
-> -- Trích, chưa rõ tác giả
+> \- Trích, chưa rõ tác giả
 
 \* \* \*
 
 > …Quán lẻ loi cứ là quán núi
 > Cứ là hoa mọc trên đá, nhiêu khê…
 >
-> -- Trích, chưa rõ tác giả
+> \- Trích, chưa rõ tác giả
 
 \* \* \*
 
 > Lên núi tập ngồi trơ như đá
 > Gió không hương mưa nắng không hồn…
 >
-> -- Trích thơ Chim Trắng
+> \- Trích thơ Chim Trắng

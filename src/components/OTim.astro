@@ -1,0 +1,51 @@
+---
+/** Ô tìm nhanh ở menu: biểu mẫu GET thường, chạy được cả khi JavaScript chưa tải. Phím "/" đưa con trỏ vào đây. */
+---
+
+<form class="o-tim" action="/search/" method="get" role="search" aria-label="Tìm nhanh">
+  <input type="search" name="q" aria-label="Từ cần tìm" placeholder="Tìm... (phím /)" maxlength="100" required autocomplete="off" data-o-tim />
+  <button type="submit">Tìm</button>
+</form>
+
+<style>
+  .o-tim {
+    display: flex;
+    justify-content: center;
+    gap: 4px;
+    padding: 4px;
+  }
+
+  .o-tim input,
+  .o-tim button {
+    min-height: 36px;
+    padding: 2px 8px;
+    font: inherit;
+    color: var(--mau-chu);
+    background: var(--nh-giay);
+    border: 1px solid var(--mau-chu);
+    border-radius: 0;
+  }
+
+  .o-tim input {
+    width: 170px;
+    min-width: 0;
+  }
+
+  .o-tim input::placeholder {
+    color: var(--mau-ghi-chu);
+    opacity: 1;
+  }
+
+  .o-tim button {
+    white-space: nowrap;
+    background: var(--nc-nen-cot-phai);
+    cursor: pointer;
+  }
+
+  @media (pointer: coarse) {
+    .o-tim input,
+    .o-tim button {
+      min-height: 44px;
+    }
+  }
+</style>

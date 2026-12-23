@@ -48,6 +48,6 @@ Có nhiều giả thuyết về cái tên núi Cấm:
 > _Có người lại nói rằng sở dĩ tên núi Cấm được đặt ra là vì vùng núi này cao nhất, cây cối mọc tràn lan dày bịt, đá nằm
 > ngang dọc gồ ghề…_
 >
-> -- Trích Nguyễn Văn Hầu
+> \- Trích Nguyễn Văn Hầu
 
 _Nguồn: Wikipedia tiếng Việt, bài “Núi Cấm” (CC BY-SA 3.0), có lược bớt._

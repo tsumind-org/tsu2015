@@ -18,11 +18,11 @@ nguon:
 > _Ngày ngày cắp sách đến trường_
 > _Cơm cha áo mẹ tình thương cô thầy_
 >
-> -- Ca dao
+> \- Ca dao
 
 > Khi sinh ra, cha mẹ cho ta hình hài, dáng đứng, cho ta dòng sữa mát lành và nuôi ta lớn lên. Rồi cuộc đời lại bước
 > sang một hướng đi mới khi ta cắp sách đến trường, cho ta gặp những người cha, người mẹ thứ hai…
 >
-> -- Trích bài văn sưu tầm năm 2015, chưa rõ tác giả
+> \- Trích bài văn sưu tầm năm 2015, chưa rõ tác giả
 
 Nhân ngày Nhà giáo Việt Nam 20/11, trang này gửi lời tri ân tới các thầy cô đã dìu dắt những bước đầu học làm web.

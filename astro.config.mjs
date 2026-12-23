@@ -14,7 +14,11 @@ export default defineConfig({
     inlineStylesheets: 'never',
   },
   markdown: {
-    processor: unified({ remarkPlugins: [remarkNgatDongTho], rehypePlugins: [rehypeAnh] }),
+    processor: unified({
+      // Quy ước chỉ dùng gạch "-": không cho đổi "--" thành gạch dài.
+      smartypants: { dashes: false },
+      remarkPlugins: [remarkNgatDongTho], rehypePlugins: [rehypeAnh],
+    }),
   },
   // Script luôn là tệp ngoài để CSP không cần băm hay 'unsafe-inline'.
   vite: { build: { assetsInlineLimit: 0 } },

@@ -5,6 +5,7 @@ import KhungBang from '../components/KhungBang.astro';
 import TieuDe from '../components/TieuDe.astro';
 import ChuChay from '../components/ChuChay.astro';
 import ChanTrang from '../components/ChanTrang.astro';
+import OTim from '../components/OTim.astro';
 import type { AnhMo } from '../lib/du-lieu';
 
 interface Props {
@@ -15,8 +16,10 @@ interface Props {
   chuChay?: string;
   ghiCong?: AnhMo[];
   khongChiMuc?: boolean;
+  /** Trang tìm kiếm có ô riêng nên bỏ ô ở menu. */
+  coOTim?: boolean;
 }
-const { title, description, tieuDe, phuDe, chuChay, ghiCong = [], khongChiMuc = false } = Astro.props;
+const { title, description, tieuDe, phuDe, chuChay, ghiCong = [], khongChiMuc = false, coOTim = true } = Astro.props;
 const MENU = [
   { nhan: 'Trang cổng', href: '/' },
   { nhan: 'Núi Cấm', href: '/nui-cam/' },
@@ -47,6 +50,7 @@ const hienTai = Astro.url.pathname.replace(/\/?$/, '/');
           ))
         }
       </ul>
+      {coOTim && <OTim />}
     </nav>
     {chuChay && <ChuChay chu={chuChay} id="dung-chu-chay" kieu="cong" />}
     <main id="noi-dung" class="cong-noi-dung" data-vung="noi-dung">
