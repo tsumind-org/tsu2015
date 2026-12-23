@@ -15,4 +15,4 @@ export const TRANG_GOC = [
   '/thk5/tin-tuc/',
 ] as const;
 
-export const TAT_CA = ['/', '/ve-do-an/', '/effects/', '/guestbook/', '/search/', ...TRANG_GOC] as const;
+export const TAT_CA = ['/', '/ve-do-an/', '/effects/', '/guestbook/', '/search/', '/privacy/', '/terms/', ...TRANG_GOC] as const;

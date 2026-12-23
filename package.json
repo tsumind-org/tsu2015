@@ -10,7 +10,7 @@
   },
   "scripts": {
     "dev": "ASTRO_TELEMETRY_DISABLED=1 astro dev",
-    "build": "ASTRO_TELEMETRY_DISABLED=1 astro build && tsx scripts/sinh-tim-kiem.ts && tsx scripts/sinh-headers.ts && tsx scripts/dung-quan-tri.ts",
+    "build": "ASTRO_TELEMETRY_DISABLED=1 astro build && tsx scripts/sinh-tim-kiem.ts && tsx scripts/sinh-headers.ts && tsx scripts/sinh-site-json.ts && tsx scripts/dung-quan-tri.ts",
     "preview": "wrangler dev --local --port 4329 --show-interactive-dev-session=false --var TURNSTILE_HOST: --var TURNSTILE_SITE_KEY:1x00000000000000000000AA --var TURNSTILE_SECRET:1x0000000000000000000000000000000AA --var BI_MAT_BAM:chi-dung-o-may-phat-trien-khong-phai-bi-mat",
     "check": "ASTRO_TELEMETRY_DISABLED=1 astro check && tsc --noEmit -p tsconfig.scripts.json && tsc --noEmit -p tsconfig.worker.json && tsx scripts/kiem-noi-dung.ts && tsx scripts/xoa-exif.ts --kiem && tsx scripts/kiem-tuong-phan.ts && tsx scripts/kiem-giao-dien.ts && tsx scripts/sinh-chuyen-huong.ts --kiem",
     "test": "vitest run",
@@ -23,6 +23,7 @@
     "kiem-tuong-phan": "tsx scripts/kiem-tuong-phan.ts",
     "kiem-giao-dien": "tsx scripts/kiem-giao-dien.ts",
     "sinh-og": "node scripts/sinh-og.mjs",
+    "trien-khai": "node scripts/trien-khai.mjs",
     "lighthouse": "node scripts/do-lighthouse.mjs",
     "bat-hook": "ln -sf ../../.githooks/pre-commit .git/hooks/pre-commit",
     "test:worker": "vitest run --config vitest.worker.config.ts"

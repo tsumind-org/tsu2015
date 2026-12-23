@@ -15,7 +15,8 @@
     { "name": "GIOI_HAN_LON", "namespace_id": "2015003", "simple": { "limit": 10, "period": 60 } }
   ],
   "vars": { "ACCESS_NHOM": "", "ACCESS_AUD": "", "ACCESS_AUD_NHAY": "" },
-  "observability": { "enabled": true },
+  // Nhật ký từng lượt gọi giữ header có địa chỉ IP: tắt, chỉ giữ dòng lỗi do mã tự ghi (/privacy/ mục 2).
+  "observability": { "enabled": true, "logs": { "enabled": true, "invocation_logs": false } },
   "workers_dev": false,
   "preview_urls": false
 }

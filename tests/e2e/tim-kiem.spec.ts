@@ -46,6 +46,11 @@ test('tệp cho máy tìm kiếm', async ({ request }) => {
   for (const i of mf.icons) expect((await request.get(i.src)).status(), i.src).toBe(200);
 });
 
+test('danh tính bản dựng và security.txt', async ({ request }) => {
+  expect(await (await request.get('/.well-known/tsudev/site.json')).json()).toMatchObject({ product: 'tsu2015', commit: expect.stringMatching(/^[0-9a-f]{40}$/) });
+  expect(await (await request.get('/.well-known/security.txt')).text()).toContain('Contact: mailto:security@tsumind.com');
+});
+
 test.describe('mất mạng', () => {
   test.use({ serviceWorkers: 'allow' });
 

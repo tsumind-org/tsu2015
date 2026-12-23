@@ -14,7 +14,7 @@ const chinh = ['may-tinh-1366', 'may-tinh-bang-768', 'dien-thoai-360'];
 export default defineConfig({
   testDir: 'tests/e2e',
   fullyParallel: true,
-  workers: ci ? 4 : 7,
+  workers: ci ? 4 : 6,
   forbidOnly: ci,
   retries: ci ? 1 : 0,
   reporter: ci ? [['list'], ['html', { open: 'never' }]] : 'dot',
