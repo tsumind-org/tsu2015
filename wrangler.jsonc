@@ -1,0 +1,20 @@
+// Tsu 2015: MỘT Worker phục vụ website tĩnh (dist/) và API công khai. Chỉ /api/* và /media/* chạy mã Worker, mọi đường
+// khác là tệp tĩnh. Trang quản trị là Worker KHÁC (wrangler.quan-tri.jsonc, CONTROL_PLANE.md mục 1).
+// Triển khai: docs/HA_TANG.md. Tệp này không chứa bí mật.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "tsu2015",
+  "main": "src/worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "dist",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "html_handling": "force-trailing-slash",
+    "run_worker_first": ["/api/*", "/media/*"]
+  },
+  "observability": { "enabled": true },
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "2015.tsumind.com", "custom_domain": true }]
+}

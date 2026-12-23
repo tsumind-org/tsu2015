@@ -16,5 +16,7 @@ export default defineConfig({
   markdown: {
     processor: unified({ remarkPlugins: [remarkNgatDongTho], rehypePlugins: [rehypeAnh] }),
   },
+  // Script luôn là tệp ngoài để CSP không cần băm hay 'unsafe-inline'.
+  vite: { build: { assetsInlineLimit: 0 } },
   devToolbar: { enabled: false },
 });

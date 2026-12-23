@@ -1,0 +1,128 @@
+# Cổng kiểm mọi PR và main. Repo Private gói Free không có CodeQL, secret scanning hay ruleset (ADR-0046 mục 2.4 của bộ
+# quy ước), nên gitleaks + Semgrep + OSV-Scanner ở đây là lớp bù. Action ghim SHA, công cụ tải ngoài ghim checksum.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  bao-mat:
+    name: Quy ước, bí mật, quét mã
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      GITLEAKS_VERSION: '8.30.1'
+      GITLEAKS_SHA256: '551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb'
+      OSV_VERSION: 'v2.8.1'
+      OSV_SHA256: '57f5f728d1d2e5fe74c38e9e900d3ce707316b206360cfc3a798eb997d183b1f'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Cổng kiểm quy ước
+        run: ./scripts/check-standards.sh
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Đối chiếu bản quy ước đang ghim
+        run: ./scripts/sync-standards.sh --check
+      - name: Quét bí mật toàn lịch sử (gitleaks)
+        run: |
+          set -euo pipefail
+          tarball="gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          curl -sSfL -o "$RUNNER_TEMP/$tarball" \
+            "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/${tarball}"
+          echo "${GITLEAKS_SHA256}  $RUNNER_TEMP/$tarball" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/$tarball" -C "$RUNNER_TEMP" gitleaks
+          "$RUNNER_TEMP/gitleaks" git --redact --ignore-gitleaks-allow --no-banner --exit-code 1 .
+      - name: Lỗ hổng phụ thuộc (OSV-Scanner)
+        run: |
+          set -euo pipefail
+          curl -sSfL -o "$RUNNER_TEMP/osv-scanner" \
+            "https://github.com/google/osv-scanner/releases/download/${OSV_VERSION}/osv-scanner_linux_amd64"
+          echo "${OSV_SHA256}  $RUNNER_TEMP/osv-scanner" | sha256sum -c -
+          chmod +x "$RUNNER_TEMP/osv-scanner"
+          "$RUNNER_TEMP/osv-scanner" scan source --lockfile=package-lock.json
+      - name: Quét mã (Semgrep CE, ghim phiên bản)
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/sg"
+          "$RUNNER_TEMP/sg/bin/pip" install --quiet --disable-pip-version-check 'semgrep==1.176.0'
+          "$RUNNER_TEMP/sg/bin/semgrep" scan --error --metrics=off --disable-version-check \
+            --config p/javascript --config p/typescript --config p/owasp-top-ten --config p/secrets --config p/github-actions \
+            --exclude=.standards --exclude=node_modules --exclude=dist
+
+  kiem:
+    name: Kiểu, đơn vị, dựng, HTML
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22.24.0'
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm audit --audit-level=high
+      - run: npm run check
+      - run: npm test
+      - run: npm run build
+      - run: npm run kiem-html
+      - name: Liên kết nội bộ không gãy (lychee, ngoại tuyến)
+        env:
+          LYCHEE_SHA256: '1f4e0ef7f6554a6ed33dd7ac144fb2e1bbed98598e7af973042fc5cd43951c9a'
+        run: |
+          set -euo pipefail
+          curl -sSfL -o "$RUNNER_TEMP/lychee.tar.gz" \
+            https://github.com/lycheeverse/lychee/releases/download/lychee-v0.24.2/lychee-x86_64-unknown-linux-gnu.tar.gz
+          echo "${LYCHEE_SHA256}  $RUNNER_TEMP/lychee.tar.gz" | sha256sum -c -
+          mkdir "$RUNNER_TEMP/lychee" && tar -xzf "$RUNNER_TEMP/lychee.tar.gz" -C "$RUNNER_TEMP/lychee"
+          "$(find "$RUNNER_TEMP/lychee" -type f -name lychee)" --offline --root-dir "$PWD/dist" --include-fragments --no-progress dist
+      - name: Không sinh tệp rác sau dựng
+        run: test -z "$(git status --porcelain)" || { git status --porcelain; exit 1; }
+
+  e2e:
+    name: E2E ${{ matrix.ten }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { ten: chromium, cai: chromium, du-an: '--project=may-tinh-1366 --project=may-tinh-bang-768 --project=dien-thoai-360' }
+          - { ten: firefox, cai: firefox, du-an: '--project=firefox-1366' }
+          - { ten: webkit, cai: webkit, du-an: '--project=webkit-1366 --project=webkit-360' }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22.24.0'
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npx playwright install --with-deps ${{ matrix.cai }}
+      - run: npm run build
+      - run: npx playwright test ${{ matrix.du-an }}
+      - name: Lighthouse theo ngân sách
+        if: matrix.ten == 'chromium'
+        run: npm run lighthouse
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: failure()
+        with:
+          name: playwright-${{ matrix.ten }}
+          path: playwright-report
+          retention-days: 7

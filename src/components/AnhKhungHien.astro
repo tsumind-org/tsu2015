@@ -2,6 +2,7 @@
 /** Hiển thị một ảnh khung: ảnh mở (Picture AVIF/WebP, srcset, có width/height) hoặc minh hoạ SVG tự vẽ. */
 import { Picture } from 'astro:assets';
 import type { AnhKhung } from '../lib/du-lieu';
+import { CHAT_LUONG_ANH } from '../lib/rehype-anh.mjs';
 import MinhHoa from './MinhHoa.astro';
 
 interface Props {
@@ -31,6 +32,7 @@ const thuocTinh = {
       width={rong ?? anh.rong ?? 300}
       densities={[1, 2]}
       fit="cover"
+      quality={CHAT_LUONG_ANH}
       loading={uuTien ? 'eager' : 'lazy'}
       {...thuocTinh}
     />

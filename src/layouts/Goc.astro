@@ -6,6 +6,9 @@
 // vietnamese): trình duyệt chỉ tải subset có ký tự trên trang. Tệp `latin-400.css`... không có unicode-range.
 import '@fontsource/dancing-script/400.css';
 import '@fontsource/dancing-script/700.css';
+// Nạp trước phông tiêu đề để chữ không nhảy khi đổi phông (CLS).
+import phongLatin from '@fontsource/dancing-script/files/dancing-script-latin-700-normal.woff2?url';
+import phongViet from '@fontsource/dancing-script/files/dancing-script-vietnamese-700-normal.woff2?url';
 import '../styles/tokens.css';
 import '../styles/chung.css';
 
@@ -29,6 +32,8 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light" />
+    <link rel="preload" href={phongLatin} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={phongViet} as="font" type="font/woff2" crossorigin />
     <title>{tieuDeDay}</title>
     <meta name="description" content={description} />
     <meta name="author" content="TsuMIND" />
