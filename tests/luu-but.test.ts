@@ -1,8 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { chuanHoa, kiemNoiDung, mocTrang } from '../src/chung/luu-but';
+import { chuanHoa, kiemNoiDung } from '../src/chung/luu-but';
+import { mocTrang } from '../src/chung/moc-trang';
 import { tachDoan } from '../src/chung/van-ban';
 import { choNoiLai } from '../src/truc-tiep/ket-noi';
-import { chuLoi, chuThoiDiem } from '../src/truc-tiep/so-luu-but';
+import { chuThoiDiem } from '../src/chung/thoi-diem';
+import { chuLoi } from '../src/truc-tiep/so-luu-but';
 
 describe('nội dung lưu bút', () => {
   it('chuẩn hoá NFC, khoảng trắng, xuống dòng và ký tự vô hình', () => {

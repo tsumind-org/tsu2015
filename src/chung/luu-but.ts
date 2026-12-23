@@ -60,11 +60,3 @@ export type TinTrucTiep =
   | { type: 'online'; total: number; page: number }
   | { type: 'entry'; entry: LoiLuuBut }
   | { type: 'removed'; id: number };
-
-export const MOC_TRANG = [10, 20, 50, 100, 200] as const;
-
-/** Quy về mốc hợp lệ gần nhất không lớn hơn (DATA_TABLE.md mục 8.1). */
-export function mocTrang(giaTri: string | undefined): number {
-  const n = Number(giaTri);
-  return MOC_TRANG.findLast((m) => m <= n) ?? 10;
-}

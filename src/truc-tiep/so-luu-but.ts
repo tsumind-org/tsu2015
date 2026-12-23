@@ -1,5 +1,6 @@
 /** Trang /guestbook/: đọc lời đã duyệt, nhận lời mới qua WebSocket, gửi lời kèm Turnstile. Chữ của khách chỉ qua textContent. */
 import type { LoiLuuBut, TinTrucTiep } from '../chung/luu-but';
+import { chuThoiDiem } from '../chung/thoi-diem';
 import { SU_KIEN_TIN } from './bo-dem';
 
 interface Turnstile {
@@ -23,24 +24,6 @@ const lay = <T extends HTMLElement>(chon: string): T => {
   if (!e) throw new Error(`Thiếu ${chon}`);
   return e;
 };
-
-/** `HH:mm DD/MM/YYYY` theo giờ Việt Nam. */
-export function chuThoiDiem(luc: number): string {
-  const p = Object.fromEntries(
-    new Intl.DateTimeFormat('en-GB', {
-      timeZone: 'Asia/Ho_Chi_Minh',
-      day: '2-digit',
-      month: '2-digit',
-      year: 'numeric',
-      hour: '2-digit',
-      minute: '2-digit',
-      hourCycle: 'h23',
-    })
-      .formatToParts(luc)
-      .map((x) => [x.type, x.value]),
-  );
-  return `${p['hour']}:${p['minute']} ${p['day']}/${p['month']}/${p['year']}`;
-}
 
 const LOI_GUI: Record<string, string> = {
   html: 'Lời lưu bút chỉ nhận chữ thường, không nhận mã HTML.',

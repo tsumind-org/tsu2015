@@ -1,6 +1,7 @@
 /** Điểm vào Worker công khai: API `/api/...` và ảnh `/media/...`. Tệp tĩnh do Workers Static Assets phục vụ trực tiếp. */
 import { Hono } from 'hono';
-import { mauGui, mocTrang, type LoiLuuBut } from '../chung/luu-but';
+import { mauGui, type LoiLuuBut } from '../chung/luu-but';
+import { mocTrang } from '../chung/moc-trang';
 import { NGAY_MS, bamIp } from './bam-ip';
 import type { Env } from './moi-truong';
 import { CSP_API, TIEU_DE_CHUNG } from './tieu-de';
