@@ -13,7 +13,7 @@
 
 - [x] P1 đến P9 - website chạy ở `https://2015.tsumind.com`, v1.0.0. Phần còn mở: `docs/NGHIEM_THU.md` mục "Chưa kiểm"
 - [ ] Trang quản trị production (sau việc 1)
-- [ ] PR Dependabot đang mở; TypeScript 6 đang đỏ, cần sửa mã
+- [ ] Gom các PR Dependabot (#12 đến #15) vào một PR riêng. #15 (TypeScript 6) đỏ do cổng quy ước bắt chữ trong mô tả PR, mã vẫn đạt
 - [ ] Nâng Node 22 lên mức chuẩn 26 trong `ci.yml` (cổng quy ước TRƯỢT từ 17/01/2027)
 - [ ] Huy hiệu C1, C2 (`docs/PLAN.md` mục "Kế hoạch huy hiệu")
 
