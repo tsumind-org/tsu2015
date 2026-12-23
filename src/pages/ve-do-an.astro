@@ -12,9 +12,9 @@ const trang = (await getCollection('trang')).sort(
 const hieuUng = await getCollection('hieu-ung');
 const anhMo = (await getCollection('anh-mo')).sort((a, b) => a.data.alt.localeCompare(b.data.alt, 'vi'));
 const CACH: Record<string, string> = {
-  canvas: 'Canvas + TypeScript (P4)',
-  css: 'CSS animation (P4)',
-  svg: 'SVG (P4)',
+  canvas: 'Canvas + TypeScript',
+  css: 'CSS animation',
+  svg: 'SVG',
   khong: 'Không làm lại (nội dung bên thứ ba)',
 };
 const nguonVanBan = trang.flatMap((t) => t.data.nguon.map((n) => ({ trang: t, n })));
@@ -47,7 +47,7 @@ const nguonVanBan = trang.flatMap((t) => t.data.nguon.map((n) => ({ trang: t, n 
         <tr><th scope="row">Ngôn ngữ trang</th><td>XHTML 1.0 Transitional, thẻ <code>&lt;font&gt;</code>, <code>bgcolor</code></td><td>HTML5 ngữ nghĩa, CSS token</td></tr>
         <tr><th scope="row">Bố cục</th><td>Bảng cố định 1050-1200px (Dreamweaver)</td><td>CSS Grid co giãn, giữ số đo bản gốc ở màn rộng</td></tr>
         <tr><th scope="row">Chữ chạy</th><td><code>&lt;marquee&gt;</code></td><td>CSS animation, có nút dừng, tôn trọng “giảm chuyển động”</td></tr>
-        <tr><th scope="row">Hiệu ứng</th><td>Flash <code>.swf</code> (ActionScript 2)</td><td>CSS/Canvas/TypeScript (Phase P4)</td></tr>
+        <tr><th scope="row">Hiệu ứng</th><td>Flash <code>.swf</code> (ActionScript 2)</td><td>CSS/Canvas/TypeScript, tắt được</td></tr>
         <tr><th scope="row">Quảng cáo trôi</th><td>JavaScript <code>setTimeout</code> 1 ms + <code>document.write</code></td><td>Cột “quảng cáo giả lập” bằng CSS, 0 JavaScript</td></tr>
         <tr><th scope="row">Phông tiêu đề</th><td>Thư pháp cài trên máy (không nhúng)</td><td>Dancing Script (SIL OFL) tự lưu trữ</td></tr>
         <tr><th scope="row">Ảnh</th><td>Ảnh sưu tầm trên web</td><td>Ảnh giấy phép mở (Wikimedia Commons) hoặc minh hoạ tự vẽ, AVIF/WebP</td></tr>
@@ -102,7 +102,7 @@ const nguonVanBan = trang.flatMap((t) => t.data.nguon.map((n) => ({ trang: t, n 
             <tr>
               <td>{h.data.ten}</td>
               <td>{CACH[h.data.thayBang]}</td>
-              <td>{h.data.trungBay ? 'Trưng bày ở trang này' : `${h.data.trang.length} trang dùng`}</td>
+              <td>{h.data.trungBay ? <a href="/effects/">Phòng hiệu ứng</a> : `${h.data.trang.length} trang dùng`}</td>
             </tr>
           ))
         }

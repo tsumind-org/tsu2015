@@ -102,7 +102,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { ten: chromium, cai: chromium, du-an: '--project=may-tinh-1366 --project=may-tinh-bang-768 --project=dien-thoai-360' }
+          - { ten: chromium, cai: chromium, du-an: '--project=do-khung-hinh' }
           - { ten: firefox, cai: firefox, du-an: '--project=firefox-1366' }
           - { ten: webkit, cai: webkit, du-an: '--project=webkit-1366 --project=webkit-360' }
     steps:

@@ -13,6 +13,8 @@ import CotQuangCao from '../components/CotQuangCao.astro';
 import ChanTrang from '../components/ChanTrang.astro';
 import AnhKhungHien from '../components/AnhKhungHien.astro';
 import MinhHoa from '../components/MinhHoa.astro';
+import OSaoNoi from '../components/OSaoNoi.astro';
+import ChuDong from '../components/ChuDong.astro';
 import BieuMauTrungBay from '../components/BieuMauTrungBay.astro';
 import type { PropsSite } from './kieu';
 
@@ -34,9 +36,7 @@ const anhKhac = anh.filter((a) => !(a.loai === 'tu-lam' && a.kieu === 'icon-svg-
         <BannerTruot anh={banner} id="dung-banner" />
         <div class="nc-hang-menu">
         <Menu muc={menu} hienTai={hienTai} kieu="nc" nhan="Menu Núi Cấm" />
-        <div class="nc-logo" role="img" aria-label="Logo THK5 (bản 2015 là Flash, dựng lại bằng CSS)">
-            <span class="nc-logo__chu">THK5</span>
-          </div>
+        <div class="nc-logo"><ChuDong chu="THK5" /></div>
         </div>
       </header>
       {chuChay && <ChuChay chu={chuChay} id="dung-chu-chay" kieu="nc" />}
@@ -61,6 +61,14 @@ const anhKhac = anh.filter((a) => !(a.loai === 'tu-lam' && a.kieu === 'icon-svg-
               </ul>
             )
           }
+          {
+            d.duongDan === 'ho-tro' && (
+              <p class="nc-thanh-vien">
+                <span>Các thành viên</span>
+                <ChuDong chu="TsuMIND" co="vua" />
+              </p>
+            )
+          }
           {anhKhac.map((a) => <AnhKhungHien anh={a} rong={300} />)}
         </main>
         <aside class="nc-cot-phai" aria-label="Liên kết">
@@ -82,6 +90,7 @@ const anhKhac = anh.filter((a) => !(a.loai === 'tu-lam' && a.kieu === 'icon-svg-
     </KhungBang>
     <CotQuangCao ben="phai" />
   </div>
+  <OSaoNoi />
 </Goc>
 
 <style>
@@ -126,11 +135,15 @@ const anhKhac = anh.filter((a) => !(a.loai === 'tu-lam' && a.kieu === 'icon-svg-
     border-left: 1px solid var(--mau-vien-trang);
   }
 
-  .nc-logo__chu {
-    font-family: var(--phong-thu-phap);
-    font-weight: 700;
-    font-size: 2.5rem;
+  .nc-thanh-vien {
+    display: grid;
+    gap: 4px;
+    width: 300px;
+    max-width: 100%;
+    margin: 16px auto;
+    padding: 12px;
     color: var(--mau-chu-trang);
+    background: var(--nc-nen-logo);
   }
 
   .nc-giua {

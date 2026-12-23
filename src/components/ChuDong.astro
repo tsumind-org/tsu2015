@@ -1,0 +1,76 @@
+---
+/**
+ * Chữ động thay `THK5.swf` và `CacTV.swf`: từng chữ cái nảy lên và đổi màu lần lượt. Chỉ CSS; trình đọc màn hình đọc cả
+ * cụm chữ một lần. Độ trễ từng chữ đặt bằng :nth-child vì CSP không cho thuộc tính style.
+ */
+interface Props {
+  chu: string;
+  co?: 'lon' | 'vua';
+}
+const { chu, co = 'lon' } = Astro.props;
+---
+
+<span class={`chu-dong chu-dong--${co}`}>
+  <span class="an-nhin">{chu}</span>
+  <span aria-hidden="true">{Array.from(chu).map((c) => <span class="chu-dong__ky-tu">{c === ' ' ? '\u00a0' : c}</span>)}</span>
+</span>
+
+<style>
+  .chu-dong {
+    font-family: var(--phong-thu-phap);
+    font-weight: 700;
+    color: var(--mau-chu-trang);
+  }
+
+  .chu-dong--lon {
+    font-size: 2.5rem;
+  }
+
+  .chu-dong--vua {
+    font-size: 1.75rem;
+  }
+
+  .chu-dong__ky-tu {
+    display: inline-block;
+    animation: chu-dong-nay 3.2s ease-in-out infinite;
+  }
+
+  .chu-dong__ky-tu:nth-child(6n + 2) {
+    animation-delay: 0.15s;
+  }
+
+  .chu-dong__ky-tu:nth-child(6n + 3) {
+    animation-delay: 0.3s;
+  }
+
+  .chu-dong__ky-tu:nth-child(6n + 4) {
+    animation-delay: 0.45s;
+  }
+
+  .chu-dong__ky-tu:nth-child(6n + 5) {
+    animation-delay: 0.6s;
+  }
+
+  .chu-dong__ky-tu:nth-child(6n) {
+    animation-delay: 0.75s;
+  }
+
+  @keyframes chu-dong-nay {
+    0%,
+    40%,
+    100% {
+      transform: none;
+      color: var(--mau-chu-trang);
+    }
+
+    10% {
+      transform: translateY(-22%) rotate(-6deg);
+      color: var(--nh-hoa-2);
+    }
+
+    20% {
+      transform: scale(1.15);
+      color: var(--nc-sao-1);
+    }
+  }
+</style>

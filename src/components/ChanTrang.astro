@@ -80,6 +80,8 @@ const nguonKhongTrung = nguon.filter((n, i) => nguon.findIndex((m) => m.ten === 
       <li><a href="/">Trang cổng Tsu 2015</a></li>
       <li><a href="/ve-do-an/">Về đồ án</a></li>
       <li><a href="/ve-do-an/#ban-quyen">Bản quyền và nguồn</a></li>
+      <li><a href="/effects/">Phòng hiệu ứng</a></li>
+      <li><button type="button" class="nut-hieu-ung" data-nut-hieu-ung aria-pressed="false" hidden>Tắt hiệu ứng</button></li>
     </ul>
   </nav>
 </footer>
@@ -138,6 +140,21 @@ const nguonKhongTrung = nguon.filter((n, i) => nguon.findIndex((m) => m.ten === 
     flex-wrap: wrap;
     justify-content: center;
     gap: 4px 16px;
+  }
+
+  .nut-hieu-ung {
+    min-height: 32px;
+    padding: 2px 10px;
+    font: inherit;
+    color: var(--mau-chu);
+    background: var(--mau-nen-kem);
+    border: 1px solid var(--mau-chu);
+    cursor: pointer;
+  }
+
+  .nut-hieu-ung[aria-pressed='true'] {
+    color: var(--mau-chu-trang);
+    background: var(--nc-chu-tieu-de);
   }
 
   .chan-trang__lien-ket a {

@@ -1,6 +1,6 @@
 ---
 /**
- * Khung HTML chung mọi trang: <head>, phông, token, liên kết bỏ qua. KHÔNG có <script> (P2: 0 KB JavaScript).
+ * Khung HTML chung mọi trang: <head>, phông, token, liên kết bỏ qua. JavaScript chỉ có một tệp ngoài nhỏ (hieu-ung/khoi-dong).
  */
 // ADR-0002 mục 1: độ đậm 400 và 700. Dùng tệp gộp vì chỉ nó khai `unicode-range` cho từng subset (latin, latin-ext,
 // vietnamese): trình duyệt chỉ tải subset có ký tự trên trang. Tệp `latin-400.css`... không có unicode-range.
@@ -49,5 +49,8 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
   <body class={lop}>
     <a class="bo-qua" href="#noi-dung">Bỏ qua, tới nội dung chính</a>
     <slot />
+    <script>
+      import '../hieu-ung/khoi-dong';
+    </script>
   </body>
 </html>

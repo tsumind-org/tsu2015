@@ -115,6 +115,22 @@ td {
   height: 16px;
 }
 
+/* Nút "Tắt hiệu ứng" ở chân trang (hieu-ung/khoi-dong.ts). */
+[data-tat-hieu-ung] *,
+[data-tat-hieu-ung] *::before,
+[data-tat-hieu-ung] *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+[data-tat-hieu-ung] .chu-chay__chu {
+  padding-left: 0 !important;
+}
+
+[data-tat-hieu-ung] .chu-chay__khung {
+  white-space: normal !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
