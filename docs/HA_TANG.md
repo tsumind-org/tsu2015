@@ -65,4 +65,14 @@ trong 2 ngày làm việc, xoá trong 20 ngày. Lời đã xoá rời khỏi b�
 
 - **Staging**: chỉ dùng khi có Access che; hiện thay bằng `npm run preview` với R2, Durable Object cục bộ.
 - **WAF, DNS, chuyển hướng cấp zone**: thuộc repo hạ tầng của `tsumind.com`.
-- **CodeQL, secret scanning, ruleset**: cấu hình ở GitHub, bật khi repo thành Public (ADR-0005).
+- **CodeQL, secret scanning**: cấu hình ở GitHub, đã bật.
+
+## 7. Bảo vệ nhánh `main` và tag (chủ dự án làm một lần)
+
+Repo > **Settings** > **Rules** > **Rulesets** > **New ruleset**.
+
+1. **New branch ruleset**, tên `main-bao-ve`, trạng thái **Active**, đích **Default branch**. Bật:
+   - **Restrict deletions** và **Block force pushes**.
+   - **Require a pull request before merging**, số lượt duyệt **0** (dự án một người, đòi duyệt thì không ai gộp được).
+   - **Require status checks to pass**, thêm năm mục: `Quy ước, bí mật, quét mã`, `Kiểu, đơn vị, dựng, HTML`, `E2E chromium`, `E2E firefox`, `E2E webkit`.
+2. **New tag ruleset**, tên `release-tags`, trạng thái **Active**, đích `v*`. Bật **Restrict updates**, **Restrict deletions**, **Block force pushes**.

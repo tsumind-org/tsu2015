@@ -5,14 +5,16 @@
 
 ## Chờ chủ dự án
 
-1. `[OWNER]` **Tên miền trang quản trị** và email được vào: `docs/HA_TANG.md` mục 3. Chưa có thì lời lưu bút nằm chờ, chưa duyệt được.
+1. `[OWNER]` **Nơi duyệt lưu bút**: trong `console.tsumind.com` (đề nghị) hoặc ngoại lệ ở ADR-0037 mục 4 (phiếu `WEB-0048`, gửi repo `tsumind`). Chưa có thì
+   lời lưu bút nằm chờ.
 2. `[OWNER]` **Hồ sơ đánh giá tác động dữ liệu cá nhân**: ADR-0005 mục 5. Tính từ lời lưu bút đầu tiên.
 3. `[OWNER]` **Token Cloudflare hết hạn sau 90 ngày** (khoảng 24/03/2027): tạo lại theo `docs/HA_TANG.md` mục 1. Bỏ quyền D1 vì không còn dùng.
+4. `[OWNER]` **Ruleset bảo vệ `main` và tag `v*`**: agent không được phép tạo. Cách làm: `docs/HA_TANG.md` mục 7.
 
 ## Hàng đợi task (làm từ trên xuống)
 
 - [x] P1 đến P9 - website chạy ở `https://2015.tsumind.com`, v1.0.0. Phần còn mở: `docs/NGHIEM_THU.md` mục "Chưa kiểm"
-- [ ] Trang quản trị production (sau việc 1)
+- [ ] Đường duyệt lưu bút (sau việc 1)
 - [x] Gom các PR Dependabot #12 đến #15 vào một PR, gồm TypeScript 6
 - [x] CI và triển khai chạy Node 26.15.0
 - [ ] Huy hiệu C1, C2 (`docs/PLAN.md` mục "Kế hoạch huy hiệu")
