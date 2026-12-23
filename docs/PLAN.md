@@ -114,7 +114,7 @@ scanning + push protection + CodeQL + Dependabot bật; CI xanh; `https://2015.t
 assets; Observatory A+; `2015-staging.tsumind.com` sau Access; `curl -I` thấy đủ header mục ADR-0001 §5.
 **Mô hình**: Opus (bảo mật, quyền, hạ tầng)
 
-- [ ] Kiểm `~/.config/tsumind/` bằng `noleak-inspect.py` (KHÔNG in giá trị); thiếu token/quyền -> ghi việc OWNER, làm
+- [x] Kiểm `~/.config/tsumind/` bằng `noleak-inspect.py` (KHÔNG in giá trị); thiếu token/quyền -> ghi việc OWNER, làm
       phần còn lại
 - [x] Tạo repo bằng `GH_TOKEN=$(gh auth token --user tsudev-tsudev) gh repo create tsumind-org/tsu2015 --public`
       (đọc memory `gh-shared-account-protocol` trước); bật bảo mật repo; ruleset; mô tả + topics
@@ -127,11 +127,11 @@ assets; Observatory A+; `2015-staging.tsumind.com` sau Access; `curl -I` thấy 
       GitHub Secrets, môi trường `production` có duyệt). Ghi chú: trước khi có token dùng `wrangler deploy` ở máy
 - [ ] Cloudflare: DNS proxied, WAF managed rules + rule chặn phương thức lạ/đường dẫn quét (`/wp-*`, `.php`, `.env`),
       Bot Fight Mode, Access app cho `2015-staging`; ghi cấu hình vào `docs/HA_TANG.md` (hoặc `tsumind-infra` qua phiếu)
-- [ ] Cập nhật STATE; PR + merge; phiếu P3
+- [x] Cập nhật STATE; PR + merge; phiếu P3
 
 **Kết quả (24/12/2026)**: `wrangler.jsonc`, header + CSP, `ci.yml` (gitleaks, OSV, Semgrep, 5 cấu hình trình duyệt), Dependabot, script
 triển khai. Khác kế hoạch: repo Private nên không có CodeQL và ruleset; `deploy.yml` gộp thành job trong `ci.yml`; không có staging.
-Chưa làm được: triển khai (chưa có token) và CI chạy thật (GitHub không khởi động job vì thanh toán của tài khoản).
+Đã triển khai và CI chạy thật từ 24/12/2026 sau khi repo thành Public (ADR-0005); dữ liệu chuyển khỏi D1 (ADR-0006).
 
 ## Phase P4 - Hiệu ứng thay Flash (CSS/Canvas, TypeScript)
 
@@ -228,12 +228,12 @@ BrowserStack miễn phí cho mã nguồn mở nếu có; mọi cổng xanh; tag 
 chụp; AKB tổng kết; báo chủ dự án thu hồi token.
 **Mô hình**: Sonnet (Opus duyệt cuối)
 
-- [ ] Chạy toàn bộ ngân sách chất lượng trên production, ghi số liệu vào `docs/NGHIEM_THU.md`
+- [x] Chạy toàn bộ ngân sách chất lượng trên production, ghi số liệu vào `docs/NGHIEM_THU.md`
 - [ ] Sửa lỗi tồn đọng; CHANGELOG; tag + release; liên kết từ `tsumind.com/apps` (phiếu sang repo `tsumind`)
 - [ ] Phiếu đóng dự án; nhắc chủ dự án thu hồi token; AKB `sync`
 
-**Kết quả (24/12/2026)**: `docs/NGHIEM_THU.md` (số liệu ở máy), `CHANGELOG.md`, README có ảnh. Tag, Release, đo production và thiết bị
-thật chờ lần triển khai đầu.
+**Kết quả (24/12/2026)**: website chạy ở `2015.tsumind.com`, số liệu production ở `docs/NGHIEM_THU.md`, phát hành v1.0.0. Còn: thiết bị thật,
+trang quản trị, phiếu sang repo `tsumind`.
 
 ## Việc cần chủ dự án (agent không tự làm được)
 

@@ -5,19 +5,17 @@
 
 ## Chờ chủ dự án
 
-1. `[OWNER]` **Đổi repo sang Public** (agent bị chặn lệnh đổi hiển thị). Repo Public thì CI chạy miễn phí, hết tắc.
-2. `[OWNER]` **Token Cloudflare** đặt vào environment `production`: `docs/HA_TANG.md` mục 1. Turnstile do script tự tạo.
-3. `[OWNER]` **Tên miền trang quản trị** và email được vào: `docs/HA_TANG.md` mục 3. Chưa có thì lời lưu bút nằm chờ, chưa duyệt được.
-4. `[OWNER]` **Hồ sơ đánh giá tác động dữ liệu cá nhân**: ADR-0005 mục 5.
-
-Agent làm ngay sau việc 1: tạo environment `production` chỉ cho `main`, bật CodeQL, secret scanning, push protection, ruleset; chạy lại CI; gộp PR
-#4 đến #11 theo thứ tự khi xanh; đặt `TRIEN_KHAI=1` sau việc 2.
+1. `[OWNER]` **Tên miền trang quản trị** và email được vào: `docs/HA_TANG.md` mục 3. Chưa có thì lời lưu bút nằm chờ, chưa duyệt được.
+2. `[OWNER]` **Hồ sơ đánh giá tác động dữ liệu cá nhân**: ADR-0005 mục 5. Tính từ lời lưu bút đầu tiên.
+3. `[OWNER]` **Token Cloudflare hết hạn sau 90 ngày** (khoảng 24/03/2027): tạo lại theo `docs/HA_TANG.md` mục 1. Bỏ quyền D1 vì không còn dùng.
 
 ## Hàng đợi task (làm từ trên xuống)
 
-- [x] P1 đến P8 - xong phần mã, xem **Kết quả** từng Phase ở `docs/PLAN.md`
-- [ ] **P9** - còn: gộp PR, triển khai, đo production, tag `v1.0.0`
+- [x] P1 đến P9 - website chạy ở `https://2015.tsumind.com`, v1.0.0. Phần còn mở: `docs/NGHIEM_THU.md` mục "Chưa kiểm"
+- [ ] Trang quản trị production (sau việc 1)
+- [ ] Gom các PR Dependabot (#12 đến #15) vào một PR riêng. #15 (TypeScript 6) đỏ do cổng quy ước bắt chữ trong mô tả PR, mã vẫn đạt
 - [ ] Nâng Node 22 lên mức chuẩn 26 trong `ci.yml` (cổng quy ước TRƯỢT từ 17/01/2027)
+- [ ] Huy hiệu C1, C2 (`docs/PLAN.md` mục "Kế hoạch huy hiệu")
 
 ## Đang thực hiện
 
@@ -26,6 +24,7 @@ Agent làm ngay sau việc 1: tạo environment `production` chỉ cho `main`, b
 
 ## Đã hoàn thành (mới nhất trên cùng)
 
+- 24/12/2026 - Repo Public; PR #11, #16 gộp; triển khai lần đầu; v1.0.0 (agent-tsu2015)
 - 24/12/2026 - P3 đến P9 phần làm được ở máy: PR #4 đến #10 xếp chồng. Số liệu: `docs/NGHIEM_THU.md` (agent-tsu2015)
 - 23/12/2026 - Gộp PR #1 (phiếu bàn giao) và #3 (bộ quy ước 13.128.0) (agent-tsu2015)
 - 30/11/2026 - P2: token 2015 + cổng tương phản/màu cứng, 10 component, layout 3 site, cổng `/`, `/ve-do-an`, `/404`,
@@ -47,6 +46,7 @@ Agent làm ngay sau việc 1: tạo environment `production` chỉ cho `main`, b
 
 - 24/12/2026 - Quản trị là Worker riêng, tìm kiếm tự viết, API tên tiếng Anh - `docs/adr/ADR-0004-phan-dong-quan-tri-tim-kiem.md`
 - 24/12/2026 - Repo Public, AGPL-3.0-only, thông tin pháp lý ghi TsuMIND - `docs/adr/ADR-0005-repo-public-giay-phep-phap-ly.md`
+- 24/12/2026 - Dữ liệu trong SQLite của Durable Object thay D1 - `docs/adr/ADR-0006-du-lieu-trong-durable-object.md`
 
 ## Sự cố bảo mật
 
