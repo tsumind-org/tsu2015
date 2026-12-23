@@ -30,6 +30,8 @@ const trinhDuyet = await chromium.launch({ args: [`--remote-debugging-port=${CON
 let hong = 0;
 try {
   await cho(`${goc}/`);
+  // Lần gọi API đầu còn khởi động D1 và Durable Object cục bộ, không tính vào phép đo trang đầu.
+  await cho(`${goc}/api/stats`);
   for (const t of trang) {
     const kq = await lighthouse(goc + t, { port: CONG_CHROME, output: 'json', logLevel: 'error' });
     const { categories, audits } = kq.lhr;
@@ -51,7 +53,10 @@ try {
       const nhom = loi.filter((l) => l in categories).flatMap((l) => categories[l].auditRefs);
       for (const { id, weight } of nhom) {
         const a = audits[id];
-        if (weight > 0 && a.score !== null && a.score < 0.9) console.log(`     - ${id}: ${a.displayValue ?? a.title}`);
+        if (weight > 0 && a.score !== null && a.score < 0.9) {
+          console.log(`     - ${id}: ${a.displayValue ?? a.title}`);
+          for (const m of a.details?.items ?? []) if (m.description) console.log(`       ${m.source}: ${m.description}`);
+        }
       }
     }
   }

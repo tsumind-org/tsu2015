@@ -13,6 +13,7 @@ export const TIEU_DE_CHUNG: Readonly<Record<string, string>> = {
 /** CSP cho phản hồi JSON/ảnh: không tài nguyên nào được nạp. */
 export const CSP_API = "default-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'";
 
+// Không dùng upgrade-insecure-requests: mọi nguồn đều là 'self', và WebKit nâng cả http://localhost nên không kiểm thử được.
 const CHUNG = [
   "default-src 'none'",
   "img-src 'self' data:",
@@ -23,7 +24,6 @@ const CHUNG = [
   "frame-ancestors 'none'",
   "base-uri 'none'",
   "form-action 'self'",
-  'upgrade-insecure-requests',
 ];
 const KET_NOI = "connect-src 'self' wss://2015.tsumind.com";
 
