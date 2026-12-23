@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# sync-standards.sh - đồng bộ bộ quy ước trung tâm tsudev về repo con.
+# sync-standards.sh - đồng bộ bộ quy ước trung tâm TsuMIND về repo con.
 #
 # Repo nguồn là PUBLIC nên script này KHÔNG cần token, không cần đăng nhập.
 #
@@ -47,7 +47,7 @@ VERSION_FILE=".standards-version"
 # hai bước không bao giờ lệch nhau - lệch một lần là đẻ ra đúng loại lỗ hổng mà
 # v3.1.0 đang vá.
 SYNC_DIRS=(AGENTS.md VERSION SECURITY.md docs tokens templates)
-SYNC_SCRIPTS=(check-standards.sh sync-standards.sh check-central-login.sh check-naming.sh)
+SYNC_SCRIPTS=(check-standards.sh sync-standards.sh check-central-login.sh check-naming.sh kiem-tai-khoan-may.sh check-network-egress.sh check-install-update.sh nang-ban-ke.py)
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
@@ -118,7 +118,20 @@ if [[ "$CHECK_ONLY" == "1" ]]; then
     status=1
   fi
   CHECK_PATHS=("${SYNC_DIRS[@]}")
-  for sc in "${SYNC_SCRIPTS[@]}"; do
+  # 13.10.1 (phiếu LO5): đối chiếu cả script trong `sync-scripts.list` của bản trung tâm. Thiếu ở bản sao khi đã ghim ĐÚNG phiên bản
+  # trung tâm = sync hỏng ⇒ LỆCH (trước đây --check báo OK dù thiếu tệp cổng).
+  CHECK_SCRIPTS=("${SYNC_SCRIPTS[@]}")
+  if [[ -f "$SRC/scripts/sync-scripts.list" ]]; then
+    while IFS= read -r sc || [[ -n "$sc" ]]; do
+      [[ "$sc" =~ ^[A-Za-z0-9._-]+\.(sh|py)$ ]] && CHECK_SCRIPTS+=("$sc")
+    done < "$SRC/scripts/sync-scripts.list"
+  fi
+  for sc in "${CHECK_SCRIPTS[@]}"; do
+    if [[ -e "$SRC/scripts/$sc" && ! -e "$DEST/scripts/$sc" && "$LOCAL_VERSION" == "$UP_VERSION" ]]; then
+      echo "LỆCH: thiếu $DEST/scripts/$sc (có trong bản trung tâm $UP_VERSION) - chạy lại ./scripts/sync-standards.sh." >&2
+      status=1
+      continue
+    fi
     # Chỉ đối chiếu script trong $DEST khi bản đang ghim thật sự có mang nó.
     # Gói đồng bộ chỉ chứa scripts/ từ v3.1.0; repo còn ghim bản cũ hơn mà bị
     # bắt lỗi thiếu file thì đó là cổng kiểm đỏ oan, không phải phát hiện lỗi.
@@ -129,12 +142,21 @@ if [[ "$CHECK_ONLY" == "1" ]]; then
       echo "       Chạy ./scripts/sync-standards.sh để lấy cổng kiểm vào gói đồng bộ." >&2
     fi
   done
+  # Giấy phép đi cùng bản sao từ v13.126.0. Thiếu chỉ là LƯU Ý: repo con có thể vừa đồng bộ bằng bản sync cũ.
+  for gp in LICENSE NOTICE; do
+    [[ -e "$SRC/$gp" ]] || continue
+    if [[ -e "$DEST/$gp" ]]; then
+      CHECK_PATHS+=("$gp")
+    else
+      echo "LƯU Ý: $DEST/$gp chưa có - cập nhật scripts/sync-standards.sh rồi đồng bộ lại (ADR-0046 mục 2.3 điểm 6)." >&2
+    fi
+  done
   while IFS= read -r rel; do
     if ! cmp -s "$SRC/$rel" "$DEST/$rel"; then
       echo "LỆCH: $DEST/$rel khác bản trung tâm." >&2
       status=1
     fi
-  done < <(cd "$SRC" && find "${CHECK_PATHS[@]}" -type f | sort)
+  done < <(cd "$SRC" && find "${CHECK_PATHS[@]}" -type f | sort -u)
 
   # Cổng kiểm mà repo con thật sự chạy nằm ở scripts/, không phải trong $DEST.
   # Không soi chỗ này thì nó âm thầm cũ đi và cổng kiểm mất tác dụng.
@@ -154,20 +176,37 @@ fi
 # --- Ghi đè thư mục đích ---
 # Lần đồng bộ trước đã đặt thư mục thành chỉ-đọc, nên phải mở quyền ghi lại
 # trước khi xóa. Thiếu bước này thì lần đồng bộ THỨ HAI trở đi sẽ thất bại.
+# 13.17.3 (phiếu KN-0002): ghi nhận `tokens/` có đổi so với bản sao cũ - artifact repo con sinh từ `.standards/tokens`
+# (vd. productAccents.generated.ts) lệch IM LẶNG tới khi CI bắt. Đo TRƯỚC khi xoá bản sao cũ.
+TOKENS_CHANGED=0
+if [[ -d "$SRC/tokens" ]] && { [[ ! -d "$DEST/tokens" ]] || ! diff -rq "$DEST/tokens" "$SRC/tokens" >/dev/null 2>&1; }; then
+  TOKENS_CHANGED=1
+fi
 [[ -d "$DEST" ]] && chmod -R u+w "$DEST"   # gồm cả cây cũ bị đặt a-w toàn bộ
 rm -rf "$DEST"
 mkdir -p "$DEST"
-for item in "${SYNC_DIRS[@]}" MANIFEST.sha256; do
+# LICENSE + NOTICE đi cùng bản sao: repo con có thể theo giấy phép khác (ADR-0046 mục 2.3 điểm 6).
+for item in "${SYNC_DIRS[@]}" LICENSE NOTICE MANIFEST.sha256; do
   [[ -e "$SRC/$item" ]] && cp -R "$SRC/$item" "$DEST/"
 done
 
 # TS-16: cổng kiểm đi theo gói đồng bộ. Chỉ lấy hai script repo con thật sự cần;
 # make-manifest.sh và build-tokens.mjs là việc của repo trung tâm, gửi xuống chỉ
 # tạo cơ hội chạy nhầm.
+# v12.1.1 (phiếu LO1): danh sách lấy từ GÓI NGUỒN `scripts/sync-scripts.list` nếu có, hợp với danh sách cố định ở trên. Nhờ vậy
+# cổng mới thêm ở bản sau vẫn được chép dù repo con còn chạy bản sync này. Tên chỉ nhận dạng `[A-Za-z0-9._-]+.(sh|py)` (không đường
+# dẫn). 13.10.1 (phiếu LO5): trước đây chỉ nhận `.sh` ⇒ cổng `.py` bị bỏ sót; cổng mới vẫn NÊN là `.sh` để đi qua bản sync cũ ở repo con.
 mkdir -p "$DEST/scripts"
-for sc in "${SYNC_SCRIPTS[@]}"; do
+ALL_SCRIPTS=("${SYNC_SCRIPTS[@]}")
+if [[ -f "$SRC/scripts/sync-scripts.list" ]]; then
+  while IFS= read -r sc || [[ -n "$sc" ]]; do
+    [[ "$sc" =~ ^[A-Za-z0-9._-]+\.(sh|py)$ ]] && ALL_SCRIPTS+=("$sc")
+  done < "$SRC/scripts/sync-scripts.list"
+fi
+for sc in "${ALL_SCRIPTS[@]}"; do
   [[ -e "$SRC/scripts/$sc" ]] && cp "$SRC/scripts/$sc" "$DEST/scripts/"
 done
+[[ -f "$SRC/scripts/sync-scripts.list" ]] && cp "$SRC/scripts/sync-scripts.list" "$DEST/scripts/"
 
 # Đánh dấu chỉ-đọc để không ai sửa nhầm bản sao thay vì sửa ở trung tâm.
 #
@@ -223,3 +262,12 @@ META
 
 echo "Đã đồng bộ bộ quy ước v${UP_VERSION} vào ./${DEST}"
 echo "Nhớ commit ./${DEST}, ./${VERSION_FILE} và ./scripts/check-standards.sh."
+if [[ "$TOKENS_CHANGED" == "1" ]]; then
+  echo "LƯU Ý: ./${DEST}/tokens đã đổi - sinh lại mọi artifact phụ thuộc token/màu của repo rồi chạy cổng token TRƯỚC khi commit"
+  echo "       (docs/SYNC.md mục 5.3; lệnh thường gặp: npm run tokens:sync, npm run products:gen, npm run tokens:check)."
+  if [[ -f package.json ]]; then
+    scripts_tk="$(grep -oE '"[A-Za-z0-9:_-]*(token|product|brand|theme)[A-Za-z0-9:_-]*"[[:space:]]*:' package.json \
+      | sed -E 's/"([^"]+)".*/\1/' | sort -u | tr '\n' ' ' | sed 's/ $//' || true)"
+    [[ -n "$scripts_tk" ]] && echo "       Script npm có vẻ liên quan trong package.json: ${scripts_tk}"
+  fi
+fi
