@@ -4,6 +4,7 @@ import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { boDau, type MucTim } from '../src/chung/tim-kiem.ts';
+import { parseFragment, type DefaultTreeAdapterMap } from 'parse5';
 
 const GOC = 'https://2015.tsumind.com';
 const THUC_THE: Record<string, string> = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' };
@@ -13,13 +14,22 @@ const giaiMa = (s: string): string =>
     hex ? String.fromCodePoint(parseInt(hex, 16)) : so ? String.fromCodePoint(Number(so)) : (THUC_THE[String(ten).toLowerCase()] ?? ca),
   );
 
-/** Chữ đọc được trong một mảnh HTML do chính bản dựng sinh ra (không dùng cho HTML lạ). */
+type Nut = DefaultTreeAdapterMap['childNode'];
+const BO_QUA = new Set(['script', 'style', 'template', 'noscript', 'svg', 'select', 'button']);
+const KHOI = new Set(
+  'p div li h1 h2 h3 h4 h5 h6 br td th tr section article figure figcaption ul ol table label'.split(' '),
+);
+
+/** Chữ đọc được trong một mảnh HTML. Thẻ khối thành dấu cách để chữ hai khối không dính nhau. */
 export function chuTrongHtml(html: string): string {
-  const s = html
-    .replace(/<(script|style|template|noscript|svg|select|button)\b[\s\S]*?<\/\1>/gi, ' ')
-    .replace(/<\/?(?:p|div|li|h[1-6]|br|td|th|tr|section|article|figure|figcaption|ul|ol|table|label)\b[^>]*>/gi, ' ')
-    .replace(/<[^>]+>/g, '');
-  return giaiMa(s).normalize('NFC').replace(/\s+/g, ' ').trim();
+  const doc = (n: Nut): string => {
+    if (n.nodeName === '#text' && 'value' in n) return n.value;
+    if (!('tagName' in n)) return '';
+    if (BO_QUA.has(n.tagName)) return ' ';
+    const con = n.childNodes.map(doc).join('');
+    return KHOI.has(n.tagName) ? ` ${con} ` : con;
+  };
+  return parseFragment(html).childNodes.map(doc).join('').normalize('NFC').replace(/\s+/g, ' ').trim();
 }
 
 const thuocTinh = (html: string, mau: RegExp): string => giaiMa(mau.exec(html)?.[1] ?? '').normalize('NFC');

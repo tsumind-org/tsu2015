@@ -62,7 +62,7 @@ async function layTurnstile() {
   };
   const ds = await goi('?per_page=1000');
   if (!ds) return undefined;
-  const co = ds.find((w) => w.name === 'tsu2015' && w.domains.includes(MIEN));
+  const co = ds.find((w) => w.name === 'tsu2015' && w.domains.some((d) => d === MIEN));
   return co ? goi(`/${co.sitekey}`) : goi('', { name: 'tsu2015', domains: [MIEN], mode: 'managed' });
 }
 
