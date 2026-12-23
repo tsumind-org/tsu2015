@@ -9,6 +9,8 @@ export default defineConfig({
   site: 'https://2015.tsumind.com',
   output: 'static',
   trailingSlash: 'ignore',
+  // Mặc định 'jsx' của Astro 7 nuốt dấu cách khi xuống dòng trước thẻ ("tới<a>"): dùng kiểu nén giữ khoảng trắng.
+  compressHTML: true,
   build: {
     format: 'directory',
     inlineStylesheets: 'never',

@@ -22,7 +22,7 @@ for (const duongDan of TAT_CA) {
       ds.filter((i) => !i.getAttribute('width') || !i.getAttribute('height') || i.getAttribute('alt') === null).map((i) => i.src),
     );
     expect.soft(thieu, 'ảnh thiếu width/height/alt (CLS)').toEqual([]);
-    const kq = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'best-practice']).analyze();
+    const kq = await new AxeBuilder({ page }).setLegacyMode(true).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'best-practice']).analyze();
     expect.soft(kq.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`)).toEqual([]);
     expect(loi, 'lỗi console/CSP').toEqual([]);
   });
@@ -33,7 +33,7 @@ test('404: trang lỗi phong cách 2015 có lối về 3 site', async ({ page })
   expect(tl?.status()).toBe(404);
   await expect(page.locator('h1')).toHaveText('Trang này không có trong bảo tàng');
   await expect(page.locator('main a[href="/thk5/"]')).toBeVisible();
-  const kq = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
+  const kq = await new AxeBuilder({ page }).setLegacyMode(true).withTags(['wcag2a', 'wcag2aa']).analyze();
   expect(kq.violations).toEqual([]);
 });
 

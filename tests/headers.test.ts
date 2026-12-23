@@ -19,6 +19,11 @@ describe('header bảo mật', () => {
     expect(dong).toContain('  ! Content-Security-Policy');
   });
 
+  it('bắt chữ dính vào liên kết do nén HTML', () => {
+    expect(kiemNoiTuyen('<p>gửi tới<a href="/x/">đây</a></p>')).toHaveLength(1);
+    expect(kiemNoiTuyen('<p>gửi tới <a href="/x/">đây</a>.</p>')).toEqual([]);
+  });
+
   it('bắt mã nội tuyến, cho qua script ngoài và JSON-LD', () => {
     expect(kiemNoiTuyen('<script>a()</script>')).toHaveLength(1);
     expect(kiemNoiTuyen('<p style="x">')).toHaveLength(1);
