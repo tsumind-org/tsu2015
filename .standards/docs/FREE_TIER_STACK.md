@@ -1,6 +1,6 @@
-# HẠ TẦNG 0 ĐỒNG - nhà cung cấp và hạn mức được duyệt (v2.2.0)
+# HẠ TẦNG 0 ĐỒNG - nhà cung cấp và hạn mức được duyệt (v2.3.0)
 
-> Hệ sinh thái tsudev xây dựng và phát triển theo hướng **chi phí 0 đồng**. Mọi
+> Hệ sinh thái TsuMIND xây dựng và phát triển theo hướng **chi phí 0 đồng**. Mọi
 > project/tool/phần mềm `MUST` chọn giải pháp miễn phí phù hợp nhất. Đề xuất trả
 > phí chỉ được xem xét khi đã chứng minh gói miễn phí không đủ, **kèm số liệu đo
 > được**, và phải qua quy trình tại mục 6.
@@ -93,11 +93,29 @@ chính thức trước khi ra quyết định kiến trúc.
 - **Đặt cảnh báo hạn mức.** `MUST` bật thông báo khi dùng tới 80% hạn mức của bất
   kỳ dịch vụ nào, để không bị dừng dịch vụ bất ngờ.
 
+### 3.0. Cron Trigger của Workers Free: 5 cho CẢ tài khoản (KN-0068, 23/12/2026)
+
+Hạn mức tính theo tài khoản, không theo Worker. Hết suất thì `wrangler deploy` báo `[code: 10072]` và hỏng **nửa chừng**: mã và tên miền đã lên, cron thì không,
+không tự hoàn tác.
+
+- Việc định kỳ gắn với một thực thể (mỗi đơn vị, mỗi phòng) `MUST` dùng **Alarm của Durable Object**. Cron chỉ cho việc toàn hệ.
+- Thêm hoặc bỏ cron `MUST` sửa bảng dưới trong cùng đợt (repo con gửi phiếu `HD`). Hết suất thì gộp vào cron đang có hoặc dùng Alarm; Workers Paid là quyết định của chủ dự án.
+- Nghiệm thu deploy `MUST` kiểm mã thoát của `wrangler deploy` và không có dòng `only partially updated`.
+
+| Repo | Worker | Số cron |
+| --- | --- | --- |
+| `app-la-ban` | `la-ban-api`, `la-ban-api-staging` | 2 |
+| `tsumind` | `tsumind-canh-site-cron` | 2 |
+| `tsumind-nuicam3d` | `ban-do-3d-api` | 1 |
+
+Bảng lập từ `wrangler.*` trên nhánh mặc định các repo (23/12/2026), tổng đúng 5; chưa đối chiếu qua API Cloudflare. `ubnd` và `qlld` cũng khai cron nhưng không thuộc
+hệ TsuMIND, chưa xác nhận chúng deploy vào tài khoản nào.
+
 ### 3.1. Không máy chủ lưu dữ liệu người dùng (từ bộ quy ước v7.0.0)
 
 Đồng bộ/sao lưu đám mây và TsuDEV Sync **đã bỏ** ([`PRODUCT_POLICY.md`](PRODUCT_POLICY.md) mục 7): dữ liệu người dùng
 chỉ ở thiết bị, đồng bộ trực tiếp giữa thiết bị qua [`LOCAL_SYNC.md`](LOCAL_SYNC.md) - không máy chủ, không băng thông
-internet, 0 đồng. Máy chủ chỉ còn tài khoản/quyền lợi (tsudev.com) và bản kê phiên bản/chứng thực
+internet, 0 đồng. Máy chủ chỉ còn tài khoản/quyền lợi (tsumind.com) và bản kê phiên bản/chứng thực
 ([`APP_INTEGRITY.md`](APP_INTEGRITY.md)): giới hạn tần suất theo khoá thiết bị + tài khoản + IP, giới hạn thân yêu cầu,
 đặt trước khi chạm hạn mức miễn phí của nhà cung cấp.
 
@@ -123,7 +141,7 @@ internet, 0 đồng. Máy chủ chỉ còn tài khoản/quyền lợi (tsudev.co
 
 ## 6. Khi cần đề xuất trả phí
 
-Mở Issue tại `tsudev-standards` theo mẫu `Đề xuất quy ước`, nội dung `MUST` có:
+Mở Issue tại `tsumind-standards` theo mẫu `Đề xuất quy ước`, nội dung `MUST` có:
 
 1. **Số đo thực tế** cho thấy đã chạm hạn mức: biểu đồ mức dùng, thời điểm, tần suất.
 2. **Các phương án 0 đồng đã thử** và vì sao không đạt.
