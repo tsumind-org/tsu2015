@@ -1,7 +1,7 @@
 # PHIẾU - NN1: ngôn ngữ mạnh, nền tảng theo giai đoạn, website sản phẩm riêng (bộ quy ước v11.0.0 + v11.1.0)
 
 - **Mã phiếu**: 20261202-NN1 - **Từ**: phiên điều phối (tsumind-standards) - **Đến**: phiên repo `tsu2015`
-- **Trạng thái**: MỞ - **Gốc**: chủ dự án yêu cầu 02/12/2026; bộ quy ước phiếu `20261202-NN1`, `20261202-PH1`
+- **Trạng thái**: XONG (24/12/2026) - **Gốc**: chủ dự án yêu cầu 02/12/2026; bộ quy ước phiếu `20261202-NN1`, `20261202-PH1`
 - **Ưu tiên**: thường - làm sau việc đang dở; khai báo (mục 2) là PR nhỏ, phần thiếu thành Phase riêng trong `docs/PLAN.md`
 
 ## 1. Đồng bộ
@@ -38,7 +38,4 @@
 
 ## 7. Kết quả (phiên repo điền)
 
-- GĐ hiện tại / GĐ1-2-3: 
-- Website (host, kiểu hero, thứ tự khối): 
-- Khoảng trống 5.2 → Phase: 
-- PR: 
+- **Đã làm** (24/12/2026): Chỉ có website. Hai mục "Nền tảng theo giai đoạn", "Website sản phẩm" ở `docs/ARCHITECTURE.md`, hai dòng ở `AGENTS.md` B.1. Khối tải về và nhật ký phiên bản không áp dụng.

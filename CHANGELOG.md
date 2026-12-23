@@ -1,0 +1,22 @@
+# Nhật ký thay đổi
+
+Theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/), đánh số theo SemVer.
+
+## [Chưa phát hành]
+
+Dự kiến là 1.0.0, gắn tag sau lần triển khai đầu tiên.
+
+### Thêm
+
+- Ba website đồ án 2015 (13 trang), trang cổng và trang "Về đồ án".
+- Hiệu ứng thay Flash bằng Canvas và CSS, phòng hiệu ứng, nút tắt hiệu ứng.
+- Sổ lưu bút có duyệt trước, bộ đếm truy cập và số người đang xem theo thời gian thực.
+- Trang quản trị ở Worker riêng, sau Cloudflare Access, có nhật ký chuỗi băm.
+- Tìm kiếm không dấu, dữ liệu có cấu trúc, ảnh chia sẻ, đọc lại khi mất mạng.
+- Chính sách dữ liệu cá nhân, điều khoản, `security.txt`.
+- CI, quét bảo mật và script triển khai.
+- Giấy phép AGPL-3.0-only cho mã nguồn.
+
+### Sửa
+
+- Liên kết bị dính vào chữ đứng trước khi HTML được nén.

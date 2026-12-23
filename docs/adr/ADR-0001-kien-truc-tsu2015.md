@@ -55,7 +55,7 @@ duyệt. Chính sách riêng tư nêu rõ thời hạn lưu và cách yêu cầu
 `Content-Security-Policy` (`default-src 'none'`; `script-src 'self' 'sha256-…' https://challenges.cloudflare.com`;
 `style-src 'self'`; `img-src 'self' data:`; `font-src 'self'`; `connect-src 'self' wss://2015.tsumind.com`;
 `frame-src https://challenges.cloudflare.com`; `frame-ancestors 'none'`; `base-uri 'none'`; `form-action 'self'`;
-`require-trusted-types-for 'script'`; `upgrade-insecure-requests`), `Strict-Transport-Security: max-age=63072000;
+`require-trusted-types-for 'script'`), `Strict-Transport-Security: max-age=63072000;
 includeSubDomains; preload`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`,
 `Permissions-Policy` (tắt camera, micro, định vị, thanh toán, USB... ), `Cross-Origin-Opener-Policy: same-origin`,
 `Cross-Origin-Resource-Policy: same-origin`, `X-Frame-Options: DENY`. `/quan-tri` thêm `Cache-Control: no-store`.

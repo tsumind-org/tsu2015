@@ -19,7 +19,7 @@ nguon:
 > _Qua kiểm tra bước đầu, các cơ quan chức năng tỉnh An Giang khẳng định hồ chứa nước Thanh Long trên Núi Cấm thuộc xã
 > An Hảo, huyện Tịnh Biên, vẫn an toàn._
 >
-> -- Trích Báo Người Lao Động Online (NLĐO), 2015
+> \- Trích Báo Người Lao Động Online (NLĐO), 2015
 
 ![Ảnh minh hoạ: mặt hồ Thủy Liêm trên núi Cấm](../../../assets/goc/nui-cam/ho-thuy-liem.jpg)
 

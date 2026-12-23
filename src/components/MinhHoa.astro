@@ -1,7 +1,7 @@
 ---
 /**
  * Minh hoạ tự vẽ (SVG) thay ảnh 2015 không rõ quyền (`anh-goc.thayTuLam`). Kích thước = ảnh gốc (rong x cao) để giữ
- * bố cục và CLS = 0. Màu lấy từ token qua lớp CSS (không mã màu trong SVG). Hiệu ứng động làm ở P4.
+ * bố cục và CLS = 0. Màu lấy từ token qua lớp CSS (không mã màu trong SVG). Hoa xoay, nốt nhạc nhún bằng CSS.
  */
 interface Props {
   kieu: string;
@@ -216,6 +216,33 @@ const icon = id.endsWith('-dt') ? 'dt' : id.endsWith('-email') ? 'email' : 'dc';
   .mh-icon {
     fill: var(--mau-chu);
     fill-rule: evenodd;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .mh-chu-not {
+      animation: not-nhun 1.6s ease-in-out infinite alternate;
+    }
+
+    .mh-chu-not:nth-child(2n) {
+      animation-delay: -0.8s;
+    }
+
+    .minh-hoa--hoa-svg-css-p4 > svg g {
+      transform-origin: 50px 50px;
+      animation: hoa-xoay 12s linear infinite;
+    }
+  }
+
+  @keyframes not-nhun {
+    to {
+      transform: translateY(-8px);
+    }
+  }
+
+  @keyframes hoa-xoay {
+    to {
+      transform: rotate(1turn);
+    }
   }
 
   .mh-chu-not {

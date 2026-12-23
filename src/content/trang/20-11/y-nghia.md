@@ -49,6 +49,6 @@ _Nguồn: Wikipedia tiếng Việt, bài “Ngày Nhà giáo Việt Nam” (CC B
 > Việc tổ chức Ngày Quốc tế Hiến chương các nhà giáo 20-11 hằng năm đã sớm trở thành ngày hội truyền thống của giáo giới
 > Việt Nam.
 >
-> -- Trích bài sưu tầm năm 2015, chưa rõ nguồn
+> \- Trích bài sưu tầm năm 2015, chưa rõ nguồn
 
 [Trở lên đầu trang](#) --- [Trở về trang chủ](/20-11/)

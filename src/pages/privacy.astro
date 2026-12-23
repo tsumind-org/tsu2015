@@ -1,0 +1,141 @@
+---
+/** Chính sách dữ liệu cá nhân. Chỉ nêu dữ liệu website THẬT SỰ xử lý; đổi mã ở src/worker thì phải sửa trang này. */
+import LayoutCong from '../layouts/LayoutCong.astro';
+---
+
+<LayoutCong
+  title="Chính sách dữ liệu cá nhân"
+  description="Tsu 2015 xử lý dữ liệu gì, giữ bao lâu và cách bạn yêu cầu xem, sửa, xoá lời lưu bút của mình."
+  tieuDe="Dữ liệu cá nhân"
+>
+  <div class="van-ban">
+    <h1>Chính sách dữ liệu cá nhân</h1>
+    <p class="ghi-chu">Áp dụng cho 2015.tsumind.com. Cập nhật lần cuối: 24/12/2026.</p>
+    <p>
+      Bạn đọc Tsu 2015 mà không cần tài khoản. Website không có quảng cáo, không dùng cookie theo dõi và không bán dữ liệu.
+      Dữ liệu cá nhân chỉ phát sinh khi bạn viết sổ lưu bút.
+    </p>
+
+    <h2>1. Bên kiểm soát dữ liệu</h2>
+    <p>
+      TsuMIND, chủ quản <a href="https://tsumind.com" rel="noopener">tsumind.com</a>. TsuMIND do một cá nhân ở Việt Nam vận hành, không
+      đăng ký kinh doanh và không bán gì trên website này. Đầu mối bảo vệ dữ liệu:
+      <a href="mailto:privacy@tsumind.com">privacy@tsumind.com</a>. Bạn cần danh tính đầy đủ của bên kiểm soát để thực hiện quyền của mình
+      thì viết tới địa chỉ này.
+    </p>
+
+    <h2>2. Dữ liệu được xử lý</h2>
+    <section class="cuon" tabindex="0" aria-label="Bảng dữ liệu được xử lý">
+      <table>
+        <thead>
+          <tr><th scope="col">Dữ liệu</th><th scope="col">Dùng để</th><th scope="col">Giữ bao lâu</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Tên hiển thị, lời lưu bút, thời điểm gửi</td>
+            <td>Duyệt và hiện công khai ở sổ lưu bút</td>
+            <td>Tới khi bạn yêu cầu xoá. Lời không được duyệt xoá sau 30 ngày kể từ khi bị ẩn.</td>
+          </tr>
+          <tr>
+            <td>Mã băm của địa chỉ IP khi gửi lời</td>
+            <td>Giới hạn 3 lời mỗi giờ. Mã đổi theo ngày, không suy ngược ra địa chỉ.</td>
+            <td>Khoảng 24 giờ</td>
+          </tr>
+          <tr>
+            <td>Địa chỉ IP và thông tin trình duyệt trong lúc kết nối</td>
+            <td>Cloudflare dùng để truyền trang và chống tấn công. Tsu 2015 không ghi lại.</td>
+            <td>Theo chính sách của Cloudflare</td>
+          </tr>
+          <tr>
+            <td>Số lượt xem theo ngày và theo trang</td>
+            <td>Bộ đếm ở chân trang. Chỉ là con số, không gắn với ai.</td>
+            <td>Không giới hạn</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+    <p>
+      Trên máy của bạn, website lưu lựa chọn tắt hiệu ứng và bản sao các trang để đọc khi mất mạng. Những thứ này không được gửi
+      đi; xoá dữ liệu website trong trình duyệt là hết.
+    </p>
+
+    <h2>3. Đồng ý và rút lại</h2>
+    <p>
+      Bạn đồng ý khi bấm Gửi ở <a href="/guestbook/">sổ lưu bút</a>. Bạn rút lại bất cứ lúc nào bằng cách yêu cầu xoá lời, theo mục
+      5. Đừng ghi số điện thoại, địa chỉ hay thông tin riêng của người khác; những lời như vậy sẽ không được duyệt.
+    </p>
+
+    <h2>4. Bên cùng xử lý</h2>
+    <ul>
+      <li>
+        <strong>Cloudflare</strong> lưu trữ và truyền website. Khi bạn bắt đầu viết lưu bút, công cụ Turnstile của Cloudflare kiểm
+        tra bạn là người thật. Xem
+        <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener noreferrer external">chính sách của Cloudflare</a>.
+      </li>
+    </ul>
+    <p>
+      Máy chủ của Cloudflare có thể đặt ngoài Việt Nam. Ngoài ra, dữ liệu chỉ được cung cấp cho cơ quan nhà nước có thẩm quyền
+      khi có yêu cầu hợp pháp.
+    </p>
+
+    <h2>5. Quyền của bạn</h2>
+    <p>
+      Bạn có quyền biết, xem, sửa, xoá, hạn chế xử lý, phản đối, rút lại đồng ý và khiếu nại. Gửi thư tới
+      <a href="mailto:privacy@tsumind.com">privacy@tsumind.com</a>, nêu tên hiển thị, nội dung lời và thời điểm gửi để TsuMIND tìm
+      đúng lời của bạn.
+    </p>
+    <ul>
+      <li>Phản hồi trong 2 ngày làm việc.</li>
+      <li>Xem hoặc sửa: hoàn tất trong 10 ngày.</li>
+      <li>Rút lại đồng ý, hạn chế hoặc phản đối: hoàn tất trong 15 ngày.</li>
+      <li>Xoá: hoàn tất trong 20 ngày. Bản sao lưu tự hết hạn trong tối đa 30 ngày sau đó.</li>
+    </ul>
+    <p>Bạn cũng có thể khiếu nại tới cơ quan chuyên trách bảo vệ dữ liệu cá nhân thuộc Bộ Công an.</p>
+
+    <h2>6. Trẻ em</h2>
+    <p>
+      Sổ lưu bút không hướng tới trẻ em. Cha mẹ hoặc người giám hộ thấy lời của trẻ trên website có thể yêu cầu xoá theo mục 5.
+    </p>
+
+    <h2>7. Bảo mật</h2>
+    <p>
+      Kết nối được mã hoá, trang quản trị tách riêng và mọi thao tác duyệt, xoá đều có nhật ký. Nếu có vi phạm dữ liệu gây hại,
+      TsuMIND báo cơ quan chuyên trách trong 72 giờ và báo trên trang cổng. Báo lỗ hổng tới
+      <a href="mailto:security@tsumind.com">security@tsumind.com</a>.
+    </p>
+
+    <h2>8. Thay đổi</h2>
+    <p>Thay đổi quan trọng được báo trên trang cổng trước khi áp dụng.</p>
+  </div>
+</LayoutCong>
+
+<style>
+  .van-ban {
+    max-width: 760px;
+    margin: 0 auto;
+  }
+
+  .van-ban h1 {
+    text-align: center;
+    color: var(--nc-chu-tieu-de);
+  }
+
+  .cuon {
+    overflow-x: auto;
+  }
+
+  table {
+    width: 100%;
+    min-width: 560px;
+    border-collapse: collapse;
+    background: var(--cong-nen-the);
+  }
+
+  th,
+  td {
+    padding: 8px 10px;
+    text-align: left;
+    vertical-align: top;
+    border: 1px solid var(--cong-vien-the);
+  }
+</style>

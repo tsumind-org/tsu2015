@@ -1,0 +1,174 @@
+---
+/** Sổ lưu bút: lời mới vào hàng chờ duyệt, lời đã duyệt hiện ngay ở mọi tab đang mở (WebSocket). */
+import LayoutCong from '../layouts/LayoutCong.astro';
+import { LOI_TOI_DA, TEN_TOI_DA } from '../chung/luu-but';
+import { MOC_TRANG } from '../chung/moc-trang';
+---
+
+<LayoutCong
+  title="Sổ lưu bút"
+  description="Sổ lưu bút của Tsu 2015: để lại vài dòng về những năm học làm web. Lời lưu bút hiện sau khi được duyệt."
+  tieuDe="Sổ lưu bút"
+  phuDe="Viết vài dòng cho những năm học làm web"
+>
+  <h1 class="an-nhin">Sổ lưu bút Tsu 2015</h1>
+
+  <section aria-labelledby="viet-loi">
+    <h2 id="viet-loi">Viết lưu bút</h2>
+    <noscript><p>Sổ lưu bút cần JavaScript để gửi và hiển thị lời.</p></noscript>
+    <form class="lb-bieu" data-bieu-luu-but>
+      <label for="lb-ten">Tên hiển thị</label>
+      <input id="lb-ten" name="name" type="text" required maxlength={TEN_TOI_DA} autocomplete="nickname" />
+      <label for="lb-loi">Lời lưu bút</label>
+      <div>
+        <textarea id="lb-loi" name="message" required maxlength={LOI_TOI_DA} rows="5" aria-describedby="lb-con-lai lb-luu-y"></textarea>
+        <p class="ghi-chu lb-con-lai" id="lb-con-lai" data-con-lai>Còn {LOI_TOI_DA} ký tự</p>
+      </div>
+      <p class="ghi-chu lb-rong" id="lb-luu-y">
+        Tên và lời của bạn sẽ hiện công khai sau khi được duyệt. Đừng ghi số điện thoại, địa chỉ hay thông tin riêng của
+        ai. Bấm Gửi nghĩa là bạn đồng ý với <a href="/privacy/">cách xử lý dữ liệu</a>.
+      </p>
+      <div class="lb-kiem lb-rong" data-turnstile></div>
+      <div class="lb-rong"><button type="submit" data-gui>Gửi</button></div>
+      <p class="lb-rong lb-bao" role="status" data-bao></p>
+    </form>
+  </section>
+
+  <section aria-labelledby="doc-loi">
+    <h2 id="doc-loi">Lời đã duyệt</h2>
+    <p class="lb-thanh">
+      <label>Số lời mỗi lượt <select data-co-trang>{MOC_TRANG.map((m) => <option value={m}>{m}</option>)}</select></label>
+      <span class="ghi-chu" role="status" data-trang-thai></span>
+    </p>
+    <p class="lb-trong" data-trong>Đang mở sổ...</p>
+    <ol class="lb-ds" data-ds-loi></ol>
+    <p class="lb-them"><button type="button" data-xem-them hidden>Xem thêm</button></p>
+    <template data-mau-loi>
+      <li>
+        <p data-loi></p>
+        <p class="ghi-chu"><strong data-ten></strong> - <time></time></p>
+      </li>
+    </template>
+  </section>
+</LayoutCong>
+
+<script>
+  import { ganSoLuuBut } from '../truc-tiep/so-luu-but';
+
+  ganSoLuuBut();
+</script>
+
+<style>
+  .lb-bieu {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: 10px 12px;
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 16px;
+    background: var(--cong-nen-the);
+    border: 2px solid var(--cong-vien-the);
+  }
+
+  .lb-bieu label {
+    padding-top: 8px;
+    font-weight: bold;
+    text-align: right;
+  }
+
+  .lb-bieu input,
+  .lb-bieu textarea {
+    width: 100%;
+    min-height: 44px;
+    padding: 8px;
+    font: inherit;
+    color: var(--mau-chu);
+    background: var(--nh-giay);
+    border: 1px solid var(--mau-chu);
+  }
+
+  .lb-bieu textarea {
+    display: block;
+    resize: vertical;
+  }
+
+  .lb-con-lai {
+    margin: 2px 0 0;
+    text-align: right;
+  }
+
+  .lb-rong {
+    grid-column: 1 / -1;
+    margin: 0;
+    text-align: center;
+  }
+
+  .lb-bao {
+    min-height: 1.45em;
+    font-weight: bold;
+  }
+
+  button,
+  select {
+    min-height: 44px;
+    padding: 4px 18px;
+    font: inherit;
+    color: var(--mau-chu);
+    background: var(--nc-nen-tieu-de);
+    border: 1px solid var(--mau-chu);
+    cursor: pointer;
+  }
+
+  select {
+    padding: 4px 8px;
+    background: var(--nh-giay);
+  }
+
+  button:disabled {
+    background: var(--nc-nen-cot-phai);
+    cursor: not-allowed;
+  }
+
+  .lb-thanh {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .lb-trong,
+  .lb-them {
+    text-align: center;
+  }
+
+  .lb-ds {
+    display: grid;
+    gap: 10px;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+
+  .lb-ds :global(li) {
+    padding: 10px 14px;
+    background: var(--cong-nen-the);
+    border: 1px dashed var(--cong-vien-the);
+  }
+
+  .lb-ds :global(p) {
+    margin: 0;
+    white-space: pre-line;
+  }
+
+  @media (max-width: 599px) {
+    .lb-bieu {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .lb-bieu label {
+      padding-top: 0;
+      text-align: left;
+    }
+  }
+</style>

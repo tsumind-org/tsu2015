@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Quản trị Tsu 2015</title>
+    <link rel="stylesheet" href="/app.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <header class="dau">
+      <h1>Quản trị Tsu 2015</h1>
+      <p data-toi></p>
+    </header>
+    <nav class="menu" aria-label="Mục quản trị">
+      <a href="?tab=guestbook">Lời lưu bút</a>
+      <a href="?tab=notices">Thông báo</a>
+      <a href="?tab=media">Thư viện ảnh</a>
+      <a href="?tab=audit">Nhật ký</a>
+    </nav>
+    <main data-vung></main>
+    <p class="bao" role="status" data-bao></p>
+    <dialog data-hop-xoa aria-labelledby="tieu-de-xoa">
+      <form method="dialog">
+        <h2 id="tieu-de-xoa">Xoá vĩnh viễn?</h2>
+        <p data-xoa-gi></p>
+        <label>Lý do (ghi vào nhật ký) <input name="reason" required maxlength="200" autocomplete="off" /></label>
+        <p class="nut-hang">
+          <button type="button" data-huy>Để lại</button>
+          <button type="submit" value="xoa" class="nguy">Xoá</button>
+        </p>
+      </form>
+    </dialog>
+    <noscript>Trang quản trị cần JavaScript.</noscript>
+  </body>
+</html>

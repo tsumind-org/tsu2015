@@ -1,13 +1,17 @@
 ---
 /**
- * Khung HTML chung mọi trang: <head>, phông, token, liên kết bỏ qua. KHÔNG có <script> (P2: 0 KB JavaScript).
+ * Khung HTML chung mọi trang: <head>, phông, token, liên kết bỏ qua. JavaScript chỉ có một tệp ngoài nhỏ (hieu-ung/khoi-dong).
  */
 // ADR-0002 mục 1: độ đậm 400 và 700. Dùng tệp gộp vì chỉ nó khai `unicode-range` cho từng subset (latin, latin-ext,
 // vietnamese): trình duyệt chỉ tải subset có ký tự trên trang. Tệp `latin-400.css`... không có unicode-range.
 import '@fontsource/dancing-script/400.css';
 import '@fontsource/dancing-script/700.css';
+// Nạp trước phông tiêu đề để chữ không nhảy khi đổi phông (CLS).
+import phongLatin from '@fontsource/dancing-script/files/dancing-script-latin-700-normal.woff2?url';
+import phongViet from '@fontsource/dancing-script/files/dancing-script-vietnamese-700-normal.woff2?url';
 import '../styles/tokens.css';
 import '../styles/chung.css';
+import { duLieuCauTruc, jsonAnToan } from '../lib/du-lieu-cau-truc';
 
 interface Props {
   /** Tiêu đề trang (không kèm hậu tố). */
@@ -20,7 +24,11 @@ interface Props {
 
 const { title, description, lop, khongChiMuc = false } = Astro.props;
 const tieuDeDay = title === 'Tsu 2015' ? title : `${title} - Tsu 2015`;
-const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const duong = Astro.url.pathname.replace(/\/?$/, '/');
+const canonical = new URL(duong, Astro.site).href;
+const site = duong.split('/')[1] ?? '';
+const anhOg = new URL(`/og/${['nui-cam', '20-11', 'thk5'].includes(site) ? site : 'cong'}.png`, Astro.site).href;
+const cauTruc = khongChiMuc ? [] : duLieuCauTruc(Astro.site!.href, duong, title, description);
 ---
 
 <!doctype html>
@@ -29,6 +37,8 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light" />
+    <link rel="preload" href={phongLatin} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={phongViet} as="font" type="font/woff2" crossorigin />
     <title>{tieuDeDay}</title>
     <meta name="description" content={description} />
     <meta name="author" content="TsuMIND" />
@@ -39,10 +49,24 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
     <meta property="og:title" content={tieuDeDay} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={anhOg} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`Tsu 2015: ${title}`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {!khongChiMuc && <link rel="alternate" hreflang="vi" href={canonical} />}
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#00ffff" />
+    {cauTruc.map((o) => <script type="application/ld+json" is:inline set:html={jsonAnToan(o)} />)}
     <meta name="referrer" content="strict-origin-when-cross-origin" />
   </head>
   <body class={lop}>
     <a class="bo-qua" href="#noi-dung">Bỏ qua, tới nội dung chính</a>
     <slot />
+    <script>
+      import '../hieu-ung/khoi-dong';
+    </script>
   </body>
 </html>

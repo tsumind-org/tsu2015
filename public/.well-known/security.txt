@@ -1,0 +1,4 @@
+Contact: mailto:security@tsumind.com
+Expires: 2027-12-20T00:00:00.000Z
+Preferred-Languages: vi, en
+Canonical: https://2015.tsumind.com/.well-known/security.txt

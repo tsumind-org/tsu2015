@@ -43,6 +43,11 @@ export const CAP: readonly CapMau[] = [
   ['--mau-lien-ket', '--cong-nen-the', 4.5, 'cổng liên kết thẻ'],
   ['--cong-vien-the', '--cong-nen-the', 4.5, 'cổng tiêu đề thẻ'],
   ['--mau-chu', '--cong-nen-moc', 4.5, 'cổng mốc thời gian'],
+  ['--nc-sao-1', '--nc-nen-logo', 4.5, 'bộ đếm, đồng hồ số'],
+  ['--mau-chu', '--nh-hoa-2', 4.5, 'nút ảnh đang chọn, chữ tô sáng khi tìm'],
+  ['--mau-chu', '--nh-giay', 4.5, 'ô nhập sổ lưu bút'],
+  ['--mau-chu', '--nc-nen-tieu-de', 4.5, 'nút Gửi'],
+  ['--mau-ghi-chu', '--cong-nen-the', 4.5, 'chú thích trên thẻ'],
 ];
 
 export function docToken(css: string): Map<string, string> {

@@ -4,15 +4,15 @@
   "version": "0.1.0",
   "description": "Tsu 2015 - bảo tàng số các website dự án thời sinh viên của TsuMIND",
   "type": "module",
-  "license": "UNLICENSED",
+  "license": "AGPL-3.0-only",
   "engines": {
     "node": ">=22.12.0"
   },
   "scripts": {
     "dev": "ASTRO_TELEMETRY_DISABLED=1 astro dev",
-    "build": "ASTRO_TELEMETRY_DISABLED=1 astro build",
-    "preview": "astro preview",
-    "check": "ASTRO_TELEMETRY_DISABLED=1 astro check && tsc --noEmit -p tsconfig.scripts.json && tsx scripts/kiem-noi-dung.ts && tsx scripts/xoa-exif.ts --kiem && tsx scripts/kiem-tuong-phan.ts && tsx scripts/kiem-giao-dien.ts && tsx scripts/sinh-chuyen-huong.ts --kiem",
+    "build": "ASTRO_TELEMETRY_DISABLED=1 astro build && tsx scripts/sinh-tim-kiem.ts && tsx scripts/sinh-headers.ts && tsx scripts/sinh-site-json.ts && tsx scripts/dung-quan-tri.ts",
+    "preview": "wrangler dev --local --port 4329 --show-interactive-dev-session=false --var TURNSTILE_HOST: --var TURNSTILE_SITE_KEY:1x00000000000000000000AA --var TURNSTILE_SECRET:1x0000000000000000000000000000000AA --var BI_MAT_BAM:chi-dung-o-may-phat-trien-khong-phai-bi-mat",
+    "check": "ASTRO_TELEMETRY_DISABLED=1 astro check && tsc --noEmit -p tsconfig.scripts.json && tsc --noEmit -p tsconfig.worker.json && tsx scripts/kiem-noi-dung.ts && tsx scripts/xoa-exif.ts --kiem && tsx scripts/kiem-tuong-phan.ts && tsx scripts/kiem-giao-dien.ts && tsx scripts/sinh-chuyen-huong.ts --kiem",
     "test": "vitest run",
     "trich": "tsx scripts/trich-noi-dung.ts",
     "kiem-noi-dung": "tsx scripts/kiem-noi-dung.ts",
@@ -21,24 +21,44 @@
     "kiem-html": "html-validate \"dist/**/*.html\"",
     "sinh-chuyen-huong": "tsx scripts/sinh-chuyen-huong.ts",
     "kiem-tuong-phan": "tsx scripts/kiem-tuong-phan.ts",
-    "kiem-giao-dien": "tsx scripts/kiem-giao-dien.ts"
+    "kiem-giao-dien": "tsx scripts/kiem-giao-dien.ts",
+    "sinh-og": "node scripts/sinh-og.mjs",
+    "trien-khai": "node scripts/trien-khai.mjs",
+    "lighthouse": "node scripts/do-lighthouse.mjs",
+    "bat-hook": "ln -sf ../../.githooks/pre-commit .git/hooks/pre-commit",
+    "test:worker": "vitest run --config vitest.worker.config.ts"
   },
   "dependencies": {
-    "@astrojs/markdown-remark": "7.3.10",
+    "@astrojs/markdown-remark": "7.4.0",
     "@fontsource/dancing-script": "5.3.0",
-    "astro": "7.4.13"
+    "astro": "7.5.3",
+    "hono": "5.0.5",
+    "jose": "6.3.1",
+    "zod": "4.6.7"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
     "@axe-core/playwright": "4.14.0",
+    "@cloudflare/vitest-plugin": "1.13.2",
+    "@cloudflare/workers-types": "5.20261217.1",
     "@playwright/test": "1.65.0",
     "@types/node": "22.20.7",
+    "esbuild": "0.28.2",
     "html-validate": "11.21.1",
+    "lighthouse": "13.9.1",
     "parse5": "8.1.1",
     "playwright-core": "1.65.0",
     "tsx": "4.21.0",
     "typescript": "5.9.3",
     "vitest": "4.1.12",
+    "wrangler": "4.177.0",
     "yaml": "2.9.1"
+  },
+  "overrides": {
+    "domutils": "4.1.2",
+    "css-what": "8.1.0",
+    "tsx": {
+      "esbuild": "0.28.2"
+    }
   }
 }

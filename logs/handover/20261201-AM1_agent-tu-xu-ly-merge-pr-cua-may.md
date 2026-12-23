@@ -38,4 +38,4 @@ force-push nhánh mặc định; tắt/sửa check hay test cho xanh giả.
 
 ## 4. Kết quả (phiên repo điền)
 
--
+- **Đã làm** (24/12/2026): Đã đọc và áp dụng: chỉ gộp PR của máy khi check xanh.

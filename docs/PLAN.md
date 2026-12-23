@@ -116,18 +116,22 @@ assets; Observatory A+; `2015-staging.tsumind.com` sau Access; `curl -I` thấy 
 
 - [ ] Kiểm `~/.config/tsumind/` bằng `noleak-inspect.py` (KHÔNG in giá trị); thiếu token/quyền -> ghi việc OWNER, làm
       phần còn lại
-- [ ] Tạo repo bằng `GH_TOKEN=$(gh auth token --user tsudev-tsudev) gh repo create tsumind-org/tsu2015 --public`
+- [x] Tạo repo bằng `GH_TOKEN=$(gh auth token --user tsudev-tsudev) gh repo create tsumind-org/tsu2015 --public`
       (đọc memory `gh-shared-account-protocol` trước); bật bảo mật repo; ruleset; mô tả + topics
-- [ ] Workflow `ci.yml` (Action ghim SHA, `permissions: read`, `npm ci --ignore-scripts`): lint, `astro check`, Vitest,
+- [x] Workflow `ci.yml` (Action ghim SHA, `permissions: read`, `npm ci --ignore-scripts`): lint, `astro check`, Vitest,
       build, Playwright 3 trình duyệt, html-validate, axe, lychee (link gãy), Lighthouse CI theo ngân sách, gitleaks
       (binary ghim sha256), OSV-Scanner, `check-standards.sh`; `codeql.yml`; `dependabot.yml`
-- [ ] `wrangler.jsonc`: Worker `tsu2015` + static assets, `compatibility_date` ghim, route custom domain
+- [x] `wrangler.jsonc`: Worker `tsu2015` + static assets, `compatibility_date` ghim, route custom domain
       `2015.tsumind.com`, `observability` bật; header bảo mật + CSP băm (hash) do build sinh (`scripts/sinh-csp.ts`)
-- [ ] Workflow `deploy.yml`: merge `main` -> deploy production; PR -> staging (token Cloudflare phạm vi hẹp trong
+- [x] Workflow `deploy.yml`: merge `main` -> deploy production; PR -> staging (token Cloudflare phạm vi hẹp trong
       GitHub Secrets, môi trường `production` có duyệt). Ghi chú: trước khi có token dùng `wrangler deploy` ở máy
 - [ ] Cloudflare: DNS proxied, WAF managed rules + rule chặn phương thức lạ/đường dẫn quét (`/wp-*`, `.php`, `.env`),
       Bot Fight Mode, Access app cho `2015-staging`; ghi cấu hình vào `docs/HA_TANG.md` (hoặc `tsumind-infra` qua phiếu)
 - [ ] Cập nhật STATE; PR + merge; phiếu P3
+
+**Kết quả (24/12/2026)**: `wrangler.jsonc`, header + CSP, `ci.yml` (gitleaks, OSV, Semgrep, 5 cấu hình trình duyệt), Dependabot, script
+triển khai. Khác kế hoạch: repo Private nên không có CodeQL và ruleset; `deploy.yml` gộp thành job trong `ci.yml`; không có staging.
+Chưa làm được: triển khai (chưa có token) và CI chạy thật (GitHub không khởi động job vì thanh toán của tài khoản).
 
 ## Phase P4 - Hiệu ứng thay Flash (CSS/Canvas, TypeScript)
 
@@ -136,13 +140,15 @@ CPU throttle 4x: không frame > 50 ms); tạm dừng khi tab ẩn/ra khỏi màn
 JS hiệu ứng <= 12 KB gzip/trang; Lighthouse vẫn 100.
 **Mô hình**: Sonnet
 
-- [ ] `src/hieu-ung/sao-roi.ts` (Canvas, 100 sao, tốc độ/scale như `CODE SAO RƠI.txt`), `hoa-roi-theo-chuot.ts`,
+- [x] `src/hieu-ung/sao-roi.ts` (Canvas, 100 sao, tốc độ/scale như `CODE SAO RƠI.txt`), `hoa-roi-theo-chuot.ts`,
       `dong-ho-so.ts`, `logo-dong.ts`, `banner-trinh-chieu.ts` (thay `banner.swf` + `data.xml`: chuyển cảnh, nút số, tự
       chạy), `CacTV`/`THK5`/`LOGOBanner` theo nội dung khung hình trích từ `.swf` (xuất khung hình bằng công cụ ngoại
       tuyến, chỉ lấy ảnh/chữ tự làm)
-- [ ] Chung: `IntersectionObserver` + `visibilitychange` tạm dừng, `requestAnimationFrame`, `devicePixelRatio` giới hạn 2,
+- [x] Chung: `IntersectionObserver` + `visibilitychange` tạm dừng, `requestAnimationFrame`, `devicePixelRatio` giới hạn 2,
       OffscreenCanvas khi có; nút "Tắt hiệu ứng" (nhớ bằng `localStorage` bọc try/catch)
-- [ ] Test: Vitest (logic), Playwright (hiệu ứng có/không theo reduced-motion), đo khung hình; STATE; PR; phiếu P4
+- [x] Test: Vitest (logic), Playwright (hiệu ứng có/không theo reduced-motion), đo khung hình; STATE; PR; phiếu P4
+
+**Kết quả (24/12/2026)**: đủ hiệu ứng, phòng hiệu ứng `/effects/`, nút tắt. PR #5.
 
 ## Phase P5 - API realtime: sổ lưu bút + bộ đếm + người đang xem
 
@@ -151,16 +157,18 @@ JS hiệu ứng <= 12 KB gzip/trang; Lighthouse vẫn 100.
 hợp Workers (`@cloudflare/vitest-pool-workers`) xanh; không lưu IP thô.
 **Mô hình**: Opus (thiết kế dữ liệu + chống lạm dụng), thực thi Sonnet
 
-- [ ] `src/worker/` Hono: `GET /api/luu-but` (phân trang con trỏ), `POST /api/luu-but` (Zod: tên <= 40, lời <= 500 ký
+- [x] `src/worker/` Hono: `GET /api/luu-but` (phân trang con trỏ), `POST /api/luu-but` (Zod: tên <= 40, lời <= 500 ký
       tự, chuẩn hoá NFC, chặn URL/HTML), `GET /api/thong-ke`, `GET /api/truc-tiep` (WebSocket nâng cấp vào DO)
-- [ ] D1 migration `0001_luu_but.sql` (`luu_but`: id, ten, loi, tao_luc, trang_thai `cho|duyet|an`; `luot_xem` theo ngày
+- [x] D1 migration `0001_luu_but.sql` (`luu_but`: id, ten, loi, tao_luc, trang_thai `cho|duyet|an`; `luot_xem` theo ngày
       và theo trang); truy vấn tham số hoá 100%
-- [ ] Durable Object `PhongTrucTiep` (SQLite, WebSocket Hibernation API): đếm người đang xem theo trang, phát lời mới
+- [x] Durable Object `PhongTrucTiep` (SQLite, WebSocket Hibernation API): đếm người đang xem theo trang, phát lời mới
       duyệt; ping/pong; giới hạn kết nối/IP
-- [ ] Chống lạm dụng: Turnstile siteverify phía máy chủ; rate limit binding Workers; IP chỉ dùng HMAC(IP, khoá xoay theo
+- [x] Chống lạm dụng: Turnstile siteverify phía máy chủ; rate limit binding Workers; IP chỉ dùng HMAC(IP, khoá xoay theo
       ngày) giữ 24 giờ; lọc từ ngữ thô tục cơ bản tiếng Việt; tất cả lời mới ở `cho`
-- [ ] Giao diện 2015: "Sổ lưu bút" + "Bộ đếm truy cập" kiểu đồng hồ số + "Đang online: N" (island TS, tự kết nối lại
+- [x] Giao diện 2015: "Sổ lưu bút" + "Bộ đếm truy cập" kiểu đồng hồ số + "Đang online: N" (island TS, tự kết nối lại
       có backoff, ngắt khi tab ẩn lâu); STATE; PR; phiếu P5
+
+**Kết quả (24/12/2026)**: đủ mục, đường API đặt tên tiếng Anh (`/api/guestbook`...). PR #6. Độ trễ < 300 ms mới kiểm ở máy.
 
 ## Phase P6 - Trang quản trị nội dung (sau Cloudflare Access)
 
@@ -172,11 +180,13 @@ D1; test xanh.
 
 - [ ] Access application + policy (email chủ dự án, phiên 12 giờ, bắt buộc passkey/OTP) - qua API nếu token đủ quyền,
       không thì ghi việc OWNER kèm hướng dẫn từng bước
-- [ ] Middleware xác minh Access JWT (`jose`, JWKS cache), CSRF: chỉ nhận `Content-Type: application/json` + kiểm
+- [x] Middleware xác minh Access JWT (`jose`, JWKS cache), CSRF: chỉ nhận `Content-Type: application/json` + kiểm
       `Origin`; mọi thao tác ghi `nhat_ky_quan_tri`
-- [ ] Giao diện quản trị gọn (không cần phong cách 2015): bảng lời chờ duyệt (`DATA_TABLE.md`), mục "Thông báo" (Markdown
+- [x] Giao diện quản trị gọn (không cần phong cách 2015): bảng lời chờ duyệt (`DATA_TABLE.md`), mục "Thông báo" (Markdown
       an toàn, `RICH_TEXT_EDITOR.md` nếu có soạn thảo), thư viện ảnh R2 (`cdn` qua Worker, `Cache-Control` immutable)
-- [ ] Nội dung bảo tàng 2015 vẫn tĩnh trong git (bất biến là tính năng); quản trị chỉ quản lý phần động; STATE; PR; phiếu P6
+- [x] Nội dung bảo tàng 2015 vẫn tĩnh trong git (bất biến là tính năng); quản trị chỉ quản lý phần động; STATE; PR; phiếu P6
+
+**Kết quả (24/12/2026)**: quản trị tách thành Worker riêng (ADR-0004). PR #7. Chưa tạo ứng dụng Access: chờ duyệt tên miền.
 
 ## Phase P7 - Tìm kiếm + SEO + hoạt động ngoại tuyến
 
@@ -185,12 +195,14 @@ dữ liệu có cấu trúc (`WebSite`, `CreativeWork`, `BreadcrumbList`) hợp 
 mạng vẫn xem được các trang đã ghé; Lighthouse 100.
 **Mô hình**: Sonnet
 
-- [ ] Pagefind (chỉ mục tĩnh lúc build, tải theo mảnh) + chuẩn hoá tiếng Việt không dấu theo `SEARCH_AND_FILTER.md`;
+- [x] Pagefind (chỉ mục tĩnh lúc build, tải theo mảnh) + chuẩn hoá tiếng Việt không dấu theo `SEARCH_AND_FILTER.md`;
       ô tìm kiếm kiểu 2015 ở thanh menu, phím `/` để focus
-- [ ] SEO: `@astrojs/sitemap`, canonical, `hreflang vi`, meta mô tả từng trang, ảnh OG sinh lúc build
-- [ ] Service worker (Workbox hoặc tự viết tối giản): precache khung + stale-while-revalidate trang; không cache `/api`
+- [x] SEO: `@astrojs/sitemap`, canonical, `hreflang vi`, meta mô tả từng trang, ảnh OG sinh lúc build
+- [x] Service worker (Workbox hoặc tự viết tối giản): precache khung + stale-while-revalidate trang; không cache `/api`
       và `/quan-tri`; manifest PWA + bộ biểu tượng từ `.standards` brand
-- [ ] Cloudflare Web Analytics (không cookie) nếu chủ dự án đồng ý - mặc định TẮT; STATE; PR; phiếu P7
+- [x] Cloudflare Web Analytics (không cookie) nếu chủ dự án đồng ý - mặc định TẮT; STATE; PR; phiếu P7
+
+**Kết quả (24/12/2026)**: tìm kiếm tự viết thay Pagefind (ADR-0004), Web Analytics tắt. PR #8.
 
 ## Phase P8 - Pháp lý + gia cố bảo mật + kiểm thử xâm nhập
 
@@ -199,12 +211,15 @@ mạng vẫn xem được các trang đã ghé; Lighthouse 100.
 `npm audit`/OSV 0 lỗ hổng High+; phiếu `SECURITY_REVIEW` đóng; `check-central-login.sh` 0 nghi vấn.
 **Mô hình**: Opus (rà soát bảo mật trước phát hành)
 
-- [ ] Đối chiếu `LEGAL_COMPLIANCE.md` + `SECURITY_BASELINE.md` (Luật An ninh mạng, Luật Bảo vệ dữ liệu cá nhân, Nghị định
+- [x] Đối chiếu `LEGAL_COMPLIANCE.md` + `SECURITY_BASELINE.md` (Luật An ninh mạng, Luật Bảo vệ dữ liệu cá nhân, Nghị định
       13/2023, quy định nền tảng Google/Microsoft/Apple): dữ liệu thu = tên hiển thị + lời lưu bút; thời hạn lưu; quyền
       yêu cầu xoá (`DSR_PROCEDURE.md`)
-- [ ] Rà CSP/Trusted Types (Report-Only -> Enforce), `Permissions-Policy` khoá hết API không dùng, COOP/CORP, SRI
-- [ ] ZAP baseline + thử thủ công: XSS lưu bút, CSRF quản trị, bypass Access, WebSocket flood, cache poisoning
-- [ ] Phiếu `logs/handover/YYYYMMDD-LOGIN1_*` (một cổng đăng nhập: website không có đăng nhập - đạt); STATE; PR; phiếu P8
+- [x] Rà CSP/Trusted Types (Report-Only -> Enforce), `Permissions-Policy` khoá hết API không dùng, COOP/CORP, SRI
+- [x] ZAP baseline + thử thủ công: XSS lưu bút, CSRF quản trị, bypass Access, WebSocket flood, cache poisoning
+- [x] Phiếu `logs/handover/YYYYMMDD-LOGIN1_*` (một cổng đăng nhập: website không có đăng nhập - đạt); STATE; PR; phiếu P8
+
+**Kết quả (24/12/2026)**: đường dẫn là `/privacy/`, `/terms/`; ghi công ảnh ở `/ve-do-an/#ban-quyen`. ZAP 0 cảnh báo. PR #9. `security.txt` chưa
+ký; HSTS do zone `tsumind.com` quyết.
 
 ## Phase P9 - Nghiệm thu đa thiết bị + phát hành v1.0.0
 
@@ -217,6 +232,9 @@ chụp; AKB tổng kết; báo chủ dự án thu hồi token.
 - [ ] Sửa lỗi tồn đọng; CHANGELOG; tag + release; liên kết từ `tsumind.com/apps` (phiếu sang repo `tsumind`)
 - [ ] Phiếu đóng dự án; nhắc chủ dự án thu hồi token; AKB `sync`
 
+**Kết quả (24/12/2026)**: `docs/NGHIEM_THU.md` (số liệu ở máy), `CHANGELOG.md`, README có ảnh. Tag, Release, đo production và thiết bị
+thật chờ lần triển khai đầu.
+
 ## Việc cần chủ dự án (agent không tự làm được)
 
 - [ ] Trước P3: tạo token Cloudflare phạm vi hẹp, hạn 30 ngày, lưu `~/.config/tsumind/tsu2015-cloudflare.env`
@@ -228,3 +246,16 @@ chụp; AKB tổng kết; báo chủ dự án thu hồi token.
 - [ ] P6: email đăng nhập Cloudflare Access cho trang quản trị (agent không ghi email vào repo)
 - [ ] P1: nếu có ảnh tự chụp/tư liệu gốc thay cho ảnh lấy từ web khác - cung cấp vào `legacy/bo-sung/`
 - [ ] P9: thu hồi mọi token đã cấp
+
+## Kế hoạch huy hiệu
+
+Theo `.standards/docs/CERTIFICATION.md` mục 3. Sản phẩm chỉ là website.
+
+| Mã | Huy hiệu | Trạng thái | Hồ sơ | Hạn | Người làm |
+| --- | --- | --- | --- | --- | --- |
+| C1 | OpenSSF Best Practices | chưa: soạn sau khi repo Public | `docs/certification/openssf-best-practices.md` | 31/01/2027 | agent |
+| C2 | OpenSSF Scorecard | chưa: thêm sau khi repo Public | `.github/workflows/scorecard.yml` | 31/01/2027 | agent |
+| C3 | Chữ ký và chứng thực bản phát hành | không áp dụng: không phát hành tệp cài | - | - | - |
+| C9 | Search Console + Bing (Domain `tsumind.com`) | chưa: sitemap và robots đã sẵn, chờ triển khai | `public/robots.txt` | khi website lên | phiên điều phối |
+| C10 | Nhãn hiệu | không áp dụng: có phí (nguyên tắc chi phí 0) | - | - | - |
+| C11 | Quyền tác giả | không áp dụng: có phí (nguyên tắc chi phí 0) | - | - | - |

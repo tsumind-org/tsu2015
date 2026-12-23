@@ -22,32 +22,32 @@ nguon:
 > _Ngồi trên cao, nghĩ mông lung_
 > _Cỏ tươi, đồng rộng, trời trong bốn bề…_
 >
-> -- Trích, chưa rõ tác giả
+> \- Trích, chưa rõ tác giả
 
 ![Cây cối và lối đi trên đỉnh núi Cấm](../../../assets/goc/nui-cam/tren-dinh-nui-cam.jpg)
 
 > Lên núi tập ngồi trơ như đá
 > Gió không hương mưa nắng không hồn…
 >
-> -- Trích thơ Chim Trắng
+> \- Trích thơ Chim Trắng
 
 ![Các ngọn núi vùng Bảy Núi An Giang nhìn từ núi Cấm](../../../assets/goc/nui-cam/nui-o-an-giang.jpg)
 
 > _Vang lên cao điểm Núi Tô_
 > _Lũ giặc gật gờ cũng lắng im nghe…_
 >
-> -- Trích, chưa rõ tác giả
+> \- Trích, chưa rõ tác giả
 
 ![Dãy Thất Sơn trùng điệp, An Giang](../../../assets/goc/nui-cam/that-son.jpg)
 
 > Người trở về Thất Sơn, ban trưa
 > Núi vặn mình trong ta rượu đắng…
 >
-> -- Trích, chưa rõ tác giả
+> \- Trích, chưa rõ tác giả
 
 ![Vồ Bồ Hong, đỉnh cao nhất trên núi Cấm](../../../assets/goc/nui-cam/vo-bo-hong.jpg)
 
 > _Tội diệt chủng ngàn đời còn ghi mãi_
 > _Quyết không để hành tinh này lập lại…_
 >
-> -- Trích thơ Nguyên Anh, viết về Ba Chúc
+> \- Trích thơ Nguyên Anh, viết về Ba Chúc

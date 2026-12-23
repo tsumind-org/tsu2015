@@ -3,7 +3,7 @@
 - **Mã phiếu**: 20261203-KN9R-tsu2015 (`HD` - quy tắc dùng chung mọi repo)
 - **Từ**: `tsumind-org/tsumind-standards` (phiên điều phối) - **Đến**: repo `tsu2015`
 - **Thời điểm**: 03/12/2026
-- **Trạng thái**: MỞ
+- **Trạng thái**: XONG (24/12/2026)
 - **Ưu tiên / hạn**: cao - áp ngay từ phiên kế; sync bộ quy ước `13.8.0` trong 7 ngày (10/12/2026)
 - **Chuẩn**: bộ quy ước `v13.8.0` (đã phát hành) - ADR-0014, `SECURITY_BASELINE.md` v3.9.0 mục 12.9, `AGENT_PROTOCOL.md` v2.18.0 mục 6.3.1
   điểm 4 + 4a, `GIT_WORKFLOW.md` v2.5.0 mục 4.5; thay phiếu con HD6 (nếu có)
@@ -35,5 +35,4 @@ thời yêu cầu agent KHÔNG tự sửa quyền của mình - chủ dự án t
 
 ## 7. Kết quả (phiên nhận điền)
 
-- **Đã làm**:
-- **Ngày**:
+- **Đã làm** (24/12/2026): Đã áp dụng. Việc của chủ dự án gom ở `logs/STATE.md` mục "Chờ chủ dự án". Repo không có `.claude/settings*.json`.

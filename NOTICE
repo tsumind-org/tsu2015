@@ -1,0 +1,16 @@
+Tsu 2015
+Copyright (c) 2015-2026 TsuMIND
+
+This program is free software: you can redistribute it and/or modify it under the terms of the
+GNU Affero General Public License version 3 as published by the Free Software Foundation (AGPL-3.0-only).
+See the LICENSE file.
+
+The license above covers the source code only. It does not cover:
+
+- Photographs in src/assets and the screenshots, share images and pages that show them. Each photograph keeps its
+  own Creative Commons license and author, listed in src/content and on the /ve-do-an/ page of the website.
+- Short quotations of poems and other third-party text in src/content, which belong to their authors.
+- The Dancing Script font (SIL Open Font License 1.1).
+- The .standards directory, which carries its own LICENSE and NOTICE.
+- The name "TsuMIND", its logos and icons. They may not be used to endorse or promote derived products without prior
+  written permission.

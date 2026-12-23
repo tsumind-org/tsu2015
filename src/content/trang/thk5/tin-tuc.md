@@ -19,6 +19,6 @@ nguon:
 > _Nhằm thu hút khách tham quan và sử dụng các dịch vụ tại Khu du lịch núi Cấm và cáp treo (Tịnh Biên), công ty thực
 > hiện chính sách ưu đãi dành cho các đơn vị lữ hành và công ty du lịch, khách đoàn…_
 >
-> -- Trích Báo An Giang Online (AGO), 2015
+> \- Trích Báo An Giang Online (AGO), 2015
 
 Bài báo đầy đủ thuộc bản quyền của tòa soạn; vui lòng đọc tại trang báo.

@@ -16,6 +16,8 @@ const SRC_CONTENT = 'src/content';
 
 /** Từ cấm (PLAN P1 nghiệm thu) - so khớp không phân biệt hoa thường. */
 export const TU_CAM = ['khoa', 'vietdesigner', 'violet', 'photobucket'];
+/** Đầu mối bắt buộc công khai ở trang pháp lý và security.txt. Mọi email khác vẫn bị cấm. */
+const HOP_THU_VAI_TRO = /\b(?:privacy|contact|security)@tsumind\.com\b/g;
 /** Đuôi tệp KHÔNG được có trong repo (Flash, nhạc, tài liệu bài kiểm tra, phông gốc không rõ quyền). */
 const DUOI_CAM = ['.swf', '.fla', '.mp3', '.doc', '.ttf'];
 
@@ -106,7 +108,7 @@ export function kiemNoiDung(): string[] {
     for (const tu of TU_CAM) if (nd.includes(tu)) loi.push(`từ cấm "${tu}" trong ${tep}`);
     // Dữ liệu cá nhân (PLAN Q5): email, số điện thoại VN 10-11 số. Mã nguồn .ts được miễn (không chứa dữ liệu).
     if (!lower.endsWith('.ts')) {
-      if (/[a-z0-9._%+-]+@[a-z0-9-]+\.[a-z]{2,}/.test(nd)) loi.push(`có địa chỉ email trong ${tep}`);
+      if (/[a-z0-9._%+-]+@[a-z0-9-]+\.[a-z]{2,}/.test(nd.replace(HOP_THU_VAI_TRO, ''))) loi.push(`có địa chỉ email trong ${tep}`);
       if (/(?<![\d.,])(?:\+84|0)\d{9,10}(?![\d.,])/.test(nd)) loi.push(`có số điện thoại trong ${tep}`);
     }
   }

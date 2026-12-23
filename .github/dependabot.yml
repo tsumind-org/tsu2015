@@ -1,0 +1,18 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule: { interval: monthly, timezone: Asia/Ho_Chi_Minh }
+    open-pull-requests-limit: 3
+    cooldown: { default-days: 7 }
+    groups: { npm: { patterns: ['*'], update-types: [minor, patch] } }
+    ignore:
+      # @astrojs/check chưa nhận TypeScript 7 (đo 23/12/2026).
+      - dependency-name: typescript
+        versions: ['>=7']
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: monthly, timezone: Asia/Ho_Chi_Minh }
+    open-pull-requests-limit: 2
+    cooldown: { default-days: 7 }
+    groups: { actions: { patterns: ['*'] } }

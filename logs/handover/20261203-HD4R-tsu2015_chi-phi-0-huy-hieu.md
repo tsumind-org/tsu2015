@@ -3,7 +3,7 @@
 - **Mã phiếu**: 20261203-HD4R-tsu2015 (`HD` - phiếu con của `20261203-HD4`, chủ dự án 03/12/2026)
 - **Từ**: `tsumind-org/tsumind-standards` (phiên `tsudev-standards`) - **Đến**: `(không remote)` (`~/projects/tsu2015`)
 - **Thời điểm**: 03/12/2026
-- **Trạng thái**: MỞ
+- **Trạng thái**: XONG (24/12/2026)
 - **Ưu tiên / hạn**: vừa - gộp vào cùng đợt với phiếu `HH1-tsu2015` (hạn 10/12/2026)
 - **Chuẩn**: bộ quy ước `13.5.0` - `docs/CERTIFICATION.md` v1.1.0, ADR-0012 mục 2.8 (trước khi phát hành đọc trên nhánh `hd4-xd4-chi-phi-0-nhan-dien`)
 
@@ -35,6 +35,4 @@ Kế hoạch huy hiệu khớp mục 2; website (nếu có) đạt mục 2.2 đi
 
 ## 7. Kết quả (phiên nhận điền)
 
-- **Đã làm**:
-- **Ngày**:
-- **Ghi chú cho phiên gửi**:
+- **Đã làm** (24/12/2026): C10, C11 đã ghi không áp dụng. Không có app Windows. Sitemap, robots, canonical, JSON-LD đã có (`WebSite`, `CreativeWork` thay `SoftwareApplication` vì đây là bảo tàng, không phải phần mềm).
