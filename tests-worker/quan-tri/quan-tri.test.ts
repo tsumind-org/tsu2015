@@ -4,8 +4,10 @@ import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vite
 import { AnhSai, lamSachAnh } from '../../src/quan-tri/may-chu/anh';
 import type { EnvQuanTri } from '../../src/quan-tri/may-chu/moi-truong';
 import { xacThuc } from '../../src/quan-tri/may-chu/xac-thuc';
+import { kho } from '../../src/worker/kho';
 
 const env = envChung as unknown as EnvQuanTri;
+const DB = kho(env);
 const GOC = 'https://quan-tri.vi-du.test';
 const NHOM = 'nhom-thu.cloudflareaccess.com';
 const EMAIL = 'quan-tri@vi-du.test';
@@ -58,7 +60,7 @@ async function goi(duong: string, method = 'GET', than?: unknown, tieuDe: Record
 }
 
 const themLoi = async (trangThai = 'cho'): Promise<number> =>
-  (await env.DB.prepare("INSERT INTO luu_but (ten, loi, trang_thai, tao_luc, doi_luc) VALUES ('Bạn', 'Chào', ?, 1, 1) RETURNING id").bind(trangThai).first<number>('id'))!;
+  (await DB.prepare("INSERT INTO luu_but (ten, loi, trang_thai, tao_luc, doi_luc) VALUES ('Bạn', 'Chào', ?, 1, 1) RETURNING id").bind(trangThai).first<number>('id'))!;
 
 describe('xác thực', () => {
   it('không có thẻ thì mọi đường đều 403, kể cả tệp tĩnh', async () => {
@@ -121,7 +123,7 @@ describe('xác thực', () => {
     expect(await sua({ 'sec-fetch-site': 'cross-site' })).toBe(403);
     expect(await sua({ 'x-tsu2015-admin': '' })).toBe(403);
     expect(await sua({ 'content-type': 'application/x-www-form-urlencoded' })).toBe(415);
-    expect(await env.DB.prepare('SELECT trang_thai FROM luu_but WHERE id = ?').bind(id).first('trang_thai')).toBe('cho');
+    expect(await DB.prepare('SELECT trang_thai FROM luu_but WHERE id = ?').bind(id).first('trang_thai')).toBe('cho');
   });
 });
 
@@ -135,8 +137,8 @@ describe('lời lưu bút', () => {
     expect((await goi(`/api/guestbook/${id}`, 'PATCH', { status: 'hidden' })).status).toBe(200);
     expect((await goi(`/api/sensitive/guestbook/${id}`, 'DELETE', {})).status).toBe(422);
     expect((await goi(`/api/sensitive/guestbook/${id}`, 'DELETE', { reason: 'Người gửi yêu cầu' })).status).toBe(200);
-    expect(await env.DB.prepare('SELECT count(*) AS so FROM luu_but WHERE id = ?').bind(id).first('so')).toBe(0);
-    const nk = (await env.DB.prepare('SELECT viec, ai, chi_tiet FROM nhat_ky WHERE doi_tuong = ? ORDER BY id').bind(`luu_but/${id}`).all()).results;
+    expect(await DB.prepare('SELECT count(*) AS so FROM luu_but WHERE id = ?').bind(id).first('so')).toBe(0);
+    const nk = (await DB.prepare('SELECT viec, ai, chi_tiet FROM nhat_ky WHERE doi_tuong = ? ORDER BY id').bind(`luu_but/${id}`).all()).results;
     expect(nk.map((d) => d['viec'])).toEqual(['duyet-loi', 'an-loi', 'xoa-loi']);
     expect(nk.every((d) => d['ai'] === EMAIL)).toBe(true);
     expect(JSON.stringify(nk)).not.toContain('Chào');
@@ -153,10 +155,10 @@ describe('nhật ký', () => {
 
   it('CSDL chặn sửa, xoá; nếu gỡ chặn để sửa thì bộ kiểm phát hiện', async () => {
     await goi(`/api/guestbook/${await themLoi()}`, 'PATCH', { status: 'approved' });
-    await expect(env.DB.prepare("UPDATE nhat_ky SET ai = 'x'").run()).rejects.toThrow('nhat_ky chi them');
-    await expect(env.DB.prepare('DELETE FROM nhat_ky').run()).rejects.toThrow('nhat_ky chi them');
-    await env.DB.prepare('DROP TRIGGER nhat_ky_cam_sua').run();
-    await env.DB.prepare("UPDATE nhat_ky SET ai = 'ke-xau' WHERE id = (SELECT max(id) FROM nhat_ky)").run();
+    await expect(DB.prepare("UPDATE nhat_ky SET ai = 'x'").run()).rejects.toThrow('nhat_ky chi them');
+    await expect(DB.prepare('DELETE FROM nhat_ky').run()).rejects.toThrow('nhat_ky chi them');
+    await DB.prepare('DROP TRIGGER nhat_ky_cam_sua').run();
+    await DB.prepare("UPDATE nhat_ky SET ai = 'ke-xau' WHERE id = (SELECT max(id) FROM nhat_ky)").run();
     expect(await (await goi('/api/audit/verify')).json()).toMatchObject({ ok: false });
   });
 });
@@ -167,7 +169,7 @@ describe('thông báo', () => {
     expect(tl.status).toBe(201);
     const { id } = await tl.json<{ id: number }>();
     expect((await goi(`/api/notices/${id}`, 'PUT', { title: 'Mới', body: 'B', published: false })).status).toBe(200);
-    expect(await env.DB.prepare('SELECT tieu_de, cong_bo FROM thong_bao WHERE id = ?').bind(id).first()).toEqual({ tieu_de: 'Mới', cong_bo: 0 });
+    expect(await DB.prepare('SELECT tieu_de, cong_bo FROM thong_bao WHERE id = ?').bind(id).first()).toEqual({ tieu_de: 'Mới', cong_bo: 0 });
     expect((await goi('/api/notices', 'POST', { title: ' ', body: 'B', published: true })).status).toBe(422);
     expect((await goi('/api/notices', 'POST', { title: 'A', body: 'B', published: true, la: 1 })).status).toBe(422);
     expect((await goi(`/api/sensitive/notices/${id}`, 'DELETE', { reason: 'Cũ' })).status).toBe(200);

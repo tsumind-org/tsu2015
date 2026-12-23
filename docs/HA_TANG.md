@@ -2,7 +2,7 @@
 
 ## 1. Triển khai website
 
-`main` xanh thì job `trien-khai` trong `ci.yml` tự chạy `npm run trien-khai`: tạo D1, R2, widget Turnstile nếu chưa có, chạy migration,
+`main` xanh thì job `trien-khai` trong `ci.yml` tự chạy `npm run trien-khai`: tạo R2, widget Turnstile nếu chưa có,
 triển khai, sinh `BI_MAT_BAM` lần đầu, rồi kiểm website đang chạy đúng bản vừa dựng. Bật bằng biến `TRIEN_KHAI=1` của repo.
 
 Token chỉ nằm trong **environment `production`** của GitHub (chỉ nhánh `main` dùng được), không lưu ở máy và agent không đọc được.
@@ -13,7 +13,7 @@ Dùng **User API token**, không dùng account-owned token: loại đó chưa h�
 
 1. Mở <https://dash.cloudflare.com/profile/api-tokens>, chọn **Create token**, rồi tạo từ đầu (**Start from scratch** hoặc **Create Custom Token**).
    Tên: `tsu2015-ci`.
-2. Quyền cấp tài khoản, chỉ chọn tài khoản chứa `tsumind.com`: Workers Scripts **Edit**, D1 **Edit**, Workers R2 Storage **Edit**,
+2. Quyền cấp tài khoản, chỉ chọn tài khoản chứa `tsumind.com`: Workers Scripts **Edit**, Workers R2 Storage **Edit**,
    Turnstile **Edit**, Account Settings **Read**.
 3. Quyền cấp zone, chỉ chọn zone `tsumind.com`: Workers Routes **Edit**, DNS **Edit**, Zone **Read**.
 4. Hạn dùng: 90 ngày. Không đặt lọc địa chỉ IP, vì máy chạy của GitHub đổi IP liên tục.
@@ -47,22 +47,22 @@ Chỉ làm sau khi chủ dự án duyệt tên miền (ADR-0004 mục 2). Thứ 
    `npm run trien-khai -- --quan-tri`. Script dừng nếu tên miền chưa nằm sau Access.
 5. `npx wrangler secret put EMAIL_QUAN_TRI --config wrangler.trien-khai-quan-tri.json`.
 
-**Cửa khẩn cấp** khi Access hỏng: chủ dự án vào thẳng Cloudflare Dashboard > D1 > `tsu2015` và ẩn lời bằng
-`UPDATE luu_but SET trang_thai = 'an', doi_luc = unixepoch() * 1000 WHERE id = ...`. Việc này không có dòng nhật ký, nên ghi lại vào
-`logs/`. Trong mã không có tài khoản cửa sau.
+**Cửa khẩn cấp** khi Access hỏng: khoá sổ lưu bút bằng cách xoá secret `TURNSTILE_SECRET` của Worker `tsu2015` ở Cloudflare Dashboard (sổ thành
+chỉ đọc), rồi sửa Access. Trong mã không có tài khoản cửa sau.
 
 ## 4. Quay lại bản cũ, khôi phục dữ liệu
 
-- Bản triển khai: `npx wrangler rollback --name tsu2015`. Migration chỉ thêm nên bản cũ vẫn chạy với CSDL mới.
-- Dữ liệu: `npx wrangler d1 time-travel info tsu2015`, rồi `time-travel restore` tới thời điểm cần. Gói miễn phí giữ 7 ngày.
+- Bản triển khai: `npx wrangler rollback --name tsu2015`. Lược đồ chỉ thêm nên bản cũ vẫn chạy với CSDL mới.
+- Dữ liệu: SQLite của Durable Object quay lại được thời điểm bất kỳ trong 30 ngày, nhưng phải triển khai tạm một đoạn mã gọi
+  `ctx.storage.getBookmarkForTime` và `ctx.storage.onNextSessionRestoreBookmark`, rồi gỡ ra.
 
 ## 5. Yêu cầu của người gửi lưu bút
 
 Yêu cầu tới `privacy@tsumind.com`: tìm theo tên, nội dung, thời điểm trong trang quản trị, rồi xoá với lý do "Người gửi yêu cầu". Phản hồi
-trong 2 ngày làm việc, xoá trong 20 ngày. Lời đã xoá rời khỏi bản Time Travel sau tối đa 30 ngày.
+trong 2 ngày làm việc, xoá trong 20 ngày. Lời đã xoá rời khỏi bản sao khôi phục sau tối đa 30 ngày.
 
 ## 6. Không có trong repo này
 
-- **Staging**: chỉ dùng khi có Access che; hiện thay bằng `npm run preview` với D1, R2, Durable Object cục bộ.
+- **Staging**: chỉ dùng khi có Access che; hiện thay bằng `npm run preview` với R2, Durable Object cục bộ.
 - **WAF, DNS, chuyển hướng cấp zone**: thuộc repo hạ tầng của `tsumind.com`.
 - **CodeQL, secret scanning, ruleset**: cấu hình ở GitHub, bật khi repo thành Public (ADR-0005).

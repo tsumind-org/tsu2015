@@ -2,7 +2,7 @@
  * Đo Lighthouse (di động, 4G mô phỏng) trên `wrangler dev --local`, so với ngân sách trong docs/PLAN.md.
  * Dùng: node scripts/do-lighthouse.mjs [đường-dẫn ...]. Biến LH_GOC đổi máy chủ đích (vd. production).
  */
-import { execFileSync, spawn } from 'node:child_process';
+import { spawn } from 'node:child_process';
 import { chromium } from '@playwright/test';
 import lighthouse from 'lighthouse';
 
@@ -24,9 +24,6 @@ async function cho(url) {
 // Trạng thái riêng: bộ đếm giới hạn tần suất nằm trên đĩa, dùng chung với Playwright vừa chạy xong thì API trả 429.
 const WRANGLER = 'node_modules/wrangler/bin/wrangler.js';
 const TRANG_THAI = ['--persist-to', '.wrangler/lighthouse'];
-if (!process.env.LH_GOC) {
-  execFileSync(process.execPath, [WRANGLER, 'd1', 'migrations', 'apply', 'DB', '--local', ...TRANG_THAI], { stdio: 'ignore' });
-}
 const mayChu = process.env.LH_GOC
   ? undefined
   : spawn(process.execPath, [WRANGLER, 'dev', '--local', '--port', String(CONG), '--show-interactive-dev-session=false', ...TRANG_THAI], {

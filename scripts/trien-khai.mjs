@@ -29,14 +29,6 @@ function docCauHinh(tep) {
   return config;
 }
 
-function layIdD1(ten) {
-  const tim = () => JSON.parse(wrangler(['d1', 'list', '--json'])).find((d) => d.name === ten)?.uuid;
-  const co = tim();
-  if (co) return co;
-  wranglerHien(['d1', 'create', ten, '--location', 'apac']);
-  return tim() ?? dung(`không tìm thấy D1 ${ten} sau khi tạo`);
-}
-
 function baoDamR2(ten) {
   if (spawnSync('npx', ['wrangler', 'r2', 'bucket', 'info', ten], { stdio: 'ignore' }).status !== 0) {
     wranglerHien(['r2', 'bucket', 'create', ten, '--location', 'apac']);
@@ -118,12 +110,10 @@ if (QUAN_TRI) {
 }
 
 execFileSync('npm', ['run', 'build'], { stdio: 'inherit' });
-cauHinh.d1_databases[0].database_id = layIdD1(cauHinh.d1_databases[0].database_name);
 baoDamR2(cauHinh.r2_buckets[0].bucket_name);
 const tep = QUAN_TRI ? 'wrangler.trien-khai-quan-tri.json' : 'wrangler.trien-khai.json';
 writeFileSync(tep, `${JSON.stringify(cauHinh, null, 2)}\n`);
 
-wranglerHien(['d1', 'migrations', 'apply', 'DB', '--remote', '--config', tep]);
 wranglerHien(['deploy', '--config', tep]);
 
 const biMat = tenBiMat(tep);

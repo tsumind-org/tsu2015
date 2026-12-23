@@ -2,7 +2,6 @@ import type { PhongTrucTiep } from '../../worker/phong-truc-tiep';
 
 export interface EnvQuanTri {
   ASSETS: Fetcher;
-  DB: D1Database;
   KHO_ANH: R2Bucket;
   PHONG: DurableObjectNamespace<PhongTrucTiep>;
   GIOI_HAN: RateLimit;

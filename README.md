@@ -18,7 +18,7 @@ Cần Node.js 22.
 
 ```bash
 npm ci --ignore-scripts
-npm run build && npm run preview    # http://localhost:4329, đủ API, D1 và WebSocket cục bộ
+npm run build && npm run preview    # http://localhost:4329, đủ API, CSDL và WebSocket cục bộ
 npm run check && npm test && npm run test:worker
 npm run kiem-html && npm run test:e2e
 ```
