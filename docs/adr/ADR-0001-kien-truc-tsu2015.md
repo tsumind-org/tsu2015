@@ -19,7 +19,7 @@ công nghệ 2026, chi phí 0 đồng, bảo mật và tốc độ ở mức cao
 | Hiệu ứng thay Flash | **Canvas 2D + CSS animation** | Q2; GPU, 60 fps, tôn trọng reduced-motion | Ruffle - chủ dự án không chọn |
 | Phục vụ | **Cloudflare Workers + Static Assets** (một Worker cho tĩnh + API) | Miễn phí không giới hạn yêu cầu tài nguyên tĩnh, biên SIN/HKG gần VN, một nơi đặt header/CSP | Cloudflare Pages - đang hợp nhất vào Workers; Vercel - phi thương mại, xa hơn |
 | API | **Hono** trên Workers | Nhẹ, kiểu chặt, middleware sẵn | itty-router |
-| Dữ liệu | **D1** (lời lưu bút, lượt xem, nhật ký quản trị), **R2** (ảnh quản trị tải lên) | Gói miễn phí dư cho site cá nhân, 0 phí truyền ra | Neon/Supabase - thêm nhà cung cấp, thêm độ trễ |
+| Dữ liệu | **D1**, đã thay bằng SQLite trong Durable Object ở ADR-0006 (lời lưu bút, lượt xem, nhật ký quản trị), **R2** (ảnh quản trị tải lên) | Gói miễn phí dư cho site cá nhân, 0 phí truyền ra | Neon/Supabase - thêm nhà cung cấp, thêm độ trễ |
 | Realtime | **Durable Objects (SQLite) + WebSocket Hibernation** | Gói Free có DO SQLite; một phòng điều phối người đang xem + phát lời mới, ngủ khi rảnh nên không tốn | Polling - trễ, tốn yêu cầu; Pusher/Ably - bên thứ ba |
 | Chống bot | **Turnstile** + rate limit binding + HMAC IP xoay ngày | Miễn phí, không cookie theo dõi, không lưu IP thô | reCAPTCHA - theo dõi người dùng |
 | Quản trị | **Cloudflare Access** (Zero Trust Free) + Worker tự xác minh JWT | Không trang đăng nhập riêng (đúng `AUTH_AND_ACCOUNT.md` mục 2.1 + `CONTROL_PLANE.md`), phòng thủ chiều sâu | Tự làm đăng nhập - cấm theo bộ quy ước |

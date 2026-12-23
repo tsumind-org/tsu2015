@@ -3,6 +3,7 @@ import { Hono } from 'hono';
 import { mauGui, type LoiLuuBut } from '../chung/luu-but';
 import { mocTrang } from '../chung/moc-trang';
 import { NGAY_MS, bamIp } from './bam-ip';
+import { kho, phong } from './kho';
 import type { Env } from './moi-truong';
 import { CSP_API, TIEU_DE_CHUNG } from './tieu-de';
 import { kiemTurnstile } from './turnstile';
@@ -15,7 +16,6 @@ const BYTE_TOI_DA = 2048;
 const TRANG = /^\/(?:[a-z0-9-]+\/){0,3}$/;
 
 const app = new Hono<{ Bindings: Env; Variables: { ip: string } }>();
-const phong = (env: Env) => env.PHONG.getByName('chinh', { locationHint: 'apac' });
 /** Ngày theo giờ Việt Nam (UTC+7), dùng cho bộ đếm lượt xem. */
 const ngayVn = (luc: number): string => new Date(luc + 7 * GIO_MS).toISOString().slice(0, 10);
 
@@ -46,7 +46,7 @@ app.get('/api/guestbook', async (c) => {
   const co = mocTrang(c.req.query('page_size'));
   const tu = Number(c.req.query('cursor') ?? Number.MAX_SAFE_INTEGER);
   if (!Number.isSafeInteger(tu) || tu < 1) return c.json({ error: 'con-tro-sai' }, 400);
-  const { results } = await c.env.DB.prepare(
+  const { results } = await kho(c.env).prepare(
     "SELECT id, ten AS name, loi AS message, tao_luc AS created_at FROM luu_but WHERE trang_thai = 'duyet' AND id < ? ORDER BY id DESC LIMIT ?",
   )
     .bind(tu, co + 1)
@@ -82,16 +82,16 @@ app.post('/api/guestbook', async (c) => {
   const biMat = c.env.BI_MAT_BAM!;
   // Tính cả mã của hôm qua để nửa đêm không đặt lại hạn mức.
   const [bam, bamTruoc] = await Promise.all([bamIp(biMat, c.var.ip, nay), bamIp(biMat, c.var.ip, nay - GIO_MS)]);
-  const daGui = await c.env.DB.prepare('SELECT count(*) AS so FROM gioi_han WHERE bam IN (?, ?) AND tao_luc > ?')
+  const daGui = await kho(c.env).prepare('SELECT count(*) AS so FROM gioi_han WHERE bam IN (?, ?) AND tao_luc > ?')
     .bind(bam, bamTruoc, nay - GIO_MS)
     .first<number>('so');
   if ((daGui ?? 0) >= LOI_MOI_GIO) return c.json({ error: 'qua-nhieu-loi' }, 429, { 'Retry-After': '3600' });
   if (!(await kiemTurnstile(c.env, kq.data.turnstile_token))) return c.json({ error: 'turnstile' }, 403);
 
-  await c.env.DB.batch([
-    c.env.DB.prepare('INSERT INTO gioi_han (bam, tao_luc) VALUES (?, ?)').bind(bam, nay),
-    c.env.DB.prepare('DELETE FROM gioi_han WHERE tao_luc < ?').bind(nay - NGAY_MS),
-    c.env.DB.prepare('INSERT INTO luu_but (ten, loi, tao_luc, doi_luc) VALUES (?, ?, ?, ?)').bind(
+  await kho(c.env).batch([
+    kho(c.env).prepare('INSERT INTO gioi_han (bam, tao_luc) VALUES (?, ?)').bind(bam, nay),
+    kho(c.env).prepare('DELETE FROM gioi_han WHERE tao_luc < ?').bind(nay - NGAY_MS),
+    kho(c.env).prepare('INSERT INTO luu_but (ten, loi, tao_luc, doi_luc) VALUES (?, ?, ?, ?)').bind(
       kq.data.name,
       kq.data.message,
       nay,
@@ -104,7 +104,7 @@ app.post('/api/guestbook', async (c) => {
 
 app.get('/api/stats', async (c) => {
   const [dem, online] = await Promise.all([
-    c.env.DB.prepare('SELECT coalesce(sum(so), 0) AS total, coalesce(sum(CASE WHEN ngay = ? THEN so END), 0) AS today FROM luot_xem')
+    kho(c.env).prepare('SELECT coalesce(sum(so), 0) AS total, coalesce(sum(CASE WHEN ngay = ? THEN so END), 0) AS today FROM luot_xem')
       .bind(ngayVn(Date.now()))
       .first<{ total: number; today: number }>(),
     phong(c.env).dem(),
@@ -113,7 +113,7 @@ app.get('/api/stats', async (c) => {
 });
 
 app.get('/api/notices', async (c) => {
-  const { results } = await c.env.DB.prepare(
+  const { results } = await kho(c.env).prepare(
     'SELECT id, tieu_de AS title, noi_dung AS body, sua_luc AS updated_at FROM thong_bao WHERE cong_bo = 1 ORDER BY sua_luc DESC LIMIT 5',
   ).all();
   return c.json({ data: results }, 200, { 'Cache-Control': 'public, max-age=60' });
@@ -137,7 +137,7 @@ app.get('/api/live', async (c) => {
   const tl = await phong(c.env).fetch(new Request(dich, { headers: { upgrade: 'websocket' } }));
   if (tl.status === 101 && c.req.query('count') === '1') {
     c.executionCtx.waitUntil(
-      c.env.DB.prepare('INSERT INTO luot_xem (ngay, trang, so) VALUES (?, ?, 1) ON CONFLICT (ngay, trang) DO UPDATE SET so = so + 1')
+      kho(c.env).prepare('INSERT INTO luot_xem (ngay, trang, so) VALUES (?, ?, 1) ON CONFLICT (ngay, trang) DO UPDATE SET so = so + 1')
         .bind(ngayVn(nay), trang)
         .run(),
     );

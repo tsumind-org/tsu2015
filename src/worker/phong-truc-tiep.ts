@@ -1,6 +1,8 @@
 import { DurableObject } from 'cloudflare:workers';
 import type { LoiLuuBut, TinTrucTiep } from '../chung/luu-but';
 import { NGAY_MS } from './bam-ip';
+import type { CauLenh, Dong } from './kho';
+import { nangCap } from './luoc-do';
 import type { Env } from './moi-truong';
 
 export const TOI_DA_MOI_IP = 12;
@@ -10,7 +12,7 @@ const GOP_MS = 100;
 export const GIU_LOI_AN_MS = 30 * NGAY_MS;
 
 /**
- * Một phòng cho cả website: đếm người đang xem theo trang và phát tin. WebSocket Hibernation nên phòng ngủ khi không có
+ * Một phòng cho cả website: giữ dữ liệu trong SQLite của chính nó (gọi qua kho.ts), đếm người đang xem theo trang và phát tin. WebSocket Hibernation nên phòng ngủ khi không có
  * tin. Alarm thay cron để dọn dữ liệu hết hạn (tài khoản đã dùng hết số cron miễn phí).
  */
 export class PhongTrucTiep extends DurableObject<Env> {
@@ -18,6 +20,7 @@ export class PhongTrucTiep extends DurableObject<Env> {
 
   constructor(ctx: DurableObjectState, env: Env) {
     super(ctx, env);
+    nangCap(ctx.storage);
     ctx.setWebSocketAutoResponse(new WebSocketRequestResponsePair('ping', 'pong'));
   }
 
@@ -75,6 +78,11 @@ export class PhongTrucTiep extends DurableObject<Env> {
     }
   }
 
+  /** Chạy các lệnh trong một giao dịch. Chỉ Worker có binding PHONG gọi được. */
+  chayLenh(ds: CauLenh[]): Dong[][] {
+    return this.ctx.storage.transactionSync(() => ds.map(({ sql, ts }) => this.ctx.storage.sql.exec<Dong>(sql, ...ts).toArray()));
+  }
+
   dem(): number {
     return this.dangMo().length;
   }
@@ -94,13 +102,12 @@ export class PhongTrucTiep extends DurableObject<Env> {
 
   override async alarm(): Promise<void> {
     const nay = Date.now();
-    await this.env.DB.batch([
-      this.env.DB.prepare('DELETE FROM gioi_han WHERE tao_luc < ?').bind(nay - NGAY_MS),
-      this.env.DB.prepare("DELETE FROM luu_but WHERE trang_thai = 'an' AND doi_luc < ?").bind(nay - GIU_LOI_AN_MS),
-    ]);
-    const con = await this.env.DB.prepare(
-      "SELECT (SELECT count(*) FROM gioi_han) + (SELECT count(*) FROM luu_but WHERE trang_thai = 'an') AS so",
-    ).first<number>('so');
+    const { sql } = this.ctx.storage;
+    sql.exec('DELETE FROM gioi_han WHERE tao_luc < ?', nay - NGAY_MS);
+    sql.exec("DELETE FROM luu_but WHERE trang_thai = 'an' AND doi_luc < ?", nay - GIU_LOI_AN_MS);
+    const con = sql
+      .exec<{ so: number }>("SELECT (SELECT count(*) FROM gioi_han) + (SELECT count(*) FROM luu_but WHERE trang_thai = 'an') AS so")
+      .one().so;
     if (con) await this.ctx.storage.setAlarm(nay + NGAY_MS / 24);
   }
 }

@@ -1,3 +1,5 @@
+import type { KetQua, Kho, Lenh } from '../../worker/kho';
+
 /** Nhật ký kiểm toán chỉ-thêm có chuỗi băm. Dòng nhật ký và thay đổi nằm chung một giao dịch: không có cái này thì không có cái kia. */
 export const BAM_GOC = '0'.repeat(64);
 const SO_LAN_THU = 5;
@@ -27,8 +29,8 @@ async function tinhBam(d: Omit<Dong, 'id' | 'bam'>): Promise<string> {
   return Array.from(new Uint8Array(b), (x) => x.toString(16).padStart(2, '0')).join('');
 }
 
-/** Chạy các lệnh thay đổi kèm một dòng nhật ký trong cùng giao dịch D1. Trả kết quả của các lệnh thay đổi. */
-export async function ghiKemNhatKy(db: D1Database, lenh: D1PreparedStatement[], v: ViecGhi): Promise<D1Result[]> {
+/** Chạy các lệnh thay đổi kèm một dòng nhật ký trong cùng giao dịch. Trả kết quả của các lệnh thay đổi. */
+export async function ghiKemNhatKy(db: Kho, lenh: Lenh[], v: ViecGhi): Promise<KetQua[]> {
   for (let lan = 1; ; lan++) {
     const truoc = await db.prepare('SELECT bam FROM nhat_ky ORDER BY id DESC LIMIT 1').first<string>('bam');
     const d = {
@@ -52,7 +54,7 @@ export async function ghiKemNhatKy(db: D1Database, lenh: D1PreparedStatement[], 
 }
 
 /** Kiểm cả chuỗi từ dòng đầu. Trả id dòng gãy đầu tiên, nếu có. */
-export async function kiemChuoi(db: D1Database): Promise<{ ok: boolean; count: number; broken_id: number | null }> {
+export async function kiemChuoi(db: Kho): Promise<{ ok: boolean; count: number; broken_id: number | null }> {
   let truoc = BAM_GOC;
   let id = 0;
   let so = 0;

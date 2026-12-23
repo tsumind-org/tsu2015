@@ -8,8 +8,8 @@ chưa được triển khai.
 | Kiểm tra | Kết quả |
 | --- | --- |
 | `npm run check` (kiểu, nội dung, tương phản, màu, chuyển hướng) | 0 lỗi |
-| Vitest | 53 đạt |
-| Test trong môi trường Workers (D1, R2, Durable Object cục bộ) | 42 đạt |
+| Vitest | 54 đạt |
+| Test trong môi trường Workers (Durable Object, R2 cục bộ) | 45 đạt |
 | Playwright: Chromium 1366, 768, 360 và Firefox | 174 đạt, 15 bỏ qua |
 | axe | 0 lỗi |
 | html-validate | 0 lỗi |

@@ -3,6 +3,7 @@ import { Hono, type Context } from 'hono';
 import { z } from 'zod';
 import { chuanHoa, type LoiLuuBut } from '../../chung/luu-but';
 import { mocTrang } from '../../chung/moc-trang';
+import { kho, phong } from '../../worker/kho';
 import { CSP_API, TIEU_DE_CHUNG } from '../../worker/tieu-de';
 import { CSP_QUAN_TRI } from '../csp';
 import { AnhSai, BYTE_ANH_TOI_DA, KIEU, lamSachAnh } from './anh';
@@ -20,7 +21,6 @@ export const HEADER_GHI = 'x-tsu2015-admin';
 const JSON_TOI_DA = 32 * 1024;
 
 const app = new Hono<Bien>();
-const phong = (c: C) => c.env.PHONG.getByName('chinh', { locationHint: 'apac' });
 
 app.use(async (c, next) => {
   await next();
@@ -80,9 +80,9 @@ async function danhSach(c: C, cot: string, bang: string, sap: string, loc = '', 
   }
   const p = Number(c.req.query('page') ?? 1);
   const trang = Number.isSafeInteger(p) && p >= 1 && p <= 1_000_000 ? p : 1;
-  const [dem, dong] = await c.env.DB.batch<Record<string, unknown>>([
-    c.env.DB.prepare(`SELECT count(*) AS so FROM ${bang} ${loc}`).bind(...thamSo),
-    c.env.DB.prepare(`SELECT ${cot} FROM ${bang} ${loc} ORDER BY ${sap} LIMIT ? OFFSET ?`).bind(...thamSo, co, (trang - 1) * co),
+  const [dem, dong] = await kho(c.env).batch<Record<string, unknown>>([
+    kho(c.env).prepare(`SELECT count(*) AS so FROM ${bang} ${loc}`).bind(...thamSo),
+    kho(c.env).prepare(`SELECT ${cot} FROM ${bang} ${loc} ORDER BY ${sap} LIMIT ? OFFSET ?`).bind(...thamSo, co, (trang - 1) * co),
   ]);
   const total = Number(dem!.results[0]!['so']);
   return c.json({ data: dong!.results, meta: { total, page: trang, page_size: co, total_pages: Math.ceil(total / co) } });
@@ -102,7 +102,7 @@ app.get('/api/guestbook', (c) => {
 });
 
 const layLoi = (c: C, id: number) =>
-  c.env.DB.prepare('SELECT id, ten AS name, loi AS message, tao_luc AS created_at, trang_thai AS status FROM luu_but WHERE id = ?')
+  kho(c.env).prepare('SELECT id, ten AS name, loi AS message, tao_luc AS created_at, trang_thai AS status FROM luu_but WHERE id = ?')
     .bind(id)
     .first<LoiLuuBut & { status: string }>();
 
@@ -114,16 +114,16 @@ app.patch('/api/guestbook/:id{[0-9]{1,15}}', async (c) => {
   const moi = TRANG_THAI[d.status];
   if (loi.status === moi) return c.json({ ok: true });
   await ghiKemNhatKy(
-    c.env.DB,
-    [c.env.DB.prepare('UPDATE luu_but SET trang_thai = ?, doi_luc = ? WHERE id = ?').bind(moi, Date.now(), loi.id)],
+    kho(c.env),
+    [kho(c.env).prepare('UPDATE luu_but SET trang_thai = ?, doi_luc = ? WHERE id = ?').bind(moi, Date.now(), loi.id)],
     { ai: c.var.email, viec: d.status === 'approved' ? 'duyet-loi' : 'an-loi', doiTuong: `luu_but/${loi.id}`, chiTiet: { tu: loi.status, sang: moi } },
   );
   const { status: _, ...entry } = loi;
   c.executionCtx.waitUntil(
     (async () => {
-      if (moi === 'duyet') return phong(c).phatLoi(entry);
-      await phong(c).goLoi(loi.id);
-      return phong(c).henDon();
+      if (moi === 'duyet') return phong(c.env).phatLoi(entry);
+      await phong(c.env).goLoi(loi.id);
+      return phong(c.env).henDon();
     })(),
   );
   return c.json({ ok: true });
@@ -135,13 +135,13 @@ app.delete('/api/sensitive/guestbook/:id{[0-9]{1,15}}', async (c) => {
   const loi = await layLoi(c, Number(c.req.param('id')));
   if (!loi) return c.json({ error: 'khong-tim-thay' }, 404);
   // Không chép nội dung lời vào nhật ký: đã xoá là xoá hẳn (quyền xoá dữ liệu cá nhân).
-  await ghiKemNhatKy(c.env.DB, [c.env.DB.prepare('DELETE FROM luu_but WHERE id = ?').bind(loi.id)], {
+  await ghiKemNhatKy(kho(c.env), [kho(c.env).prepare('DELETE FROM luu_but WHERE id = ?').bind(loi.id)], {
     ai: c.var.email,
     viec: 'xoa-loi',
     doiTuong: `luu_but/${loi.id}`,
     chiTiet: { ly_do: d.reason },
   });
-  c.executionCtx.waitUntil(Promise.resolve(phong(c).goLoi(loi.id)));
+  c.executionCtx.waitUntil(Promise.resolve(phong(c.env).goLoi(loi.id)));
   return c.json({ ok: true });
 });
 
@@ -156,9 +156,9 @@ app.post('/api/notices', async (c) => {
   if (d instanceof Response) return d;
   const nay = Date.now();
   const [kq] = await ghiKemNhatKy(
-    c.env.DB,
+    kho(c.env),
     [
-      c.env.DB.prepare('INSERT INTO thong_bao (tieu_de, noi_dung, cong_bo, tao_luc, sua_luc) VALUES (?, ?, ?, ?, ?) RETURNING id').bind(
+      kho(c.env).prepare('INSERT INTO thong_bao (tieu_de, noi_dung, cong_bo, tao_luc, sua_luc) VALUES (?, ?, ?, ?, ?) RETURNING id').bind(
         d.title,
         d.body,
         Number(d.published),
@@ -172,7 +172,7 @@ app.post('/api/notices', async (c) => {
 });
 
 const coThongBao = (c: C, id: string) =>
-  c.env.DB.prepare('SELECT tieu_de, cong_bo FROM thong_bao WHERE id = ?').bind(Number(id)).first<{ tieu_de: string; cong_bo: number }>();
+  kho(c.env).prepare('SELECT tieu_de, cong_bo FROM thong_bao WHERE id = ?').bind(Number(id)).first<{ tieu_de: string; cong_bo: number }>();
 
 app.put('/api/notices/:id{[0-9]{1,15}}', async (c) => {
   const d = await docJson(c, mauThongBao);
@@ -181,9 +181,9 @@ app.put('/api/notices/:id{[0-9]{1,15}}', async (c) => {
   const cu = await coThongBao(c, id);
   if (!cu) return c.json({ error: 'khong-tim-thay' }, 404);
   await ghiKemNhatKy(
-    c.env.DB,
+    kho(c.env),
     [
-      c.env.DB.prepare('UPDATE thong_bao SET tieu_de = ?, noi_dung = ?, cong_bo = ?, sua_luc = ? WHERE id = ?').bind(
+      kho(c.env).prepare('UPDATE thong_bao SET tieu_de = ?, noi_dung = ?, cong_bo = ?, sua_luc = ? WHERE id = ?').bind(
         d.title,
         d.body,
         Number(d.published),
@@ -202,7 +202,7 @@ app.delete('/api/sensitive/notices/:id{[0-9]{1,15}}', async (c) => {
   const id = c.req.param('id');
   const cu = await coThongBao(c, id);
   if (!cu) return c.json({ error: 'khong-tim-thay' }, 404);
-  await ghiKemNhatKy(c.env.DB, [c.env.DB.prepare('DELETE FROM thong_bao WHERE id = ?').bind(Number(id))], {
+  await ghiKemNhatKy(kho(c.env), [kho(c.env).prepare('DELETE FROM thong_bao WHERE id = ?').bind(Number(id))], {
     ai: c.var.email,
     viec: 'xoa-thong-bao',
     doiTuong: `thong_bao/${id}`,
@@ -233,9 +233,9 @@ app.post('/api/media', async (c) => {
   await c.env.KHO_ANH.put(ten, kq.duLieu, { httpMetadata: { contentType: KIEU[kq.loai] } });
   try {
     await ghiKemNhatKy(
-      c.env.DB,
+      kho(c.env),
       [
-        c.env.DB.prepare('INSERT INTO anh (ten, loai, byte, mo_ta, tao_luc) VALUES (?, ?, ?, ?, ?)').bind(
+        kho(c.env).prepare('INSERT INTO anh (ten, loai, byte, mo_ta, tao_luc) VALUES (?, ?, ?, ?, ?)').bind(
           ten,
           KIEU[kq.loai],
           kq.duLieu.length,
@@ -264,10 +264,10 @@ app.delete(`/api/sensitive/media/${TEN_ANH}`, async (c) => {
   const d = await docJson(c, mauLyDo);
   if (d instanceof Response) return d;
   const ten = c.req.param('ten');
-  const cu = await c.env.DB.prepare('SELECT mo_ta FROM anh WHERE ten = ?').bind(ten).first<string>('mo_ta');
+  const cu = await kho(c.env).prepare('SELECT mo_ta FROM anh WHERE ten = ?').bind(ten).first<string>('mo_ta');
   if (cu === null) return c.json({ error: 'khong-tim-thay' }, 404);
   await c.env.KHO_ANH.delete(ten);
-  await ghiKemNhatKy(c.env.DB, [c.env.DB.prepare('DELETE FROM anh WHERE ten = ?').bind(ten)], {
+  await ghiKemNhatKy(kho(c.env), [kho(c.env).prepare('DELETE FROM anh WHERE ten = ?').bind(ten)], {
     ai: c.var.email,
     viec: 'xoa-anh',
     doiTuong: `anh/${ten}`,
@@ -279,7 +279,7 @@ app.delete(`/api/sensitive/media/${TEN_ANH}`, async (c) => {
 // Nhật ký -----------------------------------------------------------------------------------------------------------
 
 app.get('/api/audit', (c) => danhSach(c, 'id, luc AS at, ai AS actor, viec AS action, doi_tuong AS target, chi_tiet AS detail', 'nhat_ky', 'id DESC'));
-app.get('/api/audit/verify', async (c) => c.json(await kiemChuoi(c.env.DB)));
+app.get('/api/audit/verify', async (c) => c.json(await kiemChuoi(kho(c.env))));
 
 /** Mở trong tab mới để Access đòi đăng nhập lại; tới được đây nghĩa là phiên 15 phút đã sẵn sàng. */
 app.get('/api/sensitive/session', (c) => c.text('Đã xác nhận. Bạn có thể đóng tab này và làm tiếp trong 15 phút.'));

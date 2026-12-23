@@ -7,7 +7,6 @@
   "main": "src/quan-tri/may-chu/index.ts",
   "compatibility_date": "2026-12-01",
   "assets": { "directory": "dist-quan-tri", "binding": "ASSETS", "not_found_handling": "none", "run_worker_first": true },
-  "d1_databases": [{ "binding": "DB", "database_name": "tsu2015", "database_id": "tsu2015", "migrations_dir": "migrations" }],
   "r2_buckets": [{ "binding": "KHO_ANH", "bucket_name": "tsu2015-anh" }],
   "durable_objects": { "bindings": [{ "name": "PHONG", "class_name": "PhongTrucTiep", "script_name": "tsu2015" }] },
   "ratelimits": [

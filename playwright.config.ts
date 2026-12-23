@@ -46,7 +46,7 @@ export default defineConfig({
       : []),
   ],
   webServer: {
-    command: 'node scripts/cau-hinh-e2e.mjs && npx wrangler d1 migrations apply DB --local && npm run preview -- --config wrangler.e2e.json',
+    command: 'node scripts/cau-hinh-e2e.mjs && npm run preview -- --config wrangler.e2e.json',
     url: `http://localhost:${CONG}/`,
     reuseExistingServer: !ci,
     timeout: 60_000,

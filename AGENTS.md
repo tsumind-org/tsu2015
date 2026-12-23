@@ -40,7 +40,7 @@ xuất tại repo `tsudev-standards` theo `.standards/docs/SYNC.md` mục 1.
 - **Sản phẩm**: **Tsu 2015** - bảo tàng số các website đồ án thời sinh viên năm 2015 của TsuMIND (Cáp treo Núi Cấm,
   Kỷ niệm 20/11, Núi Cấm THK5), giữ diện mạo 2015, nền tảng 2026.
 - **Loại**: website (hình trạng A). **Stack**: Astro 7 + TypeScript (ADR-0002), islands TS thuần, Cloudflare Workers (static
-  assets + Hono) + D1 + Durable Objects + R2 + Turnstile + Access; tìm kiếm tự viết (ADR-0004). Lý do: `docs/adr/ADR-0001-kien-truc-tsu2015.md`.
+  assets + Hono) + Durable Objects (SQLite, ADR-0006) + R2 + Turnstile + Access; tìm kiếm tự viết (ADR-0004). Lý do: `docs/adr/ADR-0001-kien-truc-tsu2015.md`.
 - **Tên miền**: `https://2015.tsumind.com` (không có staging, xem `docs/HA_TANG.md` mục 6). **Repo**: `tsumind-org/tsu2015` (Public từ khi chủ dự án đổi, AGPL-3.0-only, ADR-0005).
 - **Nền tảng theo giai đoạn**: chỉ website. **Website sản phẩm**: chính nó (`docs/ARCHITECTURE.md`).
 - **Kế hoạch theo Phase**: `docs/PLAN.md` - MỘT Phase mỗi ngữ cảnh, xong thì bàn giao và DỪNG.
@@ -50,7 +50,7 @@ xuất tại repo `tsudev-standards` theo `.standards/docs/SYNC.md` mục 1.
 ```bash
 npm ci --ignore-scripts      # từ P1
 npm run dev                  # chỉ giao diện tĩnh, không có API
-npm run build && npm run preview   # đủ API, D1, WebSocket cục bộ ở cổng 4329
+npm run build && npm run preview   # đủ API, CSDL, WebSocket cục bộ ở cổng 4329
 npm run check && npm test && npm run test:worker   # astro check, cổng nội dung/tương phản/màu/chuyển hướng, Vitest
 npm run build && npm run kiem-html && npm run test:e2e   # html-validate + Playwright (axe, 360px, so bản 2015)
 npm run lighthouse           # ngân sách hiệu năng

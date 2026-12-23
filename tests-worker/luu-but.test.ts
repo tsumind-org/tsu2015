@@ -3,6 +3,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { TinTrucTiep } from '../src/chung/luu-but';
 import { bamIp } from '../src/worker/bam-ip';
 import { TOI_DA_MOI_IP } from '../src/worker/phong-truc-tiep';
+import { kho } from '../src/worker/kho';
+
+const DB = kho(env);
 
 const GOC = 'https://2015.tsumind.com';
 const HOP_LE = { name: 'Bạn cũ THK5', message: 'Nhớ giờ thực hành năm ấy!', turnstile_token: 'ma' };
@@ -15,7 +18,7 @@ function gui(than: unknown, tieuDe: Record<string, string> = {}, ip = '203.0.113
   });
 }
 
-const soDong = (bang: 'luu_but' | 'gioi_han' | 'luot_xem') => env.DB.prepare(`SELECT count(*) AS so FROM ${bang}`).first<number>('so');
+const soDong = (bang: 'luu_but' | 'gioi_han' | 'luot_xem') => DB.prepare(`SELECT count(*) AS so FROM ${bang}`).first<number>('so');
 const phong = () => env.PHONG.getByName('chinh');
 
 let turnstile: { success: boolean; hostname?: string; action?: string };
@@ -25,14 +28,14 @@ beforeEach(async () => {
     expect(String(dich)).toBe('https://challenges.cloudflare.com/turnstile/v0/siteverify');
     return Response.json(turnstile);
   });
-  await env.DB.batch(['luu_but', 'gioi_han', 'luot_xem'].map((b) => env.DB.prepare(`DELETE FROM ${b}`)));
+  await DB.batch(['luu_but', 'gioi_han', 'luot_xem'].map((b) => DB.prepare(`DELETE FROM ${b}`)));
 });
 afterEach(() => vi.restoreAllMocks());
 
 describe('gửi lời lưu bút', () => {
   it('lời hợp lệ vào hàng chờ và chưa hiện công khai', async () => {
     expect((await gui(HOP_LE)).status).toBe(202);
-    expect(await env.DB.prepare('SELECT ten, loi, trang_thai FROM luu_but').first()).toEqual({
+    expect(await DB.prepare('SELECT ten, loi, trang_thai FROM luu_but').first()).toEqual({
       ten: HOP_LE.name,
       loi: HOP_LE.message,
       trang_thai: 'cho',
@@ -51,7 +54,7 @@ describe('gửi lời lưu bút', () => {
 
   it('không lưu IP thô ở bất kỳ bảng nào', async () => {
     await gui(HOP_LE, {}, '198.51.100.23');
-    const tatCa = await Promise.all(['luu_but', 'gioi_han', 'luot_xem'].map((b) => env.DB.prepare(`SELECT * FROM ${b}`).all()));
+    const tatCa = await Promise.all(['luu_but', 'gioi_han', 'luot_xem'].map((b) => DB.prepare(`SELECT * FROM ${b}`).all()));
     expect(JSON.stringify(tatCa.map((t) => t.results))).not.toContain('198.51.100.23');
     expect(await soDong('gioi_han')).toBe(1);
   });
@@ -103,8 +106,8 @@ describe('giới hạn tần suất', () => {
 
 describe('đọc sổ', () => {
   it('chỉ trả lời đã duyệt, phân trang con trỏ, số bản ghi quy về mốc chuẩn', async () => {
-    const them = env.DB.prepare('INSERT INTO luu_but (ten, loi, trang_thai, tao_luc, doi_luc) VALUES (?, ?, ?, 1, 1)');
-    await env.DB.batch([
+    const them = DB.prepare('INSERT INTO luu_but (ten, loi, trang_thai, tao_luc, doi_luc) VALUES (?, ?, ?, 1, 1)');
+    await DB.batch([
       ...Array.from({ length: 12 }, (_, i) => them.bind(`n${i}`, 'x', 'duyet')),
       them.bind('cho', 'x', 'cho'),
       them.bind('an', 'x', 'an'),
@@ -188,15 +191,15 @@ describe('dọn dữ liệu', () => {
   it('alarm xoá mã băm quá 24 giờ và lời ẩn quá 30 ngày, giữ phần còn lại', async () => {
     const nay = Date.now();
     const ngay = 86_400_000;
-    await env.DB.batch([
-      env.DB.prepare('INSERT INTO gioi_han VALUES (?, ?), (?, ?)').bind('cu', nay - ngay - 1, 'moi', nay),
-      env.DB.prepare("INSERT INTO luu_but (ten, loi, trang_thai, tao_luc, doi_luc) VALUES ('a','x','an',1,?), ('b','x','an',1,?), ('c','x','duyet',1,1)")
+    await DB.batch([
+      DB.prepare('INSERT INTO gioi_han VALUES (?, ?), (?, ?)').bind('cu', nay - ngay - 1, 'moi', nay),
+      DB.prepare("INSERT INTO luu_but (ten, loi, trang_thai, tao_luc, doi_luc) VALUES ('a','x','an',1,?), ('b','x','an',1,?), ('c','x','duyet',1,1)")
         .bind(nay - 31 * ngay, nay),
     ]);
     await phong().henDon();
     expect(await runDurableObjectAlarm(phong())).toBe(true);
-    expect((await env.DB.prepare('SELECT bam FROM gioi_han').all()).results).toEqual([{ bam: 'moi' }]);
-    expect((await env.DB.prepare('SELECT ten FROM luu_but ORDER BY ten').all()).results).toEqual([{ ten: 'b' }, { ten: 'c' }]);
+    expect((await DB.prepare('SELECT bam FROM gioi_han').all()).results).toEqual([{ bam: 'moi' }]);
+    expect((await DB.prepare('SELECT ten FROM luu_but ORDER BY ten').all()).results).toEqual([{ ten: 'b' }, { ten: 'c' }]);
   });
 
   it('mã băm IP đổi theo ngày', async () => {

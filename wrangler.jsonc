@@ -1,6 +1,7 @@
 // Tsu 2015: MỘT Worker phục vụ website tĩnh (dist/) và API công khai. Chỉ /api/* và /media/* chạy mã Worker, mọi đường
 // khác là tệp tĩnh. Trang quản trị là Worker KHÁC (wrangler.quan-tri.jsonc, CONTROL_PLANE.md mục 1).
-// Triển khai bằng `npm run trien-khai` (docs/HA_TANG.md): script tìm hoặc tạo D1 rồi điền database_id vào bản sao.
+// Triển khai bằng `npm run trien-khai` (docs/HA_TANG.md): script tạo R2 nếu chưa có, điền biến vào bản sao rồi triển khai.
+// Dữ liệu nằm trong SQLite của Durable Object (ADR-0006), lược đồ ở src/worker/luoc-do.ts.
 // Bí mật đặt bằng `wrangler secret put`: TURNSTILE_SECRET, BI_MAT_BAM. Tệp này không chứa bí mật.
 {
   "$schema": "node_modules/wrangler/config-schema.json",
@@ -14,7 +15,6 @@
     "html_handling": "force-trailing-slash",
     "run_worker_first": ["/api/*", "/media/*"]
   },
-  "d1_databases": [{ "binding": "DB", "database_name": "tsu2015", "database_id": "tsu2015", "migrations_dir": "migrations" }],
   "r2_buckets": [{ "binding": "KHO_ANH", "bucket_name": "tsu2015-anh" }],
   "durable_objects": { "bindings": [{ "name": "PHONG", "class_name": "PhongTrucTiep" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["PhongTrucTiep"] }],
