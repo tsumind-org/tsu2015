@@ -40,17 +40,21 @@ xuất tại repo `tsudev-standards` theo `.standards/docs/SYNC.md` mục 1.
 - **Sản phẩm**: **Tsu 2015** - bảo tàng số các website đồ án thời sinh viên năm 2015 của TsuMIND (Cáp treo Núi Cấm,
   Kỷ niệm 20/11, Núi Cấm THK5), giữ diện mạo 2015, nền tảng 2026.
 - **Loại**: website (hình trạng A). **Stack**: Astro 7 + TypeScript (ADR-0002), islands TS thuần, Cloudflare Workers (static
-  assets + Hono) + D1 + Durable Objects + R2 + Turnstile + Access, Pagefind. Lý do: `docs/adr/ADR-0001-kien-truc-tsu2015.md`.
-- **Tên miền**: `https://2015.tsumind.com` (staging `2015-staging.tsumind.com` sau Access). **Repo**: `tsumind-org/tsu2015` (Public).
+  assets + Hono) + D1 + Durable Objects + R2 + Turnstile + Access; tìm kiếm tự viết (ADR-0004). Lý do: `docs/adr/ADR-0001-kien-truc-tsu2015.md`.
+- **Tên miền**: `https://2015.tsumind.com` (không có staging, xem `docs/HA_TANG.md` mục 6). **Repo**: `tsumind-org/tsu2015` (**Private**).
+- **Nền tảng theo giai đoạn**: chỉ website. **Website sản phẩm**: chính nó (`docs/ARCHITECTURE.md`).
 - **Kế hoạch theo Phase**: `docs/PLAN.md` - MỘT Phase mỗi ngữ cảnh, xong thì bàn giao và DỪNG.
 
 ### B.2. Chạy trong 5 phút
 
 ```bash
 npm ci --ignore-scripts      # từ P1
-npm run dev                  # Astro dev + wrangler (từ P5)
-npm run check && npm test    # astro check, cổng nội dung/tương phản/màu/chuyển hướng, Vitest
+npm run dev                  # chỉ giao diện tĩnh, không có API
+npm run build && npm run preview   # đủ API, D1, WebSocket cục bộ ở cổng 4329
+npm run check && npm test && npm run test:worker   # astro check, cổng nội dung/tương phản/màu/chuyển hướng, Vitest
 npm run build && npm run kiem-html && npm run test:e2e   # html-validate + Playwright (axe, 360px, so bản 2015)
+npm run lighthouse           # ngân sách hiệu năng
+npm run trien-khai -- --thu  # đóng gói thử
 ./scripts/check-standards.sh
 ```
 
@@ -77,4 +81,6 @@ npm run build && npm run kiem-html && npm run test:e2e   # html-validate + Playw
 - Nội dung bên thứ ba (quảng cáo, nhúng ngoài, bài báo AGO, 2 bài hát) xử lý theo PLAN Q4 - KHÔNG chép lại nguyên văn.
 - Không có đăng nhập/đăng ký cho khách. Quản trị chỉ qua Cloudflare Access + Worker tự xác minh JWT.
 - Không văn bản "do AI thực hiện" trong README/giao diện/commit (quy tắc máy chủ dự án).
-- Token: chỉ nạp `set -a; . ~/.config/tsumind/<tệp>.env; set +a`, không in giá trị.
+- Token: chủ dự án tự nạp; agent bị chặn đọc `~/.config/tsumind`. Không in giá trị.
+- `compressHTML: true` là cố ý: kiểu nén mặc định của Astro 7 nuốt dấu cách trước liên kết. Cổng ở `scripts/sinh-headers.ts` bắt lỗi này.
+- Chạy e2e riêng, không cùng lúc với cổng khác: máy quá tải làm Firefox hết giờ.

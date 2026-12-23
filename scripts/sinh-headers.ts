@@ -18,6 +18,8 @@ export function kiemNoiTuyen(html: string): string[] {
   if (html.includes('\u2014')) loi.push('gạch dài U+2014 (quy ước chỉ dùng "-")');
   const dinh = /[\p{L}:,;.]<(?:a|strong|em|code)\b[^>]*>|<\/(?:a|strong|em|code)>\p{L}/u.exec(html);
   if (dinh) loi.push(`chữ dính vào thẻ, thiếu dấu cách: ${dinh[0]}`);
+  const thua = /<\/(?:a|strong|em|code|span)>\s+[,.;:)]/u.exec(html);
+  if (thua) loi.push(`thừa dấu cách trước dấu câu: ${JSON.stringify(thua[0])}`);
   if (/<style\b/i.test(html)) loi.push('thẻ <style> nội tuyến');
   if (/<[a-z][^>]*\sstyle\s*=/i.test(html)) loi.push('thuộc tính style');
   if (/<[a-z][^>]*\son[a-z]+\s*=/i.test(html)) loi.push('thuộc tính sự kiện on...');

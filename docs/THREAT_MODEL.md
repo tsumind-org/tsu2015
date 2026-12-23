@@ -20,6 +20,8 @@ Cập nhật 24/12/2026. Tài sản cần giữ: diện mạo website, lời lư
 
 ## Rủi ro còn lại, đã chấp nhận
 
+- **`npm audit` còn 1 lỗ hổng mức thấp** ở công cụ dựng, không vào bản chạy. Theo dõi qua Dependabot.
+- **`security.txt` chưa ký**: chưa có khoá ký của `security@tsumind.com`.
 - **Bảng băm có thể dựng lại nếu lộ cả bí mật và CSDL trong cùng ngày.** Không gian IPv4 nhỏ. Giảm nhẹ bằng xoá sau khoảng 24 giờ.
 - **Chuỗi băm không chống được người có quyền ghi D1 và tính lại cả chuỗi.** Nó phát hiện sửa lẻ, không thay được bản sao ngoài.
 - **Access là lớp đăng nhập duy nhất của trang quản trị.** Mất hộp thư hoặc phiên Access là mất trang quản trị. Bù bằng MFA của

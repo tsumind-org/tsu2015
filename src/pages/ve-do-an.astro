@@ -127,8 +127,7 @@ const nguonVanBan = trang.flatMap((t) => t.data.nguon.map((n) => ({ trang: t, n 
             <a href={a.data.nguon.giayPhepUrl} rel="noopener noreferrer license external">{a.data.nguon.giayPhep}</a>
           ) : (
             a.data.nguon.giayPhep
-          )}
-          , {a.data.nguon.ten}
+          )}, {a.data.nguon.ten}
         </li>
       ))
     }

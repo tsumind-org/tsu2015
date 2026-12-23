@@ -3,7 +3,7 @@
 - **Mã phiếu**: 20261201-TK1
 - **Từ**: phiên `tsugamelabs/tsudev-game-kit` (tsudev-game-kit-3a), theo hướng chủ dự án chốt 01/12/2026 - **Đến**: phiên repo `tsu2015`
 - **Thời điểm**: 01/12/2026
-- **Trạng thái**: MỞ - **LÀM ĐƯỢC NGAY**: ADR-0003 ĐÃ CHẤP NHẬN 02/12/2026 (chủ dự án merge PR #134, bộ quy ước v10.11.0). Kèm HT1: báo phiên điều phối tên tệp + hạn + tên dashboard của token mới để ghi sổ hạn (12.6 điểm 4).
+- **Trạng thái**: MỞ, chờ token - **LÀM ĐƯỢC NGAY**: ADR-0003 ĐÃ CHẤP NHẬN 02/12/2026 (chủ dự án merge PR #134, bộ quy ước v10.11.0). Kèm HT1: báo phiên điều phối tên tệp + hạn + tên dashboard của token mới để ghi sổ hạn (12.6 điểm 4).
 - **Hạn** (cập nhật 02/12): chủ dự án đã gia hạn token `tsu2015-agent` tới 02/03/2027 ⇒ hết hạn chót 16/12; vẫn chuyển sang
   token Pages tầng 1 rồi báo phiên điều phối để chủ dự án thu hồi `tsu2015-agent`.
 - **Nhánh git**: chưa tạo
@@ -28,3 +28,7 @@ mà nhân số token phải xoay. Repo này đang đọc `~/.config/tsumind/tsu2
 
 - Không gộp khoá ký phát hành (updater, keystore, code signing) vào bất kỳ tầng nào.
 - Kiểm kê chỉ bằng `python3 ~/.claude/hooks/noleak-inspect.py <tệp>`.
+
+## Kết quả
+
+- **Đã làm** (24/12/2026): Script `npm run trien-khai` chỉ đọc biến môi trường, không đọc tệp. Job `trien-khai` trong `ci.yml` dùng `environment: production`, action ghim SHA, tắt cho tới khi có biến `TRIEN_KHAI=1`. Chưa kiểm được với token thật.

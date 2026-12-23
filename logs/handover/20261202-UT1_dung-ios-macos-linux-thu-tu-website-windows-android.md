@@ -1,7 +1,7 @@
 # PHIẾU - UT1: thứ tự nền tảng TUYỆT ĐỐI Website → Windows → Android; DỪNG ngay iOS/macOS/Linux
 
 - **Mã phiếu**: 20261202-UT1 - **Từ**: phiên điều phối `tsudev-standards` - **Đến**: phiên của repo `tsu2015`
-- **Trạng thái**: MỞ - **Mức**: CAO (chủ dự án yêu cầu trực tiếp 02/12/2026, áp NGAY) - **Chuẩn**: bộ quy ước `v12.0.0`,
+- **Trạng thái**: XONG (24/12/2026) - **Mức**: CAO (chủ dự án yêu cầu trực tiếp 02/12/2026, áp NGAY) - **Chuẩn**: bộ quy ước `v12.0.0`,
   `docs/adr/0009-thu-tu-nen-tang-website-windows-android.md`, `LANGUAGE_SELECTION.md` v4.0.0 mục 5.3, `PRODUCT_POLICY.md` v5.0.0 mục 2
 
 ## 1. Yêu cầu chủ dự án (nguyên ý)
@@ -40,4 +40,4 @@ Riêng **Lotus Share** làm song song Linux.
 
 ## Kết quả (phiên repo điền)
 
--
+- **Đã làm** (24/12/2026): Không có job macOS, iOS hay gói Linux. CI chỉ dùng runner Ubuntu để kiểm website. Không có bản cài nào để tạm dừng.

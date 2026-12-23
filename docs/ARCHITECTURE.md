@@ -21,6 +21,29 @@ quản trị lẫn vào `dist/`).
 3. Quản trị viên duyệt ở Worker quản trị. Thay đổi và dòng nhật ký nằm chung một giao dịch.
 4. Worker quản trị gọi Durable Object, phòng phát lời tới mọi tab đang mở.
 
+## Đường ra mạng
+
+| Từ | Tới | Để làm gì |
+| --- | --- | --- |
+| Trình duyệt | `2015.tsumind.com` | Trang, API, WebSocket, ảnh |
+| Trình duyệt, chỉ ở `/guestbook/` | `challenges.cloudflare.com` | Turnstile |
+| Worker `tsu2015` | `challenges.cloudflare.com` | Xác minh mã Turnstile |
+| Worker quản trị | `*.cloudflareaccess.com` | Lấy khoá công khai để kiểm JWT |
+
+Không có đo lường, báo lỗi, phông hay CDN bên ngoài.
+
+## Nền tảng theo giai đoạn
+
+Tsu 2015 chỉ là website. Không có và không dự kiến bản Windows, Android hay nền tảng khác.
+
+## Website sản phẩm
+
+- **Host**: `2015.tsumind.com`.
+- **Kiểu hero**: banner chữ thư pháp trên nền cyan theo nguyên bản 2015, không ảnh lớn, không nút tải.
+- **Thứ tự khối ở trang cổng**: chữ chạy, giới thiệu, ba website, dòng thời gian, ghi công ảnh, bộ đếm.
+- **Điểm nhấn riêng**: bố cục bảng, chữ chạy, sao rơi, cột quảng cáo giả lập và sổ lưu bút.
+- Khối "nền tảng + tải về" và "nhật ký phiên bản" không áp dụng: không có gì để tải.
+
 ## Quy tắc giữ khi sửa
 
 - Dữ liệu của khách chỉ vào DOM qua `textContent`.

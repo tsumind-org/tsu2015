@@ -2,7 +2,7 @@
 
 ## 1. Triển khai website
 
-Cần một trong hai: đã chạy `npx wrangler login`, hoặc có biến `CLOUDFLARE_API_TOKEN` và `CLOUDFLARE_ACCOUNT_ID`. Quyền của token:
+Cần biến `CLOUDFLARE_API_TOKEN` và `CLOUDFLARE_ACCOUNT_ID` của riêng dự án (không dùng phiên `wrangler login` chung). Quyền của token:
 Workers Scripts, D1, Workers R2 Storage (đều Edit) ở tài khoản; Workers Routes và DNS (Edit) ở zone `tsumind.com`.
 
 ```

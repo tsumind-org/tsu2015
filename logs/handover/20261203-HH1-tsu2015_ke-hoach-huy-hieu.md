@@ -3,7 +3,7 @@
 - **Mã phiếu**: 20261203-HH1-tsu2015 (`HD` + yêu cầu chủ dự án; Phase HH1 ở bộ quy ước)
 - **Từ**: `tsumind-org/tsumind-standards` (phiên `tsudev-standards`) - **Đến**: `(không remote)` (`~/projects/tsu2015`)
 - **Thời điểm**: 03/12/2026
-- **Trạng thái**: MỞ
+- **Trạng thái**: XONG (24/12/2026)
 - **Ưu tiên / hạn**: trung bình - lập kế hoạch trong 7 ngày (10/12/2026); hồ sơ theo hạn trong kế hoạch
 - **Chuẩn**: bộ quy ước `13.2.0` - ADR-0012, `docs/CERTIFICATION.md` (PR tsumind-standards #204; trước khi gộp đọc trên nhánh `hh1-chuong-trinh-huy-hieu`)
 
@@ -41,4 +41,4 @@ hiệu/bản quyền (OpenSSF Best Practices, Microsoft, Google, nền tảng kh
 
 ## 7. Kết quả (phiên nhận điền)
 
-- 
+- **Đã làm** (24/12/2026): Mục "Kế hoạch huy hiệu" ở `docs/PLAN.md`. Repo Private nên không lập hồ sơ OpenSSF.

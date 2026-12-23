@@ -22,6 +22,7 @@ describe('header bảo mật', () => {
   it('bắt chữ dính vào liên kết do nén HTML', () => {
     expect(kiemNoiTuyen('<p>gửi tới<a href="/x/">đây</a></p>')).toHaveLength(1);
     expect(kiemNoiTuyen('<p>gửi tới <a href="/x/">đây</a>.</p>')).toEqual([]);
+    expect(kiemNoiTuyen('<p>theo <a href="/x/">giấy phép</a>\n, qua</p>')).toHaveLength(1);
   });
 
   it('bắt mã nội tuyến, cho qua script ngoài và JSON-LD', () => {

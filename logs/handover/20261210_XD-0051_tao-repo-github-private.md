@@ -3,7 +3,7 @@
 - **Mã phiếu**: XD-0051
 - **Từ**: phiên máy (kế hoạch Claude Code cloud, Phase CL1-CL2) - **Đến**: `tsu2015`
 - **Thời điểm**: 10/12/2026
-- **Trạng thái**: MỞ
+- **Trạng thái**: XONG (24/12/2026)
 - **Ưu tiên / hạn**: trung bình
 
 ## 1. Bối cảnh
@@ -31,4 +31,4 @@ trên `main` chỉ có ở máy. Chủ dự án ủy quyền chọn phương án
 
 ## 5. Kết quả (phiên nhận điền)
 
--
+- **Đã làm** (24/12/2026): Repo giữ Private theo HD-0248 và HD-0250. `AGENTS.md` B.1 đã sửa.

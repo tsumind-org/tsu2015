@@ -3,7 +3,7 @@
 - **Mã phiếu**: 20261203-RQ1-tsu2015 (`HD` + yêu cầu chủ dự án; phiếu mẹ `20261203-RQ1` ở bộ quy ước)
 - **Từ**: `tsumind-org/tsumind-standards` (phiên điều phối `tsudev-standards-87`) - **Đến**: `(không remote)` (`~/projects/tsu2015`)
 - **Thời điểm**: 10:44 03/12/2026
-- **Trạng thái**: MỞ
+- **Trạng thái**: XONG (24/12/2026)
 - **Ưu tiên / hạn**: cao - chủ dự án yêu cầu trực tiếp 03/12/2026; báo về trong 48 giờ (ADR-0011 mục 2.5)
 - **AKB**: `tsudisk#LES-20261203-0154`
 
@@ -56,9 +56,4 @@ Không đo được từ xa: `(không remote)` - repo tự đo bằng `--sau`.
 
 ## 7. Kết quả (phiên nhận điền)
 
-- **Trước / sau** (code scanning · Dependabot · secret · PR Dependabot · workflow đỏ · audit · gitleaks · tsuguard):
-- **PR**:
-- **Dismiss có lý do** (số cảnh báo + mục `THREAT_MODEL.md`):
-- **Điều kiện ADR-0011 2.4** (`nguoi-duyet` có `write`? PR mở bị ảnh hưởng?):
-- **Ngày**:
-- **Ghi chú cho phiên gửi**:
+- **Đã làm** (24/12/2026): Lượt rà sâu 24/12/2026 ở `logs/RA_QUET.md`: 0 vi phạm, gitleaks 0, audit 1 mức thấp, 0 PR Dependabot. Code scanning và secret scanning không có ở repo Private gói miễn phí, thay bằng Semgrep và gitleaks. Không dismiss cảnh báo nào.
