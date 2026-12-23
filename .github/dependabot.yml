@@ -7,11 +7,9 @@ updates:
     cooldown: { default-days: 7 }
     groups: { npm: { patterns: ['*'], update-types: [minor, patch] } }
     ignore:
-      # @astrojs/check chưa nhận TypeScript 7; @cloudflare/vitest-pool-workers chưa nhận Vitest 5 (đo 23/12/2026).
+      # @astrojs/check chưa nhận TypeScript 7 (đo 23/12/2026).
       - dependency-name: typescript
         versions: ['>=7']
-      - dependency-name: vitest
-        versions: ['>=5']
   - package-ecosystem: github-actions
     directory: /
     schedule: { interval: monthly, timezone: Asia/Ho_Chi_Minh }

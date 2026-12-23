@@ -11,7 +11,7 @@
   "scripts": {
     "dev": "ASTRO_TELEMETRY_DISABLED=1 astro dev",
     "build": "ASTRO_TELEMETRY_DISABLED=1 astro build && tsx scripts/sinh-headers.ts",
-    "preview": "wrangler dev --local --port 4329",
+    "preview": "wrangler dev --local --port 4329 --show-interactive-dev-session=false --var TURNSTILE_HOST: --var TURNSTILE_SITE_KEY:1x00000000000000000000AA --var TURNSTILE_SECRET:1x0000000000000000000000000000000AA --var BI_MAT_BAM:chi-dung-o-may-phat-trien-khong-phai-bi-mat",
     "check": "ASTRO_TELEMETRY_DISABLED=1 astro check && tsc --noEmit -p tsconfig.scripts.json && tsc --noEmit -p tsconfig.worker.json && tsx scripts/kiem-noi-dung.ts && tsx scripts/xoa-exif.ts --kiem && tsx scripts/kiem-tuong-phan.ts && tsx scripts/kiem-giao-dien.ts && tsx scripts/sinh-chuyen-huong.ts --kiem",
     "test": "vitest run",
     "trich": "tsx scripts/trich-noi-dung.ts",
@@ -23,7 +23,8 @@
     "kiem-tuong-phan": "tsx scripts/kiem-tuong-phan.ts",
     "kiem-giao-dien": "tsx scripts/kiem-giao-dien.ts",
     "lighthouse": "node scripts/do-lighthouse.mjs",
-    "bat-hook": "ln -sf ../../.githooks/pre-commit .git/hooks/pre-commit"
+    "bat-hook": "ln -sf ../../.githooks/pre-commit .git/hooks/pre-commit",
+    "test:worker": "vitest run --config vitest.worker.config.ts"
   },
   "dependencies": {
     "@astrojs/markdown-remark": "7.4.0",
@@ -36,7 +37,7 @@
   "devDependencies": {
     "@astrojs/check": "0.9.12",
     "@axe-core/playwright": "4.14.0",
-    "@cloudflare/vitest-pool-workers": "0.23.0",
+    "@cloudflare/vitest-plugin": "1.13.2",
     "@cloudflare/workers-types": "5.20261217.1",
     "@playwright/test": "1.65.0",
     "@types/node": "22.20.7",
@@ -56,12 +57,6 @@
     "css-what": "8.1.0",
     "tsx": {
       "esbuild": "0.28.2"
-    },
-    "@cloudflare/vitest-pool-workers": {
-      "zod": "4.6.7",
-      "undici": "7.30.5",
-      "ws": "8.23.4",
-      "sharp": "0.35.6"
     }
   }
 }

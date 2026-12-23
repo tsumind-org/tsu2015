@@ -81,6 +81,7 @@ jobs:
       - run: npm test
       - run: npm run build
       - run: npm run kiem-html
+      - run: npm run test:worker
       - name: Liên kết nội bộ không gãy (lychee, ngoại tuyến)
         env:
           LYCHEE_SHA256: '1f4e0ef7f6554a6ed33dd7ac144fb2e1bbed98598e7af973042fc5cd43951c9a'

@@ -14,7 +14,7 @@ const chinh = ['may-tinh-1366', 'may-tinh-bang-768', 'dien-thoai-360'];
 export default defineConfig({
   testDir: 'tests/e2e',
   fullyParallel: true,
-  workers: ci ? 4 : 9,
+  workers: ci ? 4 : 7,
   forbidOnly: ci,
   retries: ci ? 1 : 0,
   reporter: ci ? [['list'], ['html', { open: 'never' }]] : 'dot',
@@ -46,7 +46,7 @@ export default defineConfig({
       : []),
   ],
   webServer: {
-    command: `npx wrangler dev --local --port ${CONG} --show-interactive-dev-session=false`,
+    command: 'node scripts/cau-hinh-e2e.mjs && npx wrangler d1 migrations apply DB --local && npm run preview -- --config wrangler.e2e.json',
     url: `http://localhost:${CONG}/`,
     reuseExistingServer: !ci,
     timeout: 60_000,

@@ -75,12 +75,16 @@ const nguonKhongTrung = nguon.filter((n, i) => nguon.findIndex((m) => m.ten === 
       </p>
     )
   }
+  <p class="bo-dem" data-bo-dem>
+    Lượt truy cập: <span class="bo-dem__so" data-tong>000000</span> - Đang online: <span class="bo-dem__so" data-online>1</span>
+  </p>
   <nav aria-label="Liên kết chân trang">
     <ul class="chan-trang__lien-ket">
       <li><a href="/">Trang cổng Tsu 2015</a></li>
       <li><a href="/ve-do-an/">Về đồ án</a></li>
       <li><a href="/ve-do-an/#ban-quyen">Bản quyền và nguồn</a></li>
       <li><a href="/effects/">Phòng hiệu ứng</a></li>
+      <li><a href="/guestbook/">Sổ lưu bút</a></li>
       <li><button type="button" class="nut-hieu-ung" data-nut-hieu-ung aria-pressed="false" hidden>Tắt hiệu ứng</button></li>
     </ul>
   </nav>
@@ -140,6 +144,26 @@ const nguonKhongTrung = nguon.filter((n, i) => nguon.findIndex((m) => m.ten === 
     flex-wrap: wrap;
     justify-content: center;
     gap: 4px 16px;
+  }
+
+  /* Giữ sẵn chỗ để số hiện ra không đẩy trang (CLS = 0). */
+  .bo-dem {
+    visibility: hidden;
+    color: var(--mau-chu);
+  }
+
+  .bo-dem:global(.co-so) {
+    visibility: visible;
+  }
+
+  .bo-dem__so {
+    display: inline-block;
+    padding: 1px 6px;
+    font-family: monospace;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 2px;
+    color: var(--nc-sao-1);
+    background: var(--nc-nen-logo);
   }
 
   .nut-hieu-ung {

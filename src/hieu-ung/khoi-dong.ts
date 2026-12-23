@@ -1,4 +1,6 @@
 /** Điểm vào JavaScript của mọi trang: nút Tắt hiệu ứng, ô sao nổi và nạp hiệu ứng khi trang có dùng. */
+import { ganBoDem } from '../truc-tiep/bo-dem';
+import { ganThongBao } from '../truc-tiep/thong-bao';
 import { dangTat, datTat, docTat } from './nen';
 
 const BO: Record<string, () => Promise<{ gan(el: never): void }>> = {
@@ -9,6 +11,8 @@ const BO: Record<string, () => Promise<{ gan(el: never): void }>> = {
 };
 
 datTat(docTat());
+ganBoDem();
+ganThongBao();
 
 const nut = document.querySelector<HTMLButtonElement>('[data-nut-hieu-ung]');
 if (nut) {

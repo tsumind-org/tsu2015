@@ -262,3 +262,5 @@ storybook-static/
 .wrangler/
 .dev.vars
 /legacy/bo-sung/
+
+wrangler.e2e.json
