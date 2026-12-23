@@ -2,9 +2,9 @@
 
 Theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/), đánh số theo SemVer.
 
-## [Chưa phát hành]
+## [1.0.0] - 24/12/2026
 
-Dự kiến là 1.0.0, gắn tag sau lần triển khai đầu tiên.
+Bản đầu tiên, chạy ở <https://2015.tsumind.com>.
 
 ### Thêm
 
@@ -16,6 +16,7 @@ Dự kiến là 1.0.0, gắn tag sau lần triển khai đầu tiên.
 - Chính sách dữ liệu cá nhân, điều khoản, `security.txt`.
 - CI, quét bảo mật và script triển khai.
 - Giấy phép AGPL-3.0-only cho mã nguồn.
+- Dữ liệu trong SQLite của Durable Object, triển khai tự động từ `main`.
 
 ### Sửa
 

@@ -10,7 +10,7 @@ chạy trên nền tảng web hiện nay.
 | --- | --- | --- |
 | ![Website Núi Cấm](docs/anh/nui-cam.webp) | ![Website 20/11](docs/anh/20-11.webp) | ![Website THK5](docs/anh/thk5.webp) |
 
-Địa chỉ: <https://2015.tsumind.com> (chưa triển khai).
+Địa chỉ: <https://2015.tsumind.com>.
 
 ## Chạy ở máy
 
