@@ -1,51 +1,64 @@
 ---
-/** Ô tìm nhanh ở menu: biểu mẫu GET thường, chạy được cả khi JavaScript chưa tải. Phím "/" đưa con trỏ vào đây. */
+/** Ô tìm nhanh ở đầu trang: biểu mẫu GET thường, chạy được cả khi JavaScript chưa tải. Phím "/" đưa con trỏ vào đây. */
 ---
 
 <form class="o-tim" action="/search/" method="get" role="search" aria-label="Tìm nhanh">
-  <input type="search" name="q" aria-label="Từ cần tìm" placeholder="Tìm... (phím /)" maxlength="100" required autocomplete="off" data-o-tim />
-  <button type="submit">Tìm</button>
+  <input type="search" name="q" aria-label="Từ cần tìm" placeholder="Tìm trong website" maxlength="100" required autocomplete="off" data-o-tim />
+  <button type="submit" aria-label="Tìm">
+    <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
+      <circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2"></circle>
+      <path d="M12.8 12.8 17.5 17.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+    </svg>
+  </button>
 </form>
 
 <style>
   .o-tim {
     display: flex;
-    justify-content: center;
-    gap: 4px;
-    padding: 4px;
+    background: var(--nen);
+    border: 1px solid var(--vien-dk);
+    border-radius: var(--bo-nho);
   }
 
-  .o-tim input,
-  .o-tim button {
-    min-height: 36px;
-    padding: 2px 8px;
-    font: inherit;
-    color: var(--mau-chu);
-    background: var(--nh-giay);
-    border: 1px solid var(--mau-chu);
-    border-radius: 0;
+  .o-tim:focus-within {
+    outline: 3px solid var(--nhan);
+    outline-offset: 2px;
   }
 
   .o-tim input {
-    width: 170px;
+    flex: 1;
+    width: 11rem;
     min-width: 0;
+    min-height: 2.625rem;
+    padding: 0.25rem 0 0.25rem 0.75rem;
+    font-size: 0.9375rem;
+    background: transparent;
+    border: 0;
+  }
+
+  .o-tim input:focus-visible {
+    outline: none;
   }
 
   .o-tim input::placeholder {
-    color: var(--mau-ghi-chu);
+    color: var(--chu-phu);
     opacity: 1;
   }
 
   .o-tim button {
-    white-space: nowrap;
-    background: var(--nc-nen-cot-phai);
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    background: transparent;
+    border: 0;
+    border-radius: var(--bo-nho);
     cursor: pointer;
   }
 
-  @media (pointer: coarse) {
-    .o-tim input,
-    .o-tim button {
-      min-height: 44px;
+  @media (max-width: 63.99rem) {
+    .o-tim input {
+      min-height: 3rem;
+      font-size: 1rem;
     }
   }
 </style>

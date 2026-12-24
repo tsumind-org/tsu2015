@@ -1,189 +1,163 @@
 ---
-/**
- * Chân trang: thay "Copyright © 2015. Bản quyền của Nhóm ..." bằng ghi danh TsuMIND (PLAN Q5) + nguồn văn bản và ghi
- * công ảnh giấy phép mở của chính trang (CC BY/BY-SA bắt buộc) + liên kết pháp lý.
- */
-import type { AnhMo } from '../lib/du-lieu';
-
-interface Nguon {
-  ten: string;
-  url?: string | undefined;
-  tacGia?: string | undefined;
-  giayPhep?: string | undefined;
-  giayPhepUrl?: string | undefined;
-  ghiChu?: string | undefined;
-}
-
-interface Props {
-  kieu: 'nc' | 'nh' | 't5' | 'cong';
-  chuSite?: string;
-  nguon?: Nguon[];
-  anh?: AnhMo[];
-}
-const { kieu, chuSite, nguon = [], anh = [] } = Astro.props;
-const nguonKhongTrung = nguon.filter((n, i) => nguon.findIndex((m) => m.ten === n.ten) === i);
+/** Chân trang chung. Ghi công ảnh và nguồn văn bản gom ở /ve-do-an/#nguon, ở đây chỉ còn một liên kết. */
+const CHE_DO = [
+  ['sang', 'Sáng'],
+  ['toi', 'Tối'],
+  ['he-thong', 'Hệ thống'],
+] as const;
 ---
 
-<footer class={`chan-trang chan-trang--${kieu}`} data-vung="chan-trang">
-  {
-    nguonKhongTrung.length > 0 && (
-      <section class="chan-trang__nguon" aria-label="Nguồn nội dung">
-        <p class="chan-trang__lon">NGUỒN:</p>
-        <ul>
-          {nguonKhongTrung.map((n) => (
-            <li>
-              {n.url ? <a href={n.url} rel="noopener noreferrer external">{n.ten}</a> : n.ten}
-              {n.tacGia && <> - {n.tacGia}</>}
-              {n.giayPhep && (
-                <>
-                  {' '}
-                  ({n.giayPhepUrl ? <a href={n.giayPhepUrl} rel="noopener noreferrer license external">{n.giayPhep}</a> : n.giayPhep})
-                </>
-              )}
-              {n.ghiChu && <span class="ghi-chu"> {n.ghiChu}</span>}
-            </li>
-          ))}
-        </ul>
-      </section>
-    )
-  }
-  {
-    anh.length > 0 && (
-      <section class="chan-trang__anh" aria-label="Ghi công ảnh">
-        <p>Ảnh (Wikimedia Commons, đã thu nhỏ và đổi định dạng):</p>
-        <ul class="ghi-chu">
-          {anh.map((a) => (
-            <li>
-              <a href={a.data.nguon.url} rel="noopener noreferrer external">{a.data.alt}</a> - {a.data.nguon.tacGia},{' '}
-              {a.data.nguon.giayPhepUrl ? (
-                <a href={a.data.nguon.giayPhepUrl} rel="noopener noreferrer license external">{a.data.nguon.giayPhep}</a>
-              ) : (
-                a.data.nguon.giayPhep
-              )}
-            </li>
-          ))}
-        </ul>
-      </section>
-    )
-  }
-  {chuSite && <p>{chuSite}</p>}
-  {
-    !chuSite?.includes('TsuMIND') && (
-      <p class="chan-trang__tac-gia">
-        <strong>Tsu 2015</strong> - dự án thời sinh viên của <a href="https://tsumind.com" rel="noopener">TsuMIND</a>.
-      </p>
-    )
-  }
-  <p class="bo-dem" data-bo-dem>
-    Lượt truy cập: <span class="bo-dem__so" data-tong>000000</span> - Đang online: <span class="bo-dem__so" data-online>1</span>
-  </p>
-  <nav aria-label="Liên kết chân trang">
-    <ul class="chan-trang__lien-ket">
-      <li><a href="/">Trang cổng Tsu 2015</a></li>
-      <li><a href="/ve-do-an/">Về đồ án</a></li>
-      <li><a href="/ve-do-an/#ban-quyen">Bản quyền và nguồn</a></li>
-      <li><a href="/effects/">Phòng hiệu ứng</a></li>
-      <li><a href="/guestbook/">Sổ lưu bút</a></li>
-      <li><a href="/privacy/">Dữ liệu cá nhân</a></li>
-      <li><a href="/terms/">Điều khoản</a></li>
-      <li><button type="button" class="nut-hieu-ung" data-nut-hieu-ung aria-pressed="false" hidden>Tắt hiệu ứng</button></li>
-    </ul>
-  </nav>
+<footer class="chan-trang" data-vung="chan-trang">
+  <div class="khung chan-trang__hang">
+    <p class="chan-trang__ten"><strong>Tsu 2015</strong> <a href="https://tsumind.com" rel="noopener">TsuMIND</a></p>
+    <nav aria-label="Liên kết chân trang">
+      <ul>
+        <li><a href="/ve-do-an/#nguon">Nguồn ảnh và văn bản</a></li>
+        <li><a href="/privacy/">Dữ liệu cá nhân</a></li>
+        <li><a href="/terms/">Điều khoản</a></li>
+      </ul>
+    </nav>
+    <p class="bo-dem" data-bo-dem>
+      <span><b data-tong>000000</b> lượt truy cập</span>
+      <span><b data-online>1</b> đang xem</span>
+    </p>
+    <div class="chan-trang__tuy-chon">
+      <fieldset class="che-do" data-che-do-chon>
+        <legend class="an-nhin">Giao diện</legend>
+        {
+          CHE_DO.map(([gia, nhan]) => (
+            <label>
+              <input class="an-nhin" type="radio" name="che-do" value={gia} checked={gia === 'he-thong'} />
+              <span>{nhan}</span>
+            </label>
+          ))
+        }
+      </fieldset>
+      <button type="button" class="nut-hieu-ung" data-nut-hieu-ung aria-pressed="false" hidden>Tắt hiệu ứng</button>
+    </div>
+  </div>
 </footer>
 
 <style>
   .chan-trang {
-    padding: 16px 12px 20px;
-    text-align: center;
+    padding-block: 2rem;
+    font-size: 0.875rem;
+    color: var(--chu-phu);
+    background: var(--nen-noi);
+    border-top: 1px solid var(--vien);
   }
 
-  .chan-trang--nc {
-    color: var(--nc-chan-trang);
+  .chan-trang__hang {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 2rem;
   }
 
-  .chan-trang--t5 {
-    background: var(--t5-nen-chan-trang);
-    min-height: 150px;
+  .chan-trang strong {
+    color: var(--chu);
   }
 
-  .chan-trang--nh {
-    color: var(--nh-chu);
+  .chan-trang a {
+    display: inline-block;
+    padding-block: 0.375rem;
+    color: inherit;
   }
 
-  .chan-trang__lon {
-    font-size: 1.5rem;
-    font-weight: bold;
-    margin: 0 0 4px;
+  .chan-trang a:hover {
+    color: var(--chu);
   }
 
   .chan-trang ul {
-    list-style: none;
-    padding: 0;
-    margin: 0 0 8px;
-  }
-
-  .chan-trang__nguon li {
-    font-weight: bold;
-    margin-bottom: 4px;
-  }
-
-  .chan-trang__nguon .ghi-chu {
-    display: block;
-    font-weight: normal;
-  }
-
-  .chan-trang__anh p {
-    margin: 8px 0 2px;
-  }
-
-  .chan-trang--nc .chan-trang__tac-gia {
-    color: var(--nc-chan-trang-phu);
-  }
-
-  .chan-trang__lien-ket {
     display: flex;
     flex-wrap: wrap;
-    justify-content: center;
-    gap: 4px 16px;
+    gap: 0 1.5rem;
+    padding: 0;
+    list-style: none;
   }
 
   /* Giữ sẵn chỗ để số hiện ra không đẩy trang (CLS = 0). */
   .bo-dem {
+    display: flex;
+    gap: 1.25rem;
     visibility: hidden;
-    color: var(--mau-chu);
   }
 
   .bo-dem:global(.co-so) {
     visibility: visible;
   }
 
-  .bo-dem__so {
-    display: inline-block;
-    padding: 1px 6px;
-    font-family: monospace;
+  .bo-dem b {
+    color: var(--chu);
+    font-weight: 700;
     font-variant-numeric: tabular-nums;
-    letter-spacing: 2px;
-    color: var(--nc-sao-1);
-    background: var(--nc-nen-logo);
+  }
+
+  .chan-trang__tuy-chon {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .che-do {
+    display: flex;
+    visibility: hidden;
+    margin: 0;
+    padding: 0;
+    border: 1px solid var(--vien-dk);
+    border-radius: var(--bo-nho);
+  }
+
+  .che-do:global(.co-js) {
+    visibility: visible;
+  }
+
+  .che-do label {
+    position: relative;
+    display: flex;
+    cursor: pointer;
+  }
+
+  .che-do span {
+    display: flex;
+    align-items: center;
+    min-height: 2.5rem;
+    padding-inline: 0.875rem;
+    border-radius: calc(var(--bo-nho) - 1px);
+  }
+
+  .che-do input:checked + span {
+    color: var(--chu-tren-nhan);
+    background: var(--nhan);
+    font-weight: 700;
+  }
+
+  .che-do input:focus-visible + span {
+    outline: 3px solid var(--nhan);
+    outline-offset: 2px;
   }
 
   .nut-hieu-ung {
-    min-height: 32px;
-    padding: 2px 10px;
-    font: inherit;
-    color: var(--mau-chu);
-    background: var(--mau-nen-kem);
-    border: 1px solid var(--mau-chu);
+    min-height: 2.625rem;
+    padding-inline: 0.875rem;
+    background: transparent;
+    border: 1px solid var(--vien-dk);
+    border-radius: var(--bo-nho);
     cursor: pointer;
   }
 
   .nut-hieu-ung[aria-pressed='true'] {
-    color: var(--mau-chu-trang);
-    background: var(--nc-chu-tieu-de);
+    color: var(--chu-tren-nhan);
+    background: var(--nhan);
+    border-color: var(--nhan);
   }
 
-  .chan-trang__lien-ket a {
-    display: inline-block;
-    padding: 6px 0;
+  @media (pointer: coarse) {
+    .che-do span,
+    .nut-hieu-ung {
+      min-height: 2.75rem;
+    }
   }
 </style>

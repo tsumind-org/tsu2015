@@ -1,148 +1,333 @@
 ---
-/** Trang cổng Tsu 2015: giới thiệu bảo tàng số, 3 thẻ site, dòng thời gian 2015 -> 2026. */
-import { getEntry } from 'astro:content';
+/** Trang cổng: ba đồ án và Phòng hiệu ứng. Chữ chỉ gồm tên, nhãn và nội dung đã có trên website năm 2015. */
 import { Picture } from 'astro:assets';
-import LayoutCong from '../layouts/LayoutCong.astro';
-import MinhHoa from '../components/MinhHoa.astro';
+import Goc from '../layouts/Goc.astro';
+import { layAnhMo, laySite, THU_TU_SITE, trangCuaSite } from '../lib/du-lieu';
+import { duongDanTrang, giuCum } from '../lib/duong-dan';
 import { CHAT_LUONG_ANH } from '../lib/rehype-anh.mjs';
-import { laySite, trangCuaSite, type AnhMo } from '../lib/du-lieu';
 
-const sites = await Promise.all(['nui-cam', '20-11', 'thk5'].map((id) => laySite(id)));
-const ANH_THE: Record<string, string | undefined> = { 'nui-cam': 'nui-cam-toan-canh', thk5: 'ho-thuy-liem-nui-cam' };
-const GIOI_THIEU: Record<string, string> = {
-  'nui-cam': 'Đồ án nhóm: website giới thiệu Khu du lịch Cáp treo Núi Cấm (An Giang) - banner ảnh chạy, chữ chạy, thơ về vùng Bảy Núi, Flash sao rơi.',
-  '20-11': 'Bài kiểm tra thiết kế web: trang kỷ niệm ngày Nhà giáo Việt Nam 20/11 - menu ô hồng, cột ảnh, lời tri ân thầy cô.',
-  thk5: 'Phiên bản đầu của website Núi Cấm, làm trong giờ thực hành lớp THK5 - bảng nền cyan, menu xanh, cột giới thiệu.',
-};
-const the = await Promise.all(
-  sites.map(async (s) => {
-    const idAnh = ANH_THE[s.id];
-    const anh: AnhMo | undefined = idAnh ? await getEntry('anh-mo', idAnh) : undefined;
-    return { site: s, anh, soTrang: (await trangCuaSite(s.id)).length };
+const anhDau = await layAnhMo('phong-canh-nui-cam');
+const doAn = await Promise.all(
+  THU_TU_SITE.map(async (id) => {
+    const site = await laySite(id);
+    return { site, trang: (await trangCuaSite(id)).slice(1), anh: site.data.anh && (await layAnhMo(site.data.anh.id)) };
   }),
 );
-const ghiCong = the.flatMap((t) => (t.anh ? [t.anh] : []));
 ---
 
-<LayoutCong
+<Goc
   title="Tsu 2015"
-  description="Tsu 2015 - bảo tàng số 3 website đồ án thời sinh viên năm 2015 của TsuMIND: Cáp treo Núi Cấm, Kỷ niệm 20/11, Núi Cấm THK5."
-  tieuDe="Tsu 2015"
-  phuDe="Bảo tàng số - dự án thời sinh viên của TsuMIND"
-  chuChay="Chào mừng bạn đã ghé thăm Tsu 2015 - nơi trưng bày 3 website đồ án làm năm 2015 bằng XHTML, bảng và Flash, nay chạy lại trên nền tảng 2026."
-  ghiCong={ghiCong}
+  description="Ba website đồ án năm 2015 của TsuMIND: Khu du lịch Cáp treo Núi Cấm, Kỷ niệm ngày Nhà giáo Việt Nam 20/11, Núi Cấm THK5."
 >
-  <h1 class="cong-h1">Bảo tàng số các website đồ án năm 2015</h1>
-  <p class="cong-dan">
-    Năm 2015, trong những học kỳ đầu học làm web, TsuMIND cùng các bạn cùng lớp dựng 3 website bằng Dreamweaver: bảng
-    lồng bảng, chữ chạy <code>&lt;marquee&gt;</code>, hiệu ứng Flash. Tsu 2015 giữ lại diện mạo ấy - màu sắc, bố cục,
-    phông thư pháp - nhưng viết lại bằng công nghệ hôm nay để chạy trên mọi máy, kể cả điện thoại.
-  </p>
+  <section class="khung dau">
+    <div class="dau__ten">
+      <h1>Tsu 2015</h1>
+      <p>Ba website đồ án năm 2015 của TsuMIND</p>
+    </div>
+    <div class="dau__canh">
+      <Picture
+        src={anhDau.data.tep}
+        alt={anhDau.data.alt}
+        formats={['avif', 'webp']}
+        width={1200}
+        height={600}
+        widths={[480, 720, 1200]}
+        sizes="min(100vw - 2rem, 75rem)"
+        fit="cover"
+        quality={CHAT_LUONG_ANH}
+        loading="eager"
+        fetchpriority="high"
+        class="dau__anh"
+      />
+      <blockquote>
+        <p>Ngồi trên cao, nghĩ mông lung<br />Cỏ tươi, đồng rộng, trời trong bốn bề…</p>
+      </blockquote>
+    </div>
+  </section>
 
-  <h2>Ba website</h2>
-  <ul class="cong-the">
-    {
-      the.map(({ site, anh, soTrang }) => (
-        <li class="the-site">
-          <a class="the-site__lien-ket" href={site.data.duongDan}>
+  <section class="khung cuoi-muc" aria-labelledby="do-an">
+    <h2 class="an-nhin" id="do-an">Đồ án</h2>
+    <ul class="luoi">
+      {
+        doAn.map(({ site, trang, anh }) => (
+          <li class={`o o--${site.id} da-${site.id}`}>
             {anh ? (
-              <Picture src={anh.data.tep} alt="" formats={['avif', 'webp']} width={320} height={180} densities={[1, 2]} fit="cover" quality={CHAT_LUONG_ANH} />
+              <Picture
+                src={anh.data.tep}
+                alt=""
+                formats={['avif', 'webp']}
+                width={720}
+                height={405}
+                widths={[400, 720, 1080]}
+                sizes="(max-width: 63.99rem) calc(100vw - 2rem), 42rem"
+                fit="cover"
+                quality={CHAT_LUONG_ANH}
+                class="o__anh"
+              />
             ) : (
-              <MinhHoa kieu="banner-20-11" rong={1080} cao={262} alt="" />
+              <p class="o__so" aria-hidden="true">
+                20/11
+              </p>
             )}
-            <span class="the-site__ten">{site.data.ten}</span>
-          </a>
-          <p>{GIOI_THIEU[site.id]}</p>
-          <p class="ghi-chu">
-            {soTrang} trang - năm 2015 - <span lang="vi">tiêu đề gốc: “{site.data.tenGoc}”</span>
-          </p>
-        </li>
-      ))
-    }
-  </ul>
-
-  <h2>Dòng thời gian</h2>
-  <ol class="cong-moc">
-    <li>
-      <strong>2015</strong> - Làm 3 website bằng XHTML 1.0 Transitional, bảng bố cục, thẻ <code>&lt;marquee&gt;</code>,
-      <code>&lt;font&gt;</code> và hoạt hình Flash (ActionScript 2).
-    </li>
-    <li><strong>09/11/2015</strong> - Lần cập nhật cuối của trang Giới thiệu website Núi Cấm (ghi trên trang).</li>
-    <li><strong>31/12/2020</strong> - Adobe ngừng hỗ trợ Flash Player; các hiệu ứng Flash năm 2015 không còn chạy trên trình duyệt.</li>
-    <li>
-      <strong>2026</strong> - Phục dựng giao diện bằng Astro + CSS, viết lại hiệu ứng Flash bằng CSS/Canvas.
-    </li>
-  </ol>
-  <p class="cong-dan"><a href="/ve-do-an/">Đọc thêm: bối cảnh đồ án và công nghệ năm 2015 →</a></p>
-</LayoutCong>
+            <div class="o__chu">
+              <p class="o__loai">{site.data.loai}</p>
+              <h3>
+                <a class="o__chinh" href={site.data.duongDan}>
+                  {giuCum(site.data.ten)}
+                </a>
+              </h3>
+              <ul class="o__trang">
+                {trang.map((t) => (
+                  <li>
+                    <a href={duongDanTrang(t.data.site, t.data.duongDan)}>{t.data.title}</a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </li>
+        ))
+      }
+      <li class="o o--hieu-ung">
+        <div class="o__sao"><canvas data-hieu-ung="sao-roi" data-so="60" aria-hidden="true"></canvas></div>
+        <div class="o__chu">
+          <h3><a class="o__chinh" href="/effects/">Phòng hiệu ứng</a></h3>
+          <ul class="o__trang">
+            <li><a href="/effects/#sao-roi">Sao rơi</a></li>
+            <li><a href="/effects/#hoa-roi">Hoa rơi</a></li>
+            <li><a href="/effects/#dong-ho">Đồng hồ số</a></li>
+            <li><a href="/effects/#trinh-chieu">Trình chiếu</a></li>
+          </ul>
+        </div>
+      </li>
+    </ul>
+  </section>
+</Goc>
 
 <style>
-  .cong-h1 {
-    margin: 0.4em 0;
-    text-align: center;
-    font-size: 1.6rem;
-    color: var(--nc-chu-tieu-de);
+  .dau {
+    display: grid;
+    gap: clamp(1rem, 3vw, 2rem);
+    padding-block: clamp(1.5rem, 4vw, 3rem) clamp(1.5rem, 3vw, 2rem);
   }
 
-  .cong-dan {
-    max-width: 46rem;
-    margin: 0.8em auto;
-    text-align: center;
+  .dau__ten {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem 2rem;
   }
 
-  .cong-the {
-    list-style: none;
-    padding: 0;
+  .dau h1 {
+    font-size: clamp(3.5rem, 1rem + 11vw, 9rem);
+    line-height: 1;
+    letter-spacing: -0.055em;
+  }
+
+  .dau__ten p {
+    font-size: clamp(1.0625rem, 0.9rem + 0.6vw, 1.375rem);
+    color: var(--chu-phu);
+  }
+
+  .dau__canh {
+    position: relative;
+  }
+
+  .dau :global(.dau__anh) {
+    width: 100%;
+    aspect-ratio: 2 / 1;
+    object-fit: cover;
+    object-position: 50% 55%;
+    border-radius: var(--bo-lon);
+  }
+
+  .dau blockquote {
     margin: 0;
+    padding: 1.25rem 0 0;
+    font-family: var(--phong-tho);
+    font-size: clamp(1.0625rem, 0.75rem + 1.6vw, 1.5rem);
+    line-height: 1.55;
+  }
+
+  @media (max-width: 47.99rem) {
+    .dau :global(.dau__anh) {
+      aspect-ratio: 4 / 3;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .dau blockquote {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      padding: 1.5rem 0 0 2rem;
+      background: var(--nen);
+      border-top-left-radius: var(--bo-lon);
+    }
+  }
+
+  .luoi {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
-    gap: 16px;
+    gap: clamp(1rem, 2vw, 1.5rem);
+    padding: 0;
+    list-style: none;
   }
 
-  .the-site {
-    padding: 10px;
-    background: var(--cong-nen-the);
-    border: 3px double var(--cong-vien-the);
-    text-align: center;
+  .o {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: var(--nen-noi);
+    border: 1px solid var(--vien);
+    border-radius: var(--bo-lon);
   }
 
-  .the-site__lien-ket {
-    display: grid;
-    gap: 8px;
-    justify-items: center;
+  .o.da-nui-cam {
+    --nhan: var(--nhan-nui-cam);
   }
 
-  .the-site__lien-ket :global(img),
-  .the-site__lien-ket :global(svg) {
-    display: block;
-    width: 320px;
-    height: auto;
+  .o.da-20-11 {
+    --nhan: var(--dam-20-11-so);
+  }
+
+  .o.da-thk5 {
+    --nhan: var(--nhan-thk5);
+  }
+
+  .o > :global(picture) {
+    flex: 1;
+    min-height: 0;
+  }
+
+  .o :global(.o__anh) {
+    width: 100%;
+    height: 100%;
     aspect-ratio: 16 / 9;
     object-fit: cover;
   }
 
-  .the-site__lien-ket :global(svg) {
-    background: var(--nh-giay);
+  .o__chu {
+    display: grid;
+    gap: 0.5rem;
+    padding: 1.25rem 1.5rem 1.25rem;
   }
 
-  .the-site__ten {
-    font-family: var(--phong-thu-phap);
+  .o__loai {
+    font-size: 0.9375rem;
     font-weight: 700;
-    font-size: 1.6rem;
-    color: var(--cong-vien-the);
+    color: var(--nhan);
   }
 
-  .cong-moc {
-    max-width: 46rem;
-    margin: 0 auto;
+  .o h3 {
+    font-size: clamp(1.375rem, 1.1rem + 1vw, 1.875rem);
+  }
+
+  .o__chinh {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  /* Cả ô bấm được, liên kết trang con nằm trên. */
+  .o__chinh::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  .o__chinh:focus-visible {
+    outline: none;
+  }
+
+  .o:has(.o__chinh:focus-visible) {
+    outline: 3px solid var(--nhan-chung);
+    outline-offset: 3px;
+  }
+
+  .o:hover .o__chinh {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-decoration-color: var(--nhan);
+  }
+
+  .o__trang {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.25rem;
     padding: 0;
     list-style: none;
-    border-left: 4px solid var(--cong-vien-the);
   }
 
-  .cong-moc li {
-    margin: 0 0 10px;
-    padding: 8px 12px;
-    background: var(--cong-nen-moc);
+  .o__trang a {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    font-size: 0.9375rem;
+    color: inherit;
+    text-decoration-color: var(--nhan);
+  }
+
+  .o--20-11,
+  .o--hieu-ung {
+    border-color: transparent;
+  }
+
+  .o--20-11 {
+    color: var(--dem-chu);
+    background: var(--dam-20-11);
+  }
+
+  .o__so {
+    display: grid;
+    flex: 1;
+    place-content: center;
+    min-height: 13rem;
+    font-size: clamp(5rem, 22vw, 9.5rem);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.06em;
+    color: var(--dam-20-11-so);
+  }
+
+  .o--hieu-ung {
+    --nhan: var(--sao-2);
+    border-color: light-dark(transparent, var(--vien));
+    color: var(--dem-chu);
+    background: var(--dem);
+  }
+
+  .o__sao {
+    position: relative;
+    flex: 1;
+    min-height: 13rem;
+  }
+
+  .o__sao canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  @media (min-width: 64rem) {
+    .luoi {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+
+    .o--nui-cam,
+    .o--hieu-ung {
+      grid-column: span 7;
+    }
+
+    .o--20-11,
+    .o--thk5 {
+      grid-column: span 5;
+    }
+
+    .o {
+      min-height: 30rem;
+    }
   }
 </style>

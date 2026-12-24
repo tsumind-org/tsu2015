@@ -63,9 +63,10 @@ function chinh(): void {
   // Lưu sẵn mọi trang, CSS, JS, phông chính. Ảnh chỉ lưu khi đã xem.
   const luuSan = [
     ...html.map((t) => `/${t.replace(/index\.html$/, '')}`),
-    ...tep.filter((t) => /^_astro\/.*\.(css|js)$/.test(t) || /^_astro\/dancing-script-(latin|vietnamese)-700-.*\.woff2$/.test(t)).map((t) => `/${t}`),
+    ...tep.filter((t) => /^_astro\/.*\.(css|js)$/.test(t) || /^_astro\/be-vietnam-pro-(latin|vietnamese)-(400|700)-.*\.woff2$/.test(t)).map((t) => `/${t}`),
     '/search-index.json',
     '/manifest.webmanifest',
+    '/che-do.js',
     '/icon-192.png',
   ].sort();
   const bam = createHash('sha256');

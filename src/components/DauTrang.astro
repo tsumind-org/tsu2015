@@ -1,0 +1,173 @@
+---
+/** Đầu trang chung. Màn hẹp: menu là phần tử `popover`, mở đóng được khi chưa có JavaScript. */
+import OTim from './OTim.astro';
+
+interface Props {
+  hienTai: string;
+  coOTim: boolean;
+}
+const { hienTai, coOTim } = Astro.props;
+const MENU = [
+  { nhan: 'Núi Cấm', href: '/nui-cam/' },
+  { nhan: '20/11', href: '/20-11/' },
+  { nhan: 'THK5', href: '/thk5/' },
+  { nhan: 'Hiệu ứng', href: '/effects/' },
+  { nhan: 'Lưu bút', href: '/guestbook/' },
+  { nhan: 'Về đồ án', href: '/ve-do-an/' },
+];
+const dangO = (href: string): 'page' | 'true' | undefined =>
+  href === hienTai ? 'page' : hienTai.startsWith(href) ? 'true' : undefined;
+---
+
+<header class="dau-trang">
+  <div class="khung dau-trang__hang">
+    <a class="dau-trang__ten" href="/" aria-current={hienTai === '/' ? 'page' : undefined}>Tsu <span>2015</span></a>
+    <button class="dau-trang__mo" type="button" popovertarget="menu-chinh">Menu</button>
+    <div class="dau-trang__menu" id="menu-chinh" popover>
+      <nav aria-label="Menu chính">
+        <ul>
+          {
+            MENU.map((m) => (
+              <li>
+                <a href={m.href} aria-current={dangO(m.href)}>
+                  {m.nhan}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+      {coOTim && <OTim />}
+    </div>
+  </div>
+</header>
+
+<style>
+  .dau-trang {
+    position: sticky;
+    top: 0;
+    z-index: 1020;
+    background: var(--nen-noi);
+    border-bottom: 1px solid var(--vien);
+  }
+
+  .dau-trang__hang {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    min-height: var(--cao-dau);
+  }
+
+  .dau-trang__ten {
+    margin-right: auto;
+    padding-block: 0.5rem;
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: var(--chu);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .dau-trang__ten span {
+    color: var(--nhan);
+  }
+
+  .dau-trang__mo {
+    min-height: 2.75rem;
+    padding: 0.25rem 1rem;
+    font-weight: 700;
+    background: transparent;
+    border: 1px solid var(--vien-dk);
+    border-radius: var(--bo-nho);
+    cursor: pointer;
+  }
+
+  .dau-trang__menu {
+    color: inherit;
+  }
+
+  ul {
+    padding: 0;
+    list-style: none;
+  }
+
+  li a {
+    display: flex;
+    align-items: center;
+    color: var(--chu);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  li a[aria-current] {
+    color: var(--nhan);
+  }
+
+  @media (max-width: 63.99rem) {
+    .dau-trang__menu:popover-open {
+      position: fixed;
+      inset: calc(var(--cao-dau) + 1px) 0 auto;
+      display: grid;
+      gap: 1rem;
+      width: 100%;
+      max-width: none;
+      max-height: calc(100dvh - var(--cao-dau));
+      margin: 0;
+      padding: 0.5rem var(--le) 1.5rem;
+      background: var(--nen-noi);
+      border: 0;
+      border-bottom: 1px solid var(--vien);
+      overflow-y: auto;
+    }
+
+    li {
+      border-bottom: 1px solid var(--vien);
+    }
+
+    li a {
+      min-height: 3.25rem;
+      font-size: 1.125rem;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .dau-trang__mo {
+      display: none;
+    }
+
+    /* Màn rộng: bỏ kiểu popover, menu nằm ngang trong đầu trang. */
+    .dau-trang__menu {
+      position: static;
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      width: auto;
+      margin: 0;
+      padding: 0;
+      background: none;
+      border: 0;
+      overflow: visible;
+    }
+
+    ul {
+      display: flex;
+      gap: 0.25rem;
+    }
+
+    li a {
+      min-height: 2.75rem;
+      padding-inline: 0.75rem;
+      font-size: 0.9375rem;
+      border-radius: var(--bo-nho);
+    }
+
+    li a:hover {
+      background: var(--nen-chim);
+    }
+
+    li a[aria-current] {
+      background: color-mix(in srgb, var(--nhan) 10%, var(--nen-noi));
+    }
+  }
+</style>

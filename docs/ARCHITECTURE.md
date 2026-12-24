@@ -28,9 +28,9 @@ Tsu 2015 chỉ là website. Không có và không dự kiến bản Windows, And
 ## Website sản phẩm
 
 - **Host**: `2015.tsumind.com`.
-- **Kiểu hero**: banner chữ thư pháp trên nền cyan theo nguyên bản 2015, không ảnh lớn, không nút tải.
-- **Thứ tự khối ở trang cổng**: chữ chạy, giới thiệu, ba website, dòng thời gian, ghi công ảnh, bộ đếm.
-- **Điểm nhấn riêng**: bố cục bảng, chữ chạy, sao rơi, cột quảng cáo giả lập và sổ lưu bút.
+- **Kiểu hero**: tiêu đề chữ lớn trên nền trơn, không nút tải.
+- **Thứ tự khối ở trang cổng**: tên website, ba đồ án, lối vào Hiệu ứng, Lưu bút, Về đồ án.
+- **Điểm nhấn riêng**: mỗi đồ án một màu, phòng hiệu ứng năm 2015 và sổ lưu bút (ADR-0008).
 - Khối "nền tảng + tải về" và "nhật ký phiên bản" không áp dụng: không có gì để tải.
 
 ## Quy tắc giữ khi sửa

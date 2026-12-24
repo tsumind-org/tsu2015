@@ -1,16 +1,15 @@
 ---
 /** Chính sách dữ liệu cá nhân. Chỉ nêu dữ liệu website THẬT SỰ xử lý; đổi mã ở src/worker thì phải sửa trang này. */
-import LayoutCong from '../layouts/LayoutCong.astro';
+import Goc from '../layouts/Goc.astro';
 ---
 
-<LayoutCong
+<Goc
   title="Chính sách dữ liệu cá nhân"
   description="Tsu 2015 xử lý dữ liệu gì, giữ bao lâu và cách bạn yêu cầu xem, sửa, xoá lời lưu bút của mình."
-  tieuDe="Dữ liệu cá nhân"
 >
-  <div class="van-ban">
-    <h1>Chính sách dữ liệu cá nhân</h1>
-    <p class="ghi-chu">Áp dụng cho 2015.tsumind.com. Cập nhật lần cuối: 24/12/2026.</p>
+  <div class="khung cuoi-muc"><div class="van-ban phap-ly">
+    <h1>Chính sách dữ&nbsp;liệu cá&nbsp;nhân</h1>
+    <p class="phu">Áp dụng cho 2015.tsumind.com. Cập nhật lần cuối: 24/12/2026.</p>
     <p>
       Bạn đọc Tsu 2015 mà không cần tài khoản. Website không có quảng cáo, không dùng cookie theo dõi và không bán dữ liệu.
       Website không có biểu mẫu nào nhận dữ liệu của bạn.
@@ -60,7 +59,7 @@ import LayoutCong from '../layouts/LayoutCong.astro';
       </table>
     </section>
     <p>
-      Trên máy của bạn, website lưu lựa chọn tắt hiệu ứng và bản sao các trang để đọc khi mất mạng. Những thứ này không được gửi
+      Trên máy của bạn, website lưu lựa chọn giao diện sáng hay tối, lựa chọn tắt hiệu ứng và bản sao các trang để đọc khi mất mạng. Những thứ này không được gửi
       đi; xoá dữ liệu website trong trình duyệt là hết.
     </p>
 
@@ -110,36 +109,15 @@ import LayoutCong from '../layouts/LayoutCong.astro';
 
     <h2>8. Thay đổi</h2>
     <p>Thay đổi quan trọng được báo trên trang cổng trước khi áp dụng.</p>
-  </div>
-</LayoutCong>
+  </div></div>
+</Goc>
 
 <style>
-  .van-ban {
-    max-width: 760px;
-    margin: 0 auto;
-  }
-
-  .van-ban h1 {
-    text-align: center;
-    color: var(--nc-chu-tieu-de);
-  }
-
-  .cuon {
-    overflow-x: auto;
+  .phap-ly {
+    padding-top: clamp(2.5rem, 6vw, 4.5rem);
   }
 
   table {
-    width: 100%;
-    min-width: 560px;
-    border-collapse: collapse;
-    background: var(--cong-nen-the);
-  }
-
-  th,
-  td {
-    padding: 8px 10px;
-    text-align: left;
-    vertical-align: top;
-    border: 1px solid var(--cong-vien-the);
+    min-width: 36rem;
   }
 </style>

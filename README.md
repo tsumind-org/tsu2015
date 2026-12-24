@@ -4,9 +4,9 @@
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18666/badge)](https://www.bestpractices.dev/projects/18666)
 [![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/tsumind-org/tsu2015/badge)](https://scorecard.dev/viewer/?uri=github.com/tsumind-org/tsu2015)
 
-Bảo tàng số các website đồ án thời sinh viên năm 2015 của **TsuMIND**: *Khu du lịch Cáp treo Núi Cấm*,
-*Kỷ niệm ngày Nhà giáo Việt Nam 20/11* và *Núi Cấm - THK5*. Giữ diện mạo năm 2015 (bố cục bảng, chữ chạy, banner trượt, sao rơi),
-chạy trên nền tảng web hiện nay.
+Trưng bày các website đồ án thời sinh viên năm 2015 của **TsuMIND**: *Khu du lịch Cáp treo Núi Cấm*,
+*Kỷ niệm ngày Nhà giáo Việt Nam 20/11* và *Núi Cấm - THK5*. Nội dung giữ từ năm 2015, giao diện
+hiện đại, có chế độ sáng và tối. Các hiệu ứng năm ấy (chữ chạy, banner trượt, sao rơi) nằm ở trang Hiệu ứng.
 
 ![Trang cổng Tsu 2015](docs/anh/trang-cong.webp)
 
@@ -32,7 +32,7 @@ npm run kiem-html && npm run test:e2e
 | Muốn sửa | Tệp |
 | --- | --- |
 | Bài viết của ba website 2015 | `src/content/trang/` |
-| Tên, menu, chân trang của từng website | `src/content/site.json` |
+| Tên và ảnh đại diện của từng website | `src/content/site.json` |
 | Ảnh và ghi công ảnh | `src/content/anh-mo.json` |
 | Sổ lưu bút | `src/content/luu-but.json` |
 | Trang cổng, giới thiệu, chính sách, điều khoản | `src/pages/` |
@@ -55,8 +55,8 @@ Một lời lưu bút:
 
 ## English
 
-Tsu 2015 is a digital museum of three student websites that TsuMIND built in 2015. It keeps the original look (table layouts, marquees, sliding
-banners, falling stars) on a modern static site: Astro, TypeScript and Cloudflare Workers. The site is in Vietnamese at <https://2015.tsumind.com>.
+Tsu 2015 presents three student websites that TsuMIND built in 2015. The content dates from 2015; the design is modern, with light and dark
+modes, and the original effects (marquees, sliding banners, falling stars) have their own page. Built with Astro, TypeScript and Cloudflare Workers. The site is in Vietnamese at <https://2015.tsumind.com>.
 Run it locally with `npm ci --ignore-scripts`, then `npm run build && npm run preview`. See [CONTRIBUTING.md](CONTRIBUTING.md#english).
 
 ## Giấy phép

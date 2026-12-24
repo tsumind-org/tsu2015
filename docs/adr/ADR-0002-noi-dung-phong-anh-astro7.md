@@ -1,6 +1,6 @@
 # ADR-0002 - Phông chữ, ảnh, chính sách nội dung bên thứ ba và nâng Astro 7
 
-- **Trạng thái**: Chấp nhận - 30/11/2026 (phiên P1)
+- **Trạng thái**: Chấp nhận - 30/11/2026 (phiên P1); mục 1 (phông) bị thay bởi ADR-0008
 - **Sửa một phần**: ADR-0001 mục 2 (dòng "Khung site": Astro 5 -> Astro 7)
 - **Căn cứ**: PLAN Q4 (tuân thủ bản quyền), Q5 (tác giả chỉ TsuMIND), Q6 (gỡ tên người); `SECURITY_BASELINE.md`
   (không phát hành phụ thuộc có lỗ hổng đã biết); kiểm kê chi tiết ở `docs/CONTENT_MAP.md`

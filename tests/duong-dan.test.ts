@@ -1,12 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import {
-  anhTrongThan,
   coTieuDeCap1,
   danhSachChuyenHuong,
   duongDanGoc,
   duongDanTrang,
   noiDungRedirects,
-  tenTep,
+  giuCum,
 } from '../src/lib/duong-dan.ts';
 import { docTrang } from '../scripts/kiem-noi-dung.ts';
 
@@ -55,19 +54,11 @@ describe('danhSachChuyenHuong', () => {
   });
 });
 
-describe('anhTrongThan / coTieuDeCap1 / tenTep', () => {
-  it('lấy tên tệp ảnh trong thân Markdown, không trùng', () => {
-    const than = '![a](../../../assets/goc/nui-cam/a-b.jpg)\n![c](../../../assets/goc/nui-cam/c.png)\n![a](../../../assets/goc/nui-cam/a-b.jpg)';
-    expect(anhTrongThan(than)).toEqual(['a-b.jpg', 'c.png']);
-    expect(anhTrongThan('![x](https://example.com/x.jpg)')).toEqual([]);
-  });
+describe('coTieuDeCap1', () => {
   it('nhận biết tiêu đề cấp 1', () => {
     expect(coTieuDeCap1('# KHU DU LỊCH\n')).toBe(true);
     expect(coTieuDeCap1('## Lịch sử\n')).toBe(false);
     expect(coTieuDeCap1('```\n# không phải\n```\n')).toBe(false);
-  });
-  it('tách tên tệp', () => {
-    expect(tenTep('../assets/goc/nui-cam/x.jpg')).toBe('x.jpg');
   });
 });
 
@@ -79,5 +70,12 @@ describe('route của 13 trang gốc', () => {
       .sort();
     expect([...TRANG_GOC].sort()).toEqual(tuContent);
     expect(tuContent).toHaveLength(13);
+  });
+});
+
+describe('giuCum', () => {
+  it('chỉ thay dấu cách bên trong cụm', () => {
+    expect(giuCum('Khu du lịch Cáp treo Núi Cấm')).toBe('Khu\u00a0du\u00a0lịch Cáp\u00a0treo Núi\u00a0Cấm');
+    expect(giuCum('Tin tức')).toBe('Tin tức');
   });
 });

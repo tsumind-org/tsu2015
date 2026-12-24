@@ -41,7 +41,7 @@ test('tệp cho máy tìm kiếm', async ({ request }) => {
   expect(sm).toContain('<loc>https://2015.tsumind.com/nui-cam/</loc>');
   expect(sm).not.toMatch(/offline|404/);
   expect(await (await request.get('/robots.txt')).text()).toContain('Sitemap: https://2015.tsumind.com/sitemap.xml');
-  expect((await request.get('/og/cong.png')).headers()['content-type']).toBe('image/png');
+  expect((await request.get('/og/cong.jpg')).headers()['content-type']).toBe('image/jpeg');
   const mf = (await (await request.get('/manifest.webmanifest')).json()) as { icons: { src: string }[] };
   for (const i of mf.icons) expect((await request.get(i.src)).status(), i.src).toBe(200);
 });

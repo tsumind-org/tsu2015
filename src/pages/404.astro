@@ -1,42 +1,40 @@
 ---
-/** Trang 404 phong cách 2015. */
-import LayoutCong from '../layouts/LayoutCong.astro';
+/** Trang 404. */
+import Goc from '../layouts/Goc.astro';
+import { laySite, THU_TU_SITE } from '../lib/du-lieu';
+
+const sites = await Promise.all(THU_TU_SITE.map(laySite));
 ---
 
-<LayoutCong
-  title="Không tìm thấy trang"
-  description="Trang bạn tìm không có trong Tsu 2015 - bảo tàng số các website đồ án năm 2015."
-  tieuDe="404"
-  phuDe="Không tìm thấy trang"
-  khongChiMuc
->
-  <h1 class="tieu-de-404">Trang này không có trong bảo tàng</h1>
-  <p class="chu-404">
-    Có thể đường dẫn đã đổi so với website năm 2015, hoặc trang chưa từng được làm (như mục “KHÁCH SẠN” trong menu
-    THK5). Mời bạn ghé một trong ba website:
-  </p>
-  <ul class="ds-404">
-    <li><a href="/nui-cam/">Khu du lịch Cáp treo Núi Cấm</a></li>
-    <li><a href="/20-11/">Kỷ niệm ngày Nhà giáo Việt Nam 20/11</a></li>
-    <li><a href="/thk5/">Núi Cấm - đồ án lớp THK5</a></li>
-    <li><a href="/">Về trang cổng Tsu 2015</a></li>
-  </ul>
-</LayoutCong>
+<Goc title="Không tìm thấy trang" description="Trang bạn tìm không có trong Tsu 2015." khongChiMuc>
+  <div class="khung cuoi-muc">
+    <header class="dau-muc">
+      <h1>Không tìm thấy trang này</h1>
+      <p>Mời bạn mở một trong ba đồ án:</p>
+    </header>
+    <ul class="ds-lon">
+      {sites.map((s) => <li><a href={s.data.duongDan}>{s.data.ten}</a></li>)}
+      <li><a href="/">Trang cổng Tsu 2015</a></li>
+    </ul>
+  </div>
+</Goc>
 
 <style>
-  .tieu-de-404,
-  .chu-404 {
-    text-align: center;
+  .ds-lon {
+    padding: 0;
+    list-style: none;
   }
 
-  .tieu-de-404 {
-    font-size: 1.5rem;
-    color: var(--nc-chu-tieu-de);
+  .ds-lon a {
+    display: block;
+    padding-block: 1rem;
+    font-size: 1.25rem;
+    font-weight: 700;
+    text-decoration: none;
+    border-top: 1px solid var(--vien);
   }
 
-  .ds-404 {
-    max-width: 24rem;
-    margin: 0 auto;
-    line-height: 2.2;
+  .ds-lon a:hover {
+    text-decoration: underline;
   }
 </style>

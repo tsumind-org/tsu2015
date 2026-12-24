@@ -1,4 +1,5 @@
-/** Điểm vào JavaScript của mọi trang: nút Tắt hiệu ứng, ô sao nổi và nạp hiệu ứng khi trang có dùng. */
+/** Điểm vào JavaScript của mọi trang: chế độ Sáng/Tối, nút Tắt hiệu ứng, phím tắt tìm và nạp hiệu ứng khi trang có dùng. */
+import { ganCheDo } from '../giao-dien/che-do';
 import { ganBoDem } from '../truc-tiep/bo-dem';
 import { dangKyNgoaiTuyen } from '../truc-tiep/ngoai-tuyen';
 import { dangTat, datTat, docTat } from './nen';
@@ -11,6 +12,7 @@ const BO: Record<string, () => Promise<{ gan(el: never): void }>> = {
 };
 
 datTat(docTat());
+ganCheDo();
 ganBoDem();
 dangKyNgoaiTuyen();
 
@@ -21,6 +23,8 @@ document.addEventListener('keydown', (e) => {
   const o = document.querySelector<HTMLInputElement>('[data-o-tim]');
   if (!o) return;
   e.preventDefault();
+  // Màn hẹp: ô tìm nằm trong menu đang đóng.
+  if (o.offsetParent === null) o.closest<HTMLElement>('[popover]')?.showPopover();
   o.focus();
 });
 
@@ -34,15 +38,6 @@ if (nut) {
     ve();
   });
 }
-
-/** Ô sao nổi góc phải dưới (Sao1.swf): nút ẩn/mở như bản 2015. */
-const oNoi = document.querySelector<HTMLElement>('[data-o-noi]');
-const nutAn = oNoi?.querySelector<HTMLButtonElement>('button');
-nutAn?.addEventListener('click', () => {
-  const an = oNoi!.classList.toggle('dang-an');
-  nutAn.setAttribute('aria-expanded', String(!an));
-  nutAn.textContent = an ? 'Mở' : 'Ẩn';
-});
 
 for (const el of document.querySelectorAll<HTMLElement>('[data-hieu-ung]')) {
   const nap = BO[el.dataset['hieuUng'] ?? ''];

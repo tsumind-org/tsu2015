@@ -5,29 +5,22 @@
  */
 interface Props {
   chu: string;
-  co?: 'lon' | 'vua';
 }
-const { chu, co = 'lon' } = Astro.props;
+const { chu } = Astro.props;
 ---
 
-<span class={`chu-dong chu-dong--${co}`}>
+<span class="chu-dong">
   <span class="an-nhin">{chu}</span>
   <span aria-hidden="true">{Array.from(chu).map((c) => <span class="chu-dong__ky-tu">{c === ' ' ? '\u00a0' : c}</span>)}</span>
 </span>
 
 <style>
   .chu-dong {
-    font-family: var(--phong-thu-phap);
+    font-size: clamp(2.25rem, 5vw, 3.25rem);
     font-weight: 700;
-    color: var(--mau-chu-trang);
-  }
-
-  .chu-dong--lon {
-    font-size: 2.5rem;
-  }
-
-  .chu-dong--vua {
-    font-size: 1.75rem;
+    line-height: 1.4;
+    letter-spacing: -0.03em;
+    color: var(--dem-chu);
   }
 
   .chu-dong__ky-tu {
@@ -60,17 +53,17 @@ const { chu, co = 'lon' } = Astro.props;
     40%,
     100% {
       transform: none;
-      color: var(--mau-chu-trang);
+      color: var(--dem-chu);
     }
 
     10% {
       transform: translateY(-22%) rotate(-6deg);
-      color: var(--nh-hoa-2);
+      color: var(--sao-2);
     }
 
     20% {
       transform: scale(1.15);
-      color: var(--nc-sao-1);
+      color: var(--sao-1);
     }
   }
 </style>

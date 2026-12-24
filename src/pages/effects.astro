@@ -1,158 +1,196 @@
 ---
-/** Phòng hiệu ứng: các hoạt hình Flash 2015 làm lại bằng Canvas/CSS. Thông số lấy từ collection `hieu-ung`. */
+/** Phòng hiệu ứng: các hoạt hình năm 2015 làm lại bằng Canvas/CSS. Tên và tệp gốc lấy từ collection `hieu-ung`. */
 import { getCollection, getEntry } from 'astro:content';
 import { Picture } from 'astro:assets';
-import LayoutCong from '../layouts/LayoutCong.astro';
+import ChuChay from '../components/ChuChay.astro';
 import ChuDong from '../components/ChuDong.astro';
+import Goc from '../layouts/Goc.astro';
+import { layAnhMo } from '../lib/du-lieu';
 import { CHAT_LUONG_ANH } from '../lib/rehype-anh.mjs';
-import type { AnhMo } from '../lib/du-lieu';
 
-const lay = async (id: string): Promise<AnhMo> => {
-  const a = await getEntry('anh-mo', id);
-  if (!a) throw new Error(`Không có anh-mo ${id}`);
-  return a;
-};
-const canh = await Promise.all(['ho-thuy-liem-nui-cam', 'chua-van-linh', 'tuong-phat-di-lac', 'that-son'].map(lay));
-const logo = await lay('nui-cam-toan-canh');
-const hieuUng = new Map((await getCollection('hieu-ung')).map((h) => [h.id as string, h.data]));
-const tep = (id: string): string => hieuUng.get(id)?.tepGoc[0] ?? '';
+const canh = await Promise.all(['ho-thuy-liem-nui-cam', 'chua-van-linh', 'tuong-phat-di-lac', 'that-son'].map(layAnhMo));
+const logo = await layAnhMo('nui-cam-toan-canh');
+const chuChay = (await getEntry('trang', 'nui-cam/trang-chu'))?.data.dan ?? '';
+const tepGoc = new Map((await getCollection('hieu-ung')).map((h) => [h.id as string, h.data.tepGoc[0] ?? '']));
 ---
 
-<LayoutCong
+<Goc
   title="Phòng hiệu ứng"
-  description="Các hiệu ứng Flash năm 2015 của TsuMIND làm lại bằng Canvas và CSS: sao rơi, hoa rơi theo chuột, đồng hồ số, banner trình chiếu."
-  tieuDe="Phòng hiệu ứng"
-  phuDe="Hoạt hình Flash năm 2015, chạy lại không cần Flash"
-  ghiCong={[...canh, logo]}
+  description="Các hiệu ứng năm 2015 của TsuMIND: sao rơi, hoa rơi theo chuột, đồng hồ số, banner trình chiếu, chữ chạy, logo động."
 >
-  <h1 class="an-nhin">Phòng hiệu ứng Tsu 2015</h1>
-  <p>
-    Năm 2015 các hiệu ứng này là tệp <code>.swf</code> viết bằng ActionScript 2. Bản làm lại giữ thông số gốc, tự dừng khi
-    ra khỏi màn hình và đứng yên khi máy của bạn chọn giảm chuyển động. Muốn tắt hết, bấm “Tắt hiệu ứng” ở chân trang.
-  </p>
+  <div class="khung cuoi-muc">
+    <header class="dau-muc"><h1>Phòng hiệu ứng</h1></header>
+    <div class="phong">
+      <section class="rong">
+        <h2 id="sao-roi">Sao rơi</h2>
+        <canvas class="canvas canvas--cao" data-hieu-ung="sao-roi" role="img" aria-label="100 ngôi sao nhiều màu rơi trên nền tối"></canvas>
+        <p class="phu"><code>{tepGoc.get('sao-roi')}</code></p>
+      </section>
 
-  <section>
-    <h2 id="sao-roi">Sao rơi</h2>
-    <canvas class="hu-canvas hu-canvas--dem" data-hieu-ung="sao-roi" role="img" aria-label="100 ngôi sao nhiều màu rơi trên nền đen"
-    ></canvas>
-    <p class="ghi-chu">Bản gốc <code>{tep('sao-roi')}</code>: 100 sao, cỡ 10-69%, mỗi 0,1 giây thêm một sao.</p>
-  </section>
+      <section class="lon">
+        <h2 id="hoa-roi">Di chuột hoa rơi</h2>
+        <canvas class="canvas canvas--hoa" data-hieu-ung="hoa-roi" role="img" aria-label="Hoa rơi từ vị trí con trỏ khi rê chuột"></canvas>
+        <p class="phu"><code>{tepGoc.get('hoa-roi-theo-chuot')}</code></p>
+      </section>
 
-  <section>
-    <h2 id="hoa-roi">Di chuột hoa rơi</h2>
-    <canvas class="hu-canvas hu-canvas--hoa" data-hieu-ung="hoa-roi" role="img" aria-label="Hoa rơi từ vị trí con trỏ khi rê chuột"
-    ></canvas>
-    <p class="ghi-chu">Rê chuột hoặc vuốt ngón tay trong khung. Bản gốc <code>{tep('hoa-roi-theo-chuot')}</code>.</p>
-  </section>
+      <section class="nho">
+        <h2 id="dong-ho">Đồng hồ số</h2>
+        <div class="dong-ho" data-hieu-ung="dong-ho">
+          <strong data-gio>--:--:--</strong>
+          <span data-ngay>Thứ, ngày/tháng/năm</span>
+        </div>
+        <p class="phu"><code>{tepGoc.get('dong-ho-so')}</code></p>
+      </section>
 
-  <section>
-    <h2 id="dong-ho">Đồng hồ số</h2>
-    <div class="hu-dong-ho" data-hieu-ung="dong-ho">
-      <span data-ngay>Thứ, ngày/tháng/năm</span>
-      <strong data-gio>--:--:--</strong>
+      <section class="rong">
+        <h2 id="trinh-chieu">Banner trình chiếu</h2>
+        <div class="chieu" data-hieu-ung="trinh-chieu" role="group" aria-label="Banner trình chiếu">
+          <div class="chieu__khung">
+            {
+              canh.map((a, i) => (
+                <figure data-canh class:list={[{ 'dang-hien': i === 0 }]}>
+                  <Picture
+                    src={a.data.tep}
+                    alt=""
+                    formats={['avif', 'webp']}
+                    width={1200}
+                    height={480}
+                    widths={[480, 800, 1200]}
+                    sizes="min(100vw, 75rem)"
+                    fit="cover"
+                    quality={CHAT_LUONG_ANH}
+                  />
+                  <figcaption>{a.data.alt}</figcaption>
+                </figure>
+              ))
+            }
+          </div>
+          <div class="chieu__nut">
+            {
+              canh.map((_, i) => (
+                <button type="button" data-so-canh aria-pressed={i === 0 ? 'true' : 'false'} aria-label={`Ảnh ${i + 1}`}>
+                  {i + 1}
+                </button>
+              ))
+            }
+            <button type="button" data-dung aria-pressed="false">Dừng</button>
+            <progress max="1" value="0" aria-label="Thời gian tới ảnh kế"></progress>
+          </div>
+        </div>
+        <p class="phu"><code>{tepGoc.get('banner-trinh-chieu')}</code></p>
+      </section>
+
+      <section class="rong">
+        <h2 id="chu-chay">Chữ chạy</h2>
+        <ChuChay chu={chuChay} id="dung-chu-chay" />
+        <p class="phu"><code>&lt;marquee&gt;</code></p>
+      </section>
+
+      <section class="lon">
+        <h2 id="logo-dong">Logo động</h2>
+        <div class="logo">
+          <Picture src={logo.data.tep} alt="" formats={['avif', 'webp']} width={640} height={300} densities={[1, 1.5]} fit="cover" quality={CHAT_LUONG_ANH} />
+          <p><ChuDong chu="Núi Cấm" /></p>
+        </div>
+        <p class="phu"><code>{tepGoc.get('logo-dong')}</code></p>
+      </section>
+
+      <section class="nho">
+        <h2 id="chu-dong">Chữ động</h2>
+        <p class="chu-thk5"><ChuDong chu="THK5" /></p>
+        <p class="phu"><code>{tepGoc.get('logo-thk5')}</code></p>
+      </section>
     </div>
-    <p class="ghi-chu">Giờ lấy từ máy của bạn. Bản gốc <code>{tep('dong-ho-so')}</code>.</p>
-  </section>
-
-  <section>
-    <h2 id="trinh-chieu">Banner trình chiếu</h2>
-    <div class="hu-chieu" data-hieu-ung="trinh-chieu" role="group" aria-label="Banner trình chiếu">
-      <div class="hu-chieu__khung">
-        {
-          canh.map((a, i) => (
-            <figure data-canh class:list={[{ 'dang-hien': i === 0 }]}>
-              <Picture src={a.data.tep} alt={a.data.alt} formats={['avif', 'webp']} width={816} height={220} densities={[1, 1.5]} fit="cover" quality={CHAT_LUONG_ANH} />
-              <figcaption>{a.data.alt}</figcaption>
-            </figure>
-          ))
-        }
-      </div>
-      <div class="hu-chieu__nut">
-        {
-          canh.map((_, i) => (
-            <button type="button" data-so-canh aria-pressed={i === 0 ? 'true' : 'false'} aria-label={`Ảnh ${i + 1}`}>
-              {i + 1}
-            </button>
-          ))
-        }
-        <button type="button" data-dung aria-pressed="false">Dừng</button>
-        <progress max="1" value="0" aria-label="Thời gian tới ảnh kế"></progress>
-      </div>
-    </div>
-    <p class="ghi-chu">Mỗi ảnh hiện 2 giây cộng nửa giây cho mỗi từ chú thích, đúng thông số <code>data.xml</code> năm 2015.</p>
-  </section>
-
-  <section>
-    <h2 id="logo-dong">Logo động và chữ động</h2>
-    <div class="hu-logo">
-      <Picture src={logo.data.tep} alt="" formats={['avif', 'webp']} width={480} height={180} densities={[1, 1.5]} fit="cover" quality={CHAT_LUONG_ANH} />
-      <p class="hu-logo__chu"><ChuDong chu="Núi Cấm" /></p>
-    </div>
-    <p class="ghi-chu">
-      Gộp <code>{tep('logo-dong')}</code>, <code>{tep('logo-banner')}</code> và ô chữ THK5. Ô chữ và ô sao nổi còn chạy đúng chỗ
-      cũ ở <a href="/nui-cam/">website Núi Cấm</a>.
-    </p>
-  </section>
-</LayoutCong>
+  </div>
+</Goc>
 
 <style>
+  .phong {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(2.5rem, 5vw, 4rem) 1.5rem;
+  }
+
   section {
-    margin-bottom: 2em;
+    display: grid;
+    grid-template: auto 1fr auto / minmax(0, 1fr);
+    gap: 0.75rem;
+    min-width: 0;
   }
 
-  section > .ghi-chu {
-    text-align: center;
+  @media (min-width: 64rem) {
+    .phong {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+
+    .rong {
+      grid-column: 1 / -1;
+    }
+
+    .lon {
+      grid-column: span 7;
+    }
+
+    .nho {
+      grid-column: span 5;
+    }
   }
 
-  .hu-canvas {
+  .canvas {
     display: block;
     width: 100%;
-    max-width: 816px;
-    height: 320px;
-    margin: 0 auto;
+    height: 20rem;
+    background: var(--dem);
+    border-radius: var(--bo-lon);
   }
 
-  .hu-canvas--dem {
-    background: var(--nc-nen-logo);
+  .canvas--cao {
+    height: clamp(20rem, 45vw, 30rem);
   }
 
-  .hu-canvas--hoa {
-    background: var(--nh-giay);
-    border: 1px solid var(--nh-vien);
+  .canvas--hoa {
     touch-action: pan-y;
+    cursor: crosshair;
   }
 
-  .hu-dong-ho {
+  .dong-ho,
+  .chu-thk5 {
     display: grid;
+    place-content: center;
     justify-items: center;
-    width: max-content;
-    max-width: 100%;
-    margin: 0 auto;
-    padding: 12px 28px;
-    color: var(--nc-sao-1);
-    background: var(--nc-nen-logo);
+    gap: 0.5rem;
+    min-height: 18.75rem;
+    color: var(--dem-chu);
+    background: var(--dem);
+    border-radius: var(--bo-lon);
     font-variant-numeric: tabular-nums;
   }
 
-  .hu-dong-ho strong {
-    font-family: monospace;
-    font-size: 2.5rem;
-    line-height: 1.2;
+  .dong-ho strong {
+    font-size: clamp(2.75rem, 7vw, 4.25rem);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    color: var(--sao-1);
   }
 
-  .hu-chieu {
-    max-width: 816px;
-    margin: 0 auto;
-    background: var(--nc-nen-logo);
+  .chu-thk5 {
+    font-size: 1.75rem;
   }
 
-  .hu-chieu__khung {
+  .chieu {
+    overflow: hidden;
+    color: var(--dem-chu);
+    background: var(--dem);
+    border-radius: var(--bo-lon);
+  }
+
+  .chieu__khung {
     position: relative;
-    height: 220px;
+    height: clamp(14rem, 40vw, 30rem);
     overflow: hidden;
   }
 
-  .hu-chieu figure {
+  .chieu figure {
     position: absolute;
     inset: 0;
     margin: 0;
@@ -160,96 +198,97 @@ const tep = (id: string): string => hieuUng.get(id)?.tepGoc[0] ?? '';
     transition: opacity 0.8s;
   }
 
-  .hu-chieu figure:global(.dang-hien) {
+  .chieu figure:global(.dang-hien) {
     opacity: 1;
   }
 
-  .hu-chieu picture,
-  .hu-chieu :global(img) {
-    display: block;
+  .chieu figure :global(picture),
+  .chieu figure :global(img) {
     width: 100%;
-    height: 220px;
+    height: 100%;
     object-fit: cover;
   }
 
-  .hu-chieu figcaption {
+  .chieu figcaption {
     position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    padding: 6px 10px;
-    font-size: 0.875rem;
-    color: var(--mau-chu-trang);
-    background: var(--nc-nen-logo);
+    inset: auto 0 0;
+    padding: 0.75rem 1.25rem;
+    font-size: 0.9375rem;
+    background: var(--dem);
   }
 
   /* Giữ chỗ từ đầu: hiện muộn mà đẩy trang xuống thì cú bấm ở chân trang bị trượt. */
-  .hu-chieu__nut {
+  .chieu__nut {
     display: flex;
     visibility: hidden;
     flex-wrap: wrap;
     align-items: center;
-    gap: 6px;
-    padding: 6px 10px;
+    gap: 0.5rem;
+    padding: 0.5rem 1.25rem 1.25rem;
   }
 
-  .hu-chieu:global(.co-js) .hu-chieu__nut {
+  .chieu:global(.co-js) .chieu__nut {
     visibility: visible;
   }
 
-  .hu-chieu button {
-    min-width: 32px;
-    min-height: 32px;
-    font: inherit;
-    color: var(--mau-chu-trang);
-    background: var(--nc-nen-logo);
-    border: 1px solid var(--mau-chu-trang);
+  .chieu button {
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    padding-inline: 0.75rem;
+    background: var(--dem);
+    border: 1px solid var(--dem-vien);
+    border-radius: var(--bo-nho);
     cursor: pointer;
   }
 
-  .hu-chieu button[aria-pressed='true'] {
-    color: var(--mau-chu);
-    background: var(--nh-hoa-2);
+  .chieu button[aria-pressed='true'] {
+    color: var(--dem);
+    background: var(--sao-2);
+    border-color: var(--sao-2);
+    font-weight: 700;
   }
 
-  .hu-chieu button:focus-visible {
-    outline-color: var(--nh-hoa-2);
+  .chieu button:focus-visible {
+    outline-color: var(--sao-2);
   }
 
-  .hu-chieu progress {
+  .chieu progress {
     flex: 1;
-    min-width: 80px;
-    height: 6px;
-    accent-color: var(--nh-hoa-2);
+    min-width: 5rem;
+    height: 0.375rem;
+    accent-color: var(--sao-2);
   }
 
-  .hu-logo {
+  .logo {
     position: relative;
-    max-width: 480px;
-    margin: 0 auto;
+    height: 18.75rem;
     overflow: hidden;
+    border-radius: var(--bo-lon);
   }
 
-  .hu-logo :global(img) {
-    display: block;
+  .logo :global(picture),
+  .logo :global(img) {
     width: 100%;
-    height: 180px;
+    height: 100%;
     object-fit: cover;
-    animation: hu-phong 14s ease-in-out infinite alternate;
   }
 
-  .hu-logo__chu {
+  .logo :global(img) {
+    animation: phong-to 14s ease-in-out infinite alternate;
+  }
+
+  .logo p {
     position: absolute;
-    left: 50%;
-    bottom: 12px;
-    margin: 0;
-    padding: 0 16px;
+    left: 1.25rem;
+    bottom: 1.25rem;
+    padding: 0.25rem 1.25rem;
+    color: var(--dem-chu);
+    background: var(--dem);
+    border-radius: var(--bo-nho);
     white-space: nowrap;
-    background: var(--nc-nen-logo);
-    transform: translateX(-50%);
   }
 
-  @keyframes hu-phong {
+  @keyframes phong-to {
     to {
       transform: scale(1.18);
     }

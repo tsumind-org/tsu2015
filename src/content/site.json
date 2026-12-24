@@ -2,118 +2,24 @@
   {
     "id": "nui-cam",
     "ten": "Khu du lịch Cáp treo Núi Cấm",
-    "tenGoc": "KHU DU LỊCH CÁP TREO NÚI CẤM",
+    "tenNgan": "Núi Cấm",
+    "loai": "Đồ án nhóm",
     "duongDan": "/nui-cam/",
-    "thuMucGoc": "/",
-    "mauNen": "#FFFFCC",
-    "menu": [
-      {
-        "nhan": "Trang chủ",
-        "trang": "nui-cam/trang-chu"
-      },
-      {
-        "nhan": "Giới thiệu",
-        "trang": "nui-cam/gioi-thieu"
-      },
-      {
-        "nhan": "Hỗ trợ",
-        "trang": "nui-cam/ho-tro"
-      },
-      {
-        "nhan": "Tin tức",
-        "trang": "nui-cam/tin-tuc"
-      }
-    ],
-    "chanTrang": "Website đồ án năm 2015 giới thiệu Khu du lịch Cáp treo Núi Cấm (An Giang). Tsu 2015 - dự án thời sinh viên của TsuMIND.",
-    "nguon": [
-      {
-        "ten": "Công ty Cổ phần Phát triển Du lịch An Giang (Andesco)",
-        "ghiChu": "Website trưng bày phi thương mại, không liên kết hay đại diện cho doanh nghiệp."
-      }
-    ],
-    "banner": [
-      "nui-cam-anhbanner1",
-      "nui-cam-banner1",
-      "nui-cam-banner2",
-      "nui-cam-banner3",
-      "nui-cam-banner4",
-      "nui-cam-banner5",
-      "nui-cam-banner6"
-    ]
+    "anh": "nui-cam-toan-canh"
   },
   {
     "id": "20-11",
     "ten": "Kỷ niệm ngày Nhà giáo Việt Nam 20/11",
-    "tenGoc": "Kỷ niệm hiến chương ngày Nhà giáo Việt Nam 20/11",
-    "duongDan": "/20-11/",
-    "thuMucGoc": "/Su-KTlan2/",
-    "mauNen": "#FFFFCC",
-    "menu": [
-      {
-        "nhan": "Trang chủ",
-        "trang": "20-11/trang-chu"
-      },
-      {
-        "nhan": "Ý nghĩa",
-        "trang": "20-11/y-nghia"
-      },
-      {
-        "nhan": "Lời tri ân",
-        "trang": "20-11/loi-tri-an"
-      },
-      {
-        "nhan": "Đăng ký",
-        "trang": "20-11/dang-ky"
-      }
-    ],
-    "chanTrang": "Bài kiểm tra thiết kế web năm 2015 chủ đề ngày Nhà giáo Việt Nam. Tsu 2015 - dự án thời sinh viên của TsuMIND.",
-    "nguon": [],
-    "banner": [
-      "20-11-images"
-    ]
+    "tenNgan": "20/11",
+    "loai": "Bài kiểm tra",
+    "duongDan": "/20-11/"
   },
   {
     "id": "thk5",
-    "ten": "Núi Cấm - đồ án lớp THK5",
-    "tenGoc": "KHU DU LỊCH NÚI CẤM",
+    "ten": "Khu du lịch Núi Cấm",
+    "tenNgan": "THK5",
+    "loai": "Giờ thực hành lớp THK5",
     "duongDan": "/thk5/",
-    "thuMucGoc": "/THK5/index/",
-    "mauNen": "#00FFFF",
-    "menu": [
-      {
-        "nhan": "TRANG CHỦ",
-        "trang": "thk5/trang-chu"
-      },
-      {
-        "nhan": "GIỚI THIỆU",
-        "trang": "thk5/gioi-thieu"
-      },
-      {
-        "nhan": "KHÁCH SẠN"
-      },
-      {
-        "nhan": "NHÀ HÀNG - NHÀ NGHỈ"
-      },
-      {
-        "nhan": "LIÊN HỆ"
-      },
-      {
-        "nhan": "TIN TỨC",
-        "trang": "thk5/tin-tuc"
-      },
-      {
-        "nhan": "DỰ ÁN"
-      }
-    ],
-    "chanTrang": "Địa chỉ: Tổ 1, ấp An Hòa, xã An Hảo, huyện Tịnh Biên, tỉnh An Giang. Phiên bản đầu của website Núi Cấm (2015), làm trong giờ thực hành. Tsu 2015 - dự án thời sinh viên của TsuMIND.",
-    "nguon": [
-      {
-        "ten": "Báo An Giang Online",
-        "url": "https://baoangiang.com.vn"
-      }
-    ],
-    "banner": [
-      "thk5-hinhbanner"
-    ]
+    "anh": "chua-phat-lon"
   }
 ]

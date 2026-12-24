@@ -6,7 +6,6 @@ titleGoc: Ý Nghĩa
 order: 2
 tepGoc: Su-KTlan2/YNghia.html
 moTa: Lịch sử và ý nghĩa ngày Nhà giáo Việt Nam 20/11 - nội dung bài kiểm tra thiết kế web năm 2015, có ghi nguồn Wikipedia.
-chuChay: Kỷ niệm hiến chương ngày Nhà giáo Việt Nam 20/11
 anh: [20-11-tri-an-thay, 20-11-anh-tri-an-4, 20-11-anh, 20-11-on-thay, 20-11-loi-tri-an, 20-11-net-but, 20-11-nhu-loi-tri-an, 20-11-anh-tri-an-3, 20-11-on-thay-tro-xua]
 nguon:
   - ten: Wikipedia tiếng Việt - Ngày Nhà giáo Việt Nam (phiên bản năm 2015)
@@ -19,7 +18,7 @@ nguon:
     ghiChu: Chưa rõ nguồn.
 ---
 
-[Lịch sử ngày Nhà giáo Việt Nam](#lịch-sử) --- [Ý nghĩa ngày Nhà giáo Việt Nam](#ý-nghĩa)
+# Ngày Nhà&nbsp;giáo Việt&nbsp;Nam
 
 ## Lịch sử
 
@@ -35,10 +34,6 @@ vùng giải phóng ở miền Nam Việt Nam. Khi Việt Nam thống nhất, ng
 dục Việt Nam. Vào ngày 28 tháng 9 năm 1982, Hội đồng Bộ trưởng (nay là Chính phủ) đã ban hành quyết định số 167-HĐBT
 thiết lập ngày 20 tháng 11 hằng năm là ngày lễ mang tên "Ngày nhà giáo Việt Nam".
 
-_Nguồn: Wikipedia tiếng Việt, bài “Ngày Nhà giáo Việt Nam” (CC BY-SA 3.0), có lược bớt._
-
-[Trở lên đầu trang](#) --- [Trở về trang chủ](/20-11/)
-
 ## Ý nghĩa
 
 - Tháng 8/1957, hội nghị quốc tế các nhà giáo tại Vác-xa-va (Ba Lan) chọn ngày 20/11 hằng năm là Ngày Quốc tế Hiến
@@ -46,9 +41,6 @@ _Nguồn: Wikipedia tiếng Việt, bài “Ngày Nhà giáo Việt Nam” (CC B
 - Ngày 20/11/1958, Việt Nam tổ chức Ngày Quốc tế Hiến chương các nhà giáo lần đầu tiên.
 - Quyết định số 167/HĐBT năm 1982 lấy ngày 20/11 hằng năm là Ngày Nhà giáo Việt Nam.
 
-> Việc tổ chức Ngày Quốc tế Hiến chương các nhà giáo 20-11 hằng năm đã sớm trở thành ngày hội truyền thống của giáo giới
-> Việt Nam.
+> Việc tổ chức Ngày Quốc tế Hiến chương các nhà giáo 20-11 hằng năm đã sớm trở thành ngày hội truyền thống của giáo giới Việt Nam.
 >
 > \- Trích bài sưu tầm năm 2015, chưa rõ nguồn
-
-[Trở lên đầu trang](#) --- [Trở về trang chủ](/20-11/)

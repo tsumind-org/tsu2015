@@ -1,5 +1,5 @@
 /**
- * Tiện ích thuần (không phụ thuộc Astro) cho route, chuyển hướng 301 từ tên tệp 2015 và ghi công ảnh.
+ * Tiện ích thuần (không phụ thuộc Astro) cho route, chuyển hướng 301 từ tên tệp 2015 và tiêu đề.
  * Dùng chung bởi trang Astro, `scripts/sinh-chuyen-huong.ts` và Vitest.
  */
 
@@ -44,21 +44,12 @@ export function noiDungRedirects(ds: readonly MucChuyenHuong[]): string {
   return dau + ds.map((m) => `${m.tu} ${m.den} 301`).join('\n') + '\n';
 }
 
-/** Tên tệp ảnh mở (`src/assets/goc/...`) được chèn trong thân Markdown, theo thứ tự xuất hiện, không trùng. */
-export function anhTrongThan(than: string): string[] {
-  const ra: string[] = [];
-  for (const m of than.matchAll(/!\[[^\]]*\]\([^)]*?assets\/goc\/[a-z0-9-]+\/([a-z0-9-]+\.(?:jpe?g|png|webp|avif))\)/g)) {
-    if (!ra.includes(m[1]!)) ra.push(m[1]!);
-  }
-  return ra;
-}
-
 /** Thân Markdown đã có tiêu đề cấp 1 (`# ...`) chưa - nếu chưa, layout chèn h1 ẩn để mỗi trang có đúng 1 h1. */
 export function coTieuDeCap1(than: string): boolean {
   return /^#\s+\S/m.test(than.replace(/^```[\s\S]*?^```/gm, ''));
 }
 
-/** Tên tệp từ đường dẫn ảnh (`../assets/goc/nui-cam/x.jpg` -> `x.jpg`). */
-export function tenTep(duongDan: string): string {
-  return duongDan.split(/[\\/]/).pop() ?? duongDan;
+/** Giữ các cụm không nên ngắt dòng ("Núi Cấm", "Nhà giáo"...) bằng dấu cách không ngắt, dùng cho tiêu đề lớn. */
+export function giuCum(chu: string): string {
+  return chu.replace(/Cáp treo|Núi Cấm|Nhà giáo|Việt Nam|Khu du lịch|Kỷ niệm/g, (c) => c.replaceAll(' ', '\u00a0'));
 }

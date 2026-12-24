@@ -6,16 +6,14 @@ titleGoc: Giới thiệu
 order: 2
 tepGoc: THK5/index/GioiThieu.html
 moTa: Giới thiệu Khu du lịch Núi Cấm trong phiên bản đầu website lớp THK5 năm 2015 - vị trí, công trình và điểm tham quan.
-cotTrai: 'Núi Cấm: Là ngọn núi cao nhất trong dãy núi Thất Sơn hùng vĩ, với chiều dài 700m so với *-.| mực nước biển |.-*'
+dan: 'Núi Cấm: Là ngọn núi cao nhất trong dãy núi Thất Sơn hùng vĩ, với chiều dài 700m so với mực nước biển.'
 anh: [thk5-nuicamvedem, thk5-tuongdilac]
 nguon:
   - ten: Công ty Cổ phần Phát triển Du lịch An Giang (Andesco)
     ghiChu: Website trưng bày phi thương mại, không liên kết hay đại diện cho doanh nghiệp.
 ---
 
-# KHU DU LỊCH NÚI CẤM
-
-[Tìm hiểu Nguồn gốc](/thk5/vi-tri-ten-nui/) &nbsp; [Tìm hiểu Danh thắng](/thk5/danh-thang/)
+# Khu du lịch Núi Cấm
 
 ![Núi Cấm, An Giang nhìn từ chân núi](../../../assets/goc/nui-cam/nui-cam-an-giang.jpg)
 

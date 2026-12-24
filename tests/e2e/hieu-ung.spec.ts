@@ -35,7 +35,7 @@ test('sao rơi: chạy khi cho phép, dừng khi bấm Tắt hiệu ứng, nhớ
 
   await page.reload();
   await expect(page.getByRole('button', { name: 'Tắt hiệu ứng' })).toHaveAttribute('aria-pressed', 'true');
-  expect(await page.locator('.hu-logo img').evaluate((e) => getComputedStyle(e).animationName)).toBe('none');
+  expect(await page.locator('.logo img').evaluate((e) => getComputedStyle(e).animationName)).toBe('none');
 });
 
 test('mã hiệu ứng tải chậm không làm trang đổi chiều cao', async ({ page }) => {
@@ -90,15 +90,4 @@ test('banner trình chiếu: nút số chọn ảnh, ảnh ẩn không nhận ti
   await expect(khung.locator('[data-canh][inert]')).toHaveCount(3);
   await khung.getByRole('button', { name: 'Dừng' }).click();
   await expect(khung.getByRole('button', { name: 'Dừng' })).toHaveAttribute('aria-pressed', 'true');
-});
-
-test('ô sao nổi Núi Cấm: ẩn, mở được ở màn rộng', async ({ page }) => {
-  test.skip((page.viewportSize()?.width ?? 0) < 1000, 'ô nổi chỉ hiện ở màn rộng');
-  await page.goto('/nui-cam/');
-  const o = page.getByRole('complementary', { name: 'Ô sao lấp lánh 2015' });
-  await expect(o.getByRole('link')).toBeVisible();
-  await o.getByRole('button', { name: 'Ẩn' }).click();
-  await expect(o.getByRole('link')).toBeHidden();
-  await o.getByRole('button', { name: 'Mở' }).click();
-  await expect(o.getByRole('link')).toBeVisible();
 });

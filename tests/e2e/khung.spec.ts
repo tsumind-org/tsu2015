@@ -32,21 +32,52 @@ for (const duongDan of TAT_CA) {
   });
 }
 
-test('404: trang lỗi phong cách 2015 có lối về 3 site', async ({ page }) => {
+test('404: có lối về ba đồ án', async ({ page }) => {
   const tl = await page.goto('/khong-co-trang-nay/');
   expect(tl?.status()).toBe(404);
-  await expect(page.locator('h1')).toHaveText('Trang này không có trong bảo tàng');
+  await expect(page.locator('h1')).toHaveText('Không tìm thấy trang này');
   await expect(page.locator('main a[href="/thk5/"]')).toBeVisible();
   const kq = await new AxeBuilder({ page }).setLegacyMode(true).withTags(['wcag2a', 'wcag2aa']).analyze();
   expect(kq.violations).toEqual([]);
 });
 
-test('menu: trang hiện tại có aria-current, mục 2015 chưa làm không bấm được', async ({ page }) => {
+test('thanh trang của đồ án: đủ trang, đánh dấu trang hiện tại', async ({ page }) => {
   await page.goto('/thk5/gioi-thieu/');
-  const menu = page.getByRole('navigation', { name: 'Menu THK5' });
-  await expect(menu.getByRole('link', { name: 'GIỚI THIỆU' })).toHaveAttribute('aria-current', 'page');
-  await expect(menu.getByText('KHÁCH SẠN')).toBeVisible();
-  await expect(menu.getByRole('link', { name: /KHÁCH SẠN/ })).toHaveCount(0);
+  const thanh = page.getByRole('navigation', { name: 'Các trang của THK5' });
+  await expect(thanh.getByRole('link')).toHaveText(['Trang chủ', 'Giới thiệu', 'Tìm hiểu nguồn gốc', 'Tìm hiểu danh thắng', 'Tin tức']);
+  await expect(thanh.getByRole('link', { name: 'Giới thiệu' })).toHaveAttribute('aria-current', 'page');
+});
+
+test('menu chính: nằm ngang ở màn rộng, mở bằng nút ở màn hẹp', async ({ page }) => {
+  await page.goto('/');
+  const lienKet = page.getByRole('navigation', { name: 'Menu chính' }).getByRole('link', { name: 'Hiệu ứng' });
+  if ((page.viewportSize()?.width ?? 0) < 1024) {
+    await expect(lienKet).toBeHidden();
+    await page.getByRole('button', { name: 'Menu' }).click();
+    await page.keyboard.press('Escape');
+    await expect(lienKet).toBeHidden();
+    await page.getByRole('button', { name: 'Menu' }).click();
+  }
+  await lienKet.click();
+  await expect(page).toHaveURL(/\/effects\/$/);
+});
+
+test('chế độ Sáng, Tối, Hệ thống: đổi ngay, giữ sau khi tải lại, chữ vẫn đủ tương phản', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' });
+  const nen = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+  await page.goto('/');
+  const sang = await nen();
+  await page.getByText('Tối', { exact: true }).click();
+  const toi = await nen();
+  expect(toi).not.toBe(sang);
+  for (const duongDan of ['/', '/20-11/dang-ky/', '/effects/', '/ve-do-an/', '/search/?q=nui+cam']) {
+    await page.goto(duongDan);
+    expect(await nen()).toBe(toi);
+    const kq = await new AxeBuilder({ page }).setLegacyMode(true).withTags(['wcag2a', 'wcag2aa']).analyze();
+    expect.soft(kq.violations.map((v) => `${duongDan} ${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`)).toEqual([]);
+  }
+  await page.getByText('Hệ thống', { exact: true }).click();
+  expect(await nen()).toBe(sang);
 });
 
 test('biểu mẫu trưng bày: không có <form>, mọi ô bị vô hiệu', async ({ page }) => {
@@ -61,20 +92,13 @@ test('biểu mẫu trưng bày: không có <form>, mọi ô bị vô hiệu', as
 });
 
 test('chữ chạy: có ô dừng, chạy khi bình thường, đứng yên khi giảm chuyển động', async ({ page }) => {
-  await page.goto('/nui-cam/');
+  await page.goto('/effects/');
   const chu = page.locator('.chu-chay__chu');
   expect(await chu.evaluate((e) => getComputedStyle(e).animationName)).not.toBe('none');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), 'chữ chạy không được làm trang tràn ngang').toBeLessThanOrEqual(0);
   await page.getByLabel('Dừng chữ chạy').check();
   expect(await chu.evaluate((e) => getComputedStyle(e).animationName)).toBe('none');
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.reload();
   expect(await chu.evaluate((e) => getComputedStyle(e).animationName)).toBe('none');
-});
-
-test('cột quảng cáo giả lập: hiện ở >= 1000px, ẩn ở màn hẹp', async ({ page }) => {
-  await page.goto('/nui-cam/');
-  const qc = page.locator('.cot-qc');
-  await expect(qc).toHaveCount(2);
-  if ((page.viewportSize()?.width ?? 0) >= 1000) await expect(qc.first()).toBeVisible();
-  else await expect(qc.first()).toBeHidden();
 });

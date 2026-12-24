@@ -16,8 +16,8 @@ const TOI_DA = 80;
 
 /** "Di chuột hoa rơi": rê chuột (hoặc ngón tay) trong ô thì hoa rơi từ vị trí con trỏ. */
 export function gan(canvas: HTMLCanvasElement): void {
-  const canh = mau(['--nh-hoa-1', '--nh-tieu-de', '--nh-hoa-3']);
-  const nhuy = mau(['--nh-hoa-2'])[0]!;
+  const canh = mau(['--hoa-1', '--hoa-2', '--hoa-3']);
+  const nhuy = mau(['--hoa-nhuy'])[0]!;
   const hoa: Hoa[] = [];
 
   const them = (x: number, y: number): void => {

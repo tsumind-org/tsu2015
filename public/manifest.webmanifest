@@ -1,14 +1,14 @@
 {
   "name": "Tsu 2015",
   "short_name": "Tsu 2015",
-  "description": "Bảo tàng số các website làm năm 2015 của TsuMIND",
+  "description": "Ba website đồ án năm 2015 của TsuMIND",
   "id": "/",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "lang": "vi",
-  "background_color": "#ffffcc",
-  "theme_color": "#00ffff",
+  "background_color": "#f3f5f8",
+  "theme_color": "#fcfdfe",
   "icons": [
     {
       "src": "/icon-192.png",

@@ -11,6 +11,4 @@ bieuMauTrungBay: true
 nguon: []
 ---
 
-# ĐĂNG KÝ
-
-Đây là bản trưng bày: các ô đã vô hiệu, không gửi và không lưu dữ liệu.
+# Đăng ký

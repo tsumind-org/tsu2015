@@ -1,5 +1,7 @@
 # KẾ HOẠCH - Tsu 2015 (bảo tàng số website đồ án thời sinh viên)
 
+> Kế hoạch v1.0.0, đã xong. Từ v2.0.0 giao diện theo `docs/adr/ADR-0008-giao-dien-hien-dai.md`, không còn giữ diện mạo 2015.
+
 > Từ 24/12/2026 (ADR-0007): không có trang quản trị, Access, Turnstile, R2 hay biểu mẫu lưu bút. Các mục P3, P5, P6 về những phần đó giữ lại làm lịch sử.
 
 > Mẫu theo `.standards/docs/AGENT_PROTOCOL.md` mục 4.2. **Một Phase mỗi ngữ cảnh**: xong Phase -> đánh `[x]` -> cập nhật

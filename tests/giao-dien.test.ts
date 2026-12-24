@@ -14,15 +14,17 @@ describe('tương phản token', () => {
   });
   it('mọi cặp chữ/nền đạt ngưỡng', () => {
     expect(kiemTuongPhan(css)).toEqual([]);
-    expect(CAP.length).toBeGreaterThan(30);
+    expect(CAP.length).toBeGreaterThan(25);
   });
-  it('bắt được màu bản gốc 2015 không đạt (cam #FF6600 trên kem)', () => {
-    const hong = css.replace(/--nh-tieu-de:\s*#[0-9a-f]{6}/i, '--nh-tieu-de: #ff6600');
-    expect(kiemTuongPhan(hong).some((l) => l.includes('--nh-tieu-de'))).toBe(true);
+  it('bắt được màu không đạt ở riêng từng chế độ', () => {
+    const doi = (gt: string) => kiemTuongPhan(css.replace(/--chu-phu: light-dark\([^)]*\)/, `--chu-phu: light-dark(${gt})`));
+    expect(doi('#c0c0c0, #a9b3c0').every((l) => l.startsWith('[sang] --chu-phu'))).toBe(true);
+    expect(doi('#47525f, #47525f').every((l) => l.startsWith('[toi] --chu-phu'))).toBe(true);
+    expect(doi('#c0c0c0, #47525f').length).toBeGreaterThan(1);
   });
   it('cấm đen/trắng tuyệt đối', () => {
     expect(kiemTuongPhan(css + '\n:root { --x: #ffffff; }').some((l) => l.includes('tuyệt đối'))).toBe(true);
-    expect(docToken(css).get('--mau-nen-kem')).toBe('#ffffcc');
+    expect(docToken('--a: light-dark(#111111, #eeeeee);', 'toi').get('--a')).toBe('#eeeeee');
   });
 });
 
@@ -35,7 +37,7 @@ describe('cổng giao diện', () => {
     expect(kiemTep('a.css', '.a { background: rgb(0 0 0); }')).toHaveLength(1);
     expect(kiemTep('a.astro', '<rect fill="#ff0000" />')).toHaveLength(1);
     expect(kiemTep('a.astro', '<div style="width:1px"></div>')).toHaveLength(1);
-    expect(kiemTep('a.astro', '<a href="#noi-dung">x</a>\n<style>\n.a { color: var(--mau-chu); }\n</style>')).toEqual([]);
+    expect(kiemTep('a.astro', '<a href="#noi-dung">x</a>\n<style>\n.a { color: var(--chu); }\n</style>')).toEqual([]);
   });
 });
 
@@ -58,7 +60,7 @@ describe('plugin Markdown', () => {
     const anhCo = { type: 'element', tagName: 'img', properties: { src: 'y.jpg', width: 120 } as Record<string, unknown> };
     rehypeAnh()({ type: 'root', children: [anh, anhCo] });
     expect(anh.properties['width']).toBe(RONG_ANH_MARKDOWN);
-    expect(anh.properties['densities']).toEqual([1, 2]);
+    expect(anh.properties['widths']).toContain(RONG_ANH_MARKDOWN);
     expect(anhCo.properties['width']).toBe(120);
   });
 });

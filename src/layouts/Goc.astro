@@ -1,33 +1,34 @@
 ---
-/**
- * Khung HTML chung mọi trang: <head>, phông, token, liên kết bỏ qua. JavaScript chỉ có một tệp ngoài nhỏ (hieu-ung/khoi-dong).
- */
-// ADR-0002 mục 1: độ đậm 400 và 700. Dùng tệp gộp vì chỉ nó khai `unicode-range` cho từng subset (latin, latin-ext,
-// vietnamese): trình duyệt chỉ tải subset có ký tự trên trang. Tệp `latin-400.css`... không có unicode-range.
-import '@fontsource/dancing-script/400.css';
-import '@fontsource/dancing-script/700.css';
-// Nạp trước phông tiêu đề để chữ không nhảy khi đổi phông (CLS).
-import phongLatin from '@fontsource/dancing-script/files/dancing-script-latin-700-normal.woff2?url';
-import phongViet from '@fontsource/dancing-script/files/dancing-script-vietnamese-700-normal.woff2?url';
+/** Khung HTML chung mọi trang: <head>, phông, token, đầu trang, chân trang. */
+import '../styles/phong.css';
+// Nạp trước nét thường và nét tiêu đề để chữ không nhảy khi đổi phông (CLS).
+import thuongLatin from '@fontsource/be-vietnam-pro/files/be-vietnam-pro-latin-400-normal.woff2?url';
+import thuongViet from '@fontsource/be-vietnam-pro/files/be-vietnam-pro-vietnamese-400-normal.woff2?url';
+import damLatin from '@fontsource/be-vietnam-pro/files/be-vietnam-pro-latin-700-normal.woff2?url';
+import damViet from '@fontsource/be-vietnam-pro/files/be-vietnam-pro-vietnamese-700-normal.woff2?url';
 import '../styles/tokens.css';
 import '../styles/chung.css';
+import ChanTrang from '../components/ChanTrang.astro';
+import DauTrang from '../components/DauTrang.astro';
 import { duLieuCauTruc, jsonAnToan } from '../lib/du-lieu-cau-truc';
 
 interface Props {
   /** Tiêu đề trang (không kèm hậu tố). */
   title: string;
   description: string;
-  /** Lớp gắn lên <body> để đổi nền theo site. */
+  /** Lớp gắn lên <body> để chọn màu nhấn của đồ án. */
   lop?: string;
   khongChiMuc?: boolean;
+  /** Trang tìm kiếm có ô riêng nên bỏ ô ở đầu trang. */
+  coOTim?: boolean;
 }
 
-const { title, description, lop, khongChiMuc = false } = Astro.props;
+const { title, description, lop, khongChiMuc = false, coOTim = true } = Astro.props;
 const tieuDeDay = title === 'Tsu 2015' ? title : `${title} - Tsu 2015`;
 const duong = Astro.url.pathname.replace(/\/?$/, '/');
 const canonical = new URL(duong, Astro.site).href;
 const site = duong.split('/')[1] ?? '';
-const anhOg = new URL(`/og/${['nui-cam', '20-11', 'thk5'].includes(site) ? site : 'cong'}.png`, Astro.site).href;
+const anhOg = new URL(`/og/${['nui-cam', '20-11', 'thk5'].includes(site) ? site : 'cong'}.jpg`, Astro.site).href;
 const cauTruc = khongChiMuc ? [] : duLieuCauTruc(Astro.site!.href, duong, title, description);
 ---
 
@@ -36,9 +37,9 @@ const cauTruc = khongChiMuc ? [] : duLieuCauTruc(Astro.site!.href, duong, title,
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="light" />
-    <link rel="preload" href={phongLatin} as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href={phongViet} as="font" type="font/woff2" crossorigin />
+    <meta name="color-scheme" content="light dark" />
+    <script is:inline src="/che-do.js"></script>
+    {[thuongLatin, thuongViet, damLatin, damViet].map((p) => <link rel="preload" href={p} as="font" type="font/woff2" crossorigin />)}
     <title>{tieuDeDay}</title>
     <meta name="description" content={description} />
     <meta name="author" content="TsuMIND" />
@@ -58,13 +59,19 @@ const cauTruc = khongChiMuc ? [] : duLieuCauTruc(Astro.site!.href, duong, title,
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
-    <meta name="theme-color" content="#00ffff" />
+    <meta name="theme-color" content="#fcfdfe" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#161a21" media="(prefers-color-scheme: dark)" />
     {cauTruc.map((o) => <script type="application/ld+json" is:inline set:html={jsonAnToan(o)} />)}
     <meta name="referrer" content="strict-origin-when-cross-origin" />
   </head>
   <body class={lop}>
-    <a class="bo-qua" href="#noi-dung">Bỏ qua, tới nội dung chính</a>
-    <slot />
+    <a class="bo-qua" href="#noi-dung">Tới nội dung chính</a>
+    <DauTrang hienTai={duong} coOTim={coOTim} />
+    <slot name="tren" />
+    <main id="noi-dung" data-vung="noi-dung">
+      <slot />
+    </main>
+    <ChanTrang />
     <script>
       import '../hieu-ung/khoi-dong';
     </script>

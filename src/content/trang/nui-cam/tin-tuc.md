@@ -15,8 +15,7 @@ nguon:
 
 # Hồ chứa nước trên Núi Cấm an toàn
 
-> _Qua kiểm tra bước đầu, các cơ quan chức năng tỉnh An Giang khẳng định hồ chứa nước Thanh Long trên Núi Cấm thuộc xã
-> An Hảo, huyện Tịnh Biên, vẫn an toàn._
+> _Qua kiểm tra bước đầu, các cơ quan chức năng tỉnh An Giang khẳng định hồ chứa nước Thanh Long trên Núi Cấm thuộc xã An Hảo, huyện Tịnh Biên, vẫn an toàn._
 >
 > \- Trích Báo Người Lao Động Online (NLĐO), 2015
 
