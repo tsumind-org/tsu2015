@@ -37,14 +37,10 @@ Yêu cầu tới `privacy@tsumind.com`. Lời đang hiện: xoá khỏi `src/con
 mà người gửi đồng ý cho công khai. Lời gửi qua biểu mẫu cũ: nằm trong bảng `luu_but` của Durable Object, xoá bằng một bước mới ở `LUOC_DO`.
 Phản hồi trong 2 ngày làm việc, xoá trong 20 ngày.
 
-## 4. Tài nguyên không còn dùng
+## 4. Tài nguyên đã gỡ
 
-Widget Turnstile `tsu2015` và secret `TURNSTILE_SECRET` đã xoá ngày 24/12/2026.
-
-Còn bucket R2 `tsu2015-anh`: trống, không Worker nào gắn, không mở công khai, không tốn phí (kiểm 24/12/2026). Agent không được phép xoá bucket; chủ
-dự án xoá ở Cloudflare Dashboard > **Storage & databases** > **R2** > `tsu2015-anh` > **Settings** > **Delete bucket**.
-
-Quay về v1.0.0 thì phải tạo lại cả ba (script triển khai của bản đó tự tạo).
+Ngày 24/12/2026 đã xoá widget Turnstile `tsu2015`, secret `TURNSTILE_SECRET` và bucket R2 `tsu2015-anh` (chủ dự án xoá). Quay về v1.0.0 thì phải tạo lại
+cả ba; script triển khai của bản đó tự tạo.
 
 ## 5. Không có trong repo này
 

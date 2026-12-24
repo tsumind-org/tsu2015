@@ -5,7 +5,7 @@
 
 ## Chờ chủ dự án
 
-1. `[OWNER]` Không gấp: xoá bucket R2 trống `tsu2015-anh` (`docs/HA_TANG.md` mục 4); quyết định có xoá lời gửi qua biểu mẫu cũ không (ADR-0007).
+1. `[OWNER]` Không gấp: quyết định có xoá lời gửi qua biểu mẫu cũ không (ADR-0007).
 
 ## Hàng đợi task (làm từ trên xuống)
 
