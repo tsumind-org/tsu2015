@@ -2,6 +2,10 @@
 
 Theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/), đánh số theo SemVer.
 
+## [Chưa phát hành]
+
+- CI và triển khai chạy Node 26; nâng TypeScript 6, Playwright 1.66 và các công cụ kiểm thử.
+
 ## [1.0.0] - 24/12/2026
 
 Bản đầu tiên, chạy ở <https://2015.tsumind.com>.
