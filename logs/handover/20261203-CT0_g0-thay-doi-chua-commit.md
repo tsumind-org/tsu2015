@@ -59,4 +59,4 @@ Worktree:
 
 ## 7. Kết quả (phiên nhận điền)
 
-- **Đã làm** (24/12/2026): Phiếu đã commit ở PR #1; mọi nhánh đã đẩy; một worktree. Giữ nhánh `origin/luu/20261222-may` vì không do phiên này tạo.
+- **Đã làm** (24/12/2026): Phiếu đã commit ở PR #1; mọi nhánh đã đẩy; một worktree. Nhánh `origin/luu/20261222-may` (đầu nhánh `35ee0ce`) đã xoá theo quyết định của chủ dự án: chỉ chứa bản chưa điền của các phiếu đã có trên `main`.

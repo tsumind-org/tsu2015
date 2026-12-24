@@ -23,7 +23,7 @@
 
 ## Đã hoàn thành (mới nhất trên cùng)
 
-- 24/12/2026 - v2.0.1: kiểm thử ngẫu nhiên (fast-check), sửa đoạn tô sáng chồng nhau ở tìm kiếm; xoá 19 nhánh đã gộp trên GitHub, giữ `luu/20261222-may` (chưa gộp). Câu mô tả trên `tsumind.com`: chờ WEB-0052 (agent-tsu2015)
+- 24/12/2026 - v2.0.1: kiểm thử ngẫu nhiên (fast-check), sửa đoạn tô sáng chồng nhau ở tìm kiếm; xoá 19 nhánh đã gộp trên GitHub, xoá `luu/20261222-may` (đầu nhánh `35ee0ce`, chỉ có bản phiếu chưa điền). Câu mô tả trên `tsumind.com`: đã đổi (WEB-0052) (agent-tsu2015)
 - 24/12/2026 - v2.0.0: thiết kế lại toàn bộ giao diện, bỏ chữ viết thêm. Chủ dự án chọn "hiện đại toàn bộ" và uỷ quyền chọn phương án (agent-tsu2015)
 - 24/12/2026 - Nộp hồ sơ OpenSSF Best Practices, đạt passing (agent-tsu2015)
 - 24/12/2026 - Xoá lời gửi qua biểu mẫu lưu bút cũ khỏi CSDL (agent-tsu2015)
