@@ -28,7 +28,7 @@
     "nguon": [
       {
         "ten": "Công ty Cổ phần Phát triển Du lịch An Giang (Andesco)",
-        "ghiChu": "Bản 2015 ghi doanh nghiệp này là nguồn thông tin du lịch. Website trưng bày phi thương mại, không liên kết hay đại diện cho doanh nghiệp."
+        "ghiChu": "Website trưng bày phi thương mại, không liên kết hay đại diện cho doanh nghiệp."
       }
     ],
     "banner": [
@@ -109,8 +109,7 @@
     "nguon": [
       {
         "ten": "Báo An Giang Online",
-        "url": "https://baoangiang.com.vn",
-        "ghiChu": "Chân trang bản 2015 ghi địa chỉ trang báo này; liên kết trang chủ, không phải trang bài."
+        "url": "https://baoangiang.com.vn"
       }
     ],
     "banner": [

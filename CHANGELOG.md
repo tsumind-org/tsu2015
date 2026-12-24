@@ -2,6 +2,12 @@
 
 Theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/), đánh số theo SemVer.
 
+## Chưa phát hành
+
+### Đổi
+
+- Bỏ khỏi các trang phần giải thích lý do thay, gỡ nội dung so với bản 2015. Tên tác giả, nguồn và giấy phép vẫn giữ.
+
 ## [1.1.0] - 24/12/2026
 
 ### Đổi

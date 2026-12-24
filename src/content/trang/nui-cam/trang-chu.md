@@ -8,9 +8,7 @@ tepGoc: TrangChu.html
 moTa: Trang chủ website đồ án 2015 về Khu du lịch Cáp treo Núi Cấm (An Giang) - lời chào và những vần thơ về vùng Bảy Núi.
 chuChay: Xác định du lịch là một trong những ngành kinh tế mũi nhọn, trong những năm qua, được sự hỗ trợ của tỉnh, đã tạo mọi điều kiện cho du lịch của huyện Tịnh Biên ngày càng phát triển, nhất là tiềm năng của khu du lịch Núi Cấm.
 anh: [nui-cam-nd1, nui-cam-nd2, nui-cam-nd3, nui-cam-nd4, nui-cam-nd5]
-nguon:
-  - ten: Thơ về vùng Bảy Núi (bản 2015 chép nguyên bài)
-    ghiChu: Mỗi bài chỉ giữ tối đa 2 câu trích dẫn kèm tên tác giả khi biết; phần còn lại lược bỏ để tôn trọng quyền tác giả.
+nguon: []
 ---
 
 ## Chào mừng bạn đã ghé thăm trang Web của chúng tôi

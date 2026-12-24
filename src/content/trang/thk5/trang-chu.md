@@ -14,9 +14,7 @@ nguon:
     tacGia: Các tác giả Wikipedia
     giayPhep: CC BY-SA 3.0
     giayPhepUrl: https://creativecommons.org/licenses/by-sa/3.0/
-    ghiChu: Đoạn giới thiệu ở cột trái lấy từ câu mở đầu bài Wikipedia (bỏ chú thích [1]).
-  - ten: Thơ về núi Cấm (bản 2015 chép nguyên bài)
-    ghiChu: Mỗi bài chỉ giữ tối đa 2 câu trích, kèm tên tác giả khi biết.
+    ghiChu: Đoạn giới thiệu ở cột trái, chia sẻ lại theo CC BY-SA 3.0.
 ---
 
 > _Ngồi trên cao, nghĩ mông lung_

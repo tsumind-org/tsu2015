@@ -50,7 +50,7 @@ const nguonKhongTrung = nguon.filter((n, i) => nguon.findIndex((m) => m.ten === 
   {
     anh.length > 0 && (
       <section class="chan-trang__anh" aria-label="Ghi công ảnh">
-        <p>Ảnh trên trang này (thay ảnh 2015 không rõ quyền):</p>
+        <p>Ảnh (Wikimedia Commons, đã thu nhỏ và đổi định dạng):</p>
         <ul class="ghi-chu">
           {anh.map((a) => (
             <li>
@@ -59,7 +59,7 @@ const nguonKhongTrung = nguon.filter((n, i) => nguon.findIndex((m) => m.ten === 
                 <a href={a.data.nguon.giayPhepUrl} rel="noopener noreferrer license external">{a.data.nguon.giayPhep}</a>
               ) : (
                 a.data.nguon.giayPhep
-              )}, qua Wikimedia Commons (đã thu nhỏ, đổi định dạng)
+              )}
             </li>
           ))}
         </ul>

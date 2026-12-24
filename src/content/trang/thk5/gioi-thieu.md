@@ -10,7 +10,7 @@ cotTrai: 'Núi Cấm: Là ngọn núi cao nhất trong dãy núi Thất Sơn hù
 anh: [thk5-nuicamvedem, thk5-tuongdilac]
 nguon:
   - ten: Công ty Cổ phần Phát triển Du lịch An Giang (Andesco)
-    ghiChu: Cùng nội dung trang Giới thiệu của site Núi Cấm. Giữ dữ kiện, phần mô tả dài chỉ giữ câu mở đầu.
+    ghiChu: Website trưng bày phi thương mại, không liên kết hay đại diện cho doanh nghiệp.
 ---
 
 # KHU DU LỊCH NÚI CẤM

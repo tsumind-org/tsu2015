@@ -438,9 +438,8 @@
     "tepGoc": "image/DC.png",
     "rong": 16,
     "cao": 16,
-    "quyetDinh": "thay",
-    "lyDo": "Biểu tượng 16px lấy từ web, đi kèm khối liên hệ có thông tin cá nhân (đã gỡ) - P2 dùng biểu tượng SVG tự vẽ nếu cần.",
-    "thayTuLam": "icon-svg-p2"
+    "quyetDinh": "go",
+    "lyDo": "Biểu tượng 16px lấy từ web, đi kèm khối liên hệ có thông tin cá nhân (đã gỡ)."
   },
   {
     "id": "nui-cam-dt",
@@ -448,9 +447,8 @@
     "tepGoc": "image/DT.png",
     "rong": 16,
     "cao": 16,
-    "quyetDinh": "thay",
-    "lyDo": "Biểu tượng 16px lấy từ web, đi kèm khối liên hệ có thông tin cá nhân (đã gỡ) - P2 dùng biểu tượng SVG tự vẽ nếu cần.",
-    "thayTuLam": "icon-svg-p2"
+    "quyetDinh": "go",
+    "lyDo": "Biểu tượng 16px lấy từ web, đi kèm khối liên hệ có thông tin cá nhân (đã gỡ)."
   },
   {
     "id": "nui-cam-duonglennui",
@@ -467,9 +465,8 @@
     "tepGoc": "image/Email.png",
     "rong": 16,
     "cao": 16,
-    "quyetDinh": "thay",
-    "lyDo": "Biểu tượng 16px lấy từ web, đi kèm khối liên hệ có thông tin cá nhân (đã gỡ) - P2 dùng biểu tượng SVG tự vẽ nếu cần.",
-    "thayTuLam": "icon-svg-p2"
+    "quyetDinh": "go",
+    "lyDo": "Biểu tượng 16px lấy từ web, đi kèm khối liên hệ có thông tin cá nhân (đã gỡ)."
   },
   {
     "id": "nui-cam-gioithieu1",

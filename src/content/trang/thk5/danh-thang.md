@@ -14,7 +14,7 @@ nguon:
     tacGia: Các tác giả Wikipedia
     giayPhep: CC BY-SA 3.0
     giayPhepUrl: https://creativecommons.org/licenses/by-sa/3.0/
-    ghiChu: Nội dung trang lấy từ bài Wikipedia (phiên bản 2015), chia sẻ lại theo CC BY-SA 3.0.
+    ghiChu: Chia sẻ lại theo CC BY-SA 3.0.
 ---
 
 [Tìm hiểu Nguồn gốc](/thk5/vi-tri-ten-nui/) &nbsp; [Tìm hiểu Danh thắng](/thk5/danh-thang/)

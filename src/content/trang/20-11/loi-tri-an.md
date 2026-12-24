@@ -10,7 +10,7 @@ chuChay: Kỷ niệm hiến chương ngày Nhà giáo Việt Nam 20/11
 anh: [20-11-015, 20-11-tri-an-thay, 20-11-anh-tri-an-4, 20-11-anh, 20-11-anh-tri-an, 20-11-on-thay-khac-ghi]
 nguon:
   - ten: Bài văn tri ân thầy cô sưu tầm năm 2015
-    ghiChu: Chưa xác định được tác giả. Bản 2015 chép toàn văn (lặp một đoạn); nay chỉ giữ 2 câu trích và ca dao (thuộc phạm vi công cộng).
+    ghiChu: Chưa rõ tác giả.
 ---
 
 # LỜI TRI ÂN

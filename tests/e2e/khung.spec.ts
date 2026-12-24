@@ -2,6 +2,9 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 import { TAT_CA } from './tuyen';
 
+/** Lý do thay, gỡ nội dung chỉ ghi ở `docs/CONTENT_MAP.md`. */
+const GHI_CHU_NOI_BO = /không rõ quyền|lược bỏ|PLAN Q\d|ADR-\d|bản 2015 (?:chép|có|ghi|tự phát)|đã thay bằng|nay chỉ giữ/i;
+
 for (const duongDan of TAT_CA) {
   test(`${duongDan}: 1 h1, không mã nội tuyến, không cuộn ngang, ảnh có cỡ, không lỗi CSP, axe 0 lỗi`, async ({ page }) => {
     const loi: string[] = [];
@@ -16,6 +19,7 @@ for (const duongDan of TAT_CA) {
     await expect(page.locator('html')).toHaveAttribute('lang', 'vi');
     await expect(page.locator('main#noi-dung')).toHaveCount(1);
     expect(await page.locator('script:not([src]):not([type="application/ld+json"])').count()).toBe(0);
+    expect.soft(await page.locator('body').innerText(), 'ghi chú xử lý nội bộ không được hiện cho người đọc').not.toMatch(GHI_CHU_NOI_BO);
     const tran = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     expect.soft(tran, 'trang không được cuộn ngang').toBeLessThanOrEqual(0);
     const thieu = await page.$$eval('img', (ds) =>

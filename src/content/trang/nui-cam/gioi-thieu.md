@@ -10,7 +10,7 @@ capNhatGoc: 13:14 09/11/2015
 anh: [nui-cam-gioithieu1, nui-cam-gioithieu2]
 nguon:
   - ten: Công ty Cổ phần Phát triển Du lịch An Giang (Andesco)
-    ghiChu: Nguồn thông tin bản 2015 ghi ở chân trang. Các dữ kiện (vị trí, số liệu công trình, tên điểm tham quan) giữ nguyên; phần mô tả dài chỉ giữ câu mở đầu.
+    ghiChu: Website trưng bày phi thương mại, không liên kết hay đại diện cho doanh nghiệp.
 ---
 
 # KHU DU LỊCH NÚI CẤM

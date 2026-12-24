@@ -10,17 +10,14 @@ interface Props {
   alt: string;
   /** Chọn biến thể hình cho minh hoạ 20/11. */
   bien?: number;
-  /** id ảnh gốc (chọn biểu tượng icon-svg). */
-  id?: string;
 }
-const { kieu, rong, cao, alt, bien = 0, id = '' } = Astro.props;
+const { kieu, rong, cao, alt, bien = 0 } = Astro.props;
 const nhan = alt ? ({ role: 'img', 'aria-label': alt } as const) : ({ 'aria-hidden': 'true' } as const);
 // Hình vẽ trong ô vuông 100x100, đặt giữa khung rong x cao.
 const canh = Math.min(rong, cao) * 0.86;
 const x = (rong - canh) / 2;
 const y = (cao - canh) / 2;
 const hinh = kieu === 'minh-hoa-svg-20-11-p2' ? ['sach', 'hoa', 'but', 'tim'][bien % 4] : kieu;
-const icon = id.endsWith('-dt') ? 'dt' : id.endsWith('-email') ? 'email' : 'dc';
 ---
 
 <svg
@@ -115,21 +112,6 @@ const icon = id.endsWith('-dt') ? 'dt' : id.endsWith('-email') ? 'email' : 'dc';
         </g>
       )
     }
-    {
-      kieu === 'icon-svg-p2' && icon === 'dc' && (
-        <path class="mh-icon" d="M50 6 C32 6 20 20 20 36 C20 60 50 94 50 94 C50 94 80 60 80 36 C80 20 68 6 50 6 Z M50 48 A12 12 0 1 1 50 24 A12 12 0 1 1 50 48 Z" />
-      )
-    }
-    {
-      kieu === 'icon-svg-p2' && icon === 'dt' && (
-        <path class="mh-icon" d="M28 6 H72 A8 8 0 0 1 80 14 V86 A8 8 0 0 1 72 94 H28 A8 8 0 0 1 20 86 V14 A8 8 0 0 1 28 6 Z M30 16 V76 H70 V16 Z" />
-      )
-    }
-    {
-      kieu === 'icon-svg-p2' && icon === 'email' && (
-        <path class="mh-icon" d="M6 20 H94 V80 H6 Z M12 26 L50 54 L88 26 V74 H12 Z" />
-      )
-    }
   </svg>
   {
     kieu === 'not-nhac-css-p4' && (
@@ -211,11 +193,6 @@ const icon = id.endsWith('-dt') ? 'dt' : id.endsWith('-email') ? 'email' : 'dc';
     fill: var(--nh-tieu-de);
     stroke: var(--nh-muc);
     stroke-width: 1.5;
-  }
-
-  .mh-icon {
-    fill: var(--mau-chu);
-    fill-rule: evenodd;
   }
 
   @media (prefers-reduced-motion: no-preference) {
