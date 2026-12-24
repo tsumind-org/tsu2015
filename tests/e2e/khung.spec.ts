@@ -64,20 +64,20 @@ test('menu chính: nằm ngang ở màn rộng, mở bằng nút ở màn hẹp'
 
 test('chế độ Sáng, Tối, Hệ thống: đổi ngay, giữ sau khi tải lại, chữ vẫn đủ tương phản', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' });
-  const nen = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+  const than = page.locator('body');
   await page.goto('/');
-  const sang = await nen();
+  const sang = await than.evaluate((e) => getComputedStyle(e).backgroundColor);
   await page.getByText('Tối', { exact: true }).click();
-  const toi = await nen();
-  expect(toi).not.toBe(sang);
+  await expect(than).not.toHaveCSS('background-color', sang);
+  const toi = await than.evaluate((e) => getComputedStyle(e).backgroundColor);
   for (const duongDan of ['/', '/20-11/dang-ky/', '/effects/', '/ve-do-an/', '/search/?q=nui+cam']) {
     await page.goto(duongDan);
-    expect(await nen()).toBe(toi);
+    await expect(than).toHaveCSS('background-color', toi);
     const kq = await new AxeBuilder({ page }).setLegacyMode(true).withTags(['wcag2a', 'wcag2aa']).analyze();
     expect.soft(kq.violations.map((v) => `${duongDan} ${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`)).toEqual([]);
   }
   await page.getByText('Hệ thống', { exact: true }).click();
-  expect(await nen()).toBe(sang);
+  await expect(than).toHaveCSS('background-color', sang);
 });
 
 test('biểu mẫu trưng bày: không có <form>, mọi ô bị vô hiệu', async ({ page }) => {
