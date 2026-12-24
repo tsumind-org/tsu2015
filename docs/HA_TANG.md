@@ -47,3 +47,5 @@ cả ba; script triển khai của bản đó tự tạo.
 - **Staging**: thay bằng `npm run preview` với Durable Object cục bộ.
 - **WAF, DNS, chuyển hướng cấp zone**: thuộc repo hạ tầng của `tsumind.com`.
 - **CodeQL, secret scanning**: cấu hình ở GitHub, đã bật.
+- **Bảo vệ `main`**: ruleset `main-protection` ở GitHub, bật 24/12/2026. Bắt buộc PR, 5 job kiểm của `ci.yml` xanh, nhánh cập nhật với `main`, thảo luận đã giải
+  quyết; 0 người duyệt, 0 bypass, cấm xoá và đẩy ép. Đổi tên job trong `ci.yml` thì phải sửa ruleset cùng lúc, nếu không mọi PR bị kẹt.

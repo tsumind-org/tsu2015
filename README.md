@@ -36,7 +36,8 @@ npm run kiem-html && npm run test:e2e
 | Sổ lưu bút | `src/content/luu-but.json` |
 | Trang cổng, giới thiệu, chính sách, điều khoản | `src/pages/` |
 
-Đẩy thay đổi lên `main` (hoặc sửa thẳng trên GitHub). CI kiểm xong thì tự triển khai; có lỗi thì website giữ nguyên bản cũ.
+Mở PR vào `main` (sửa trên GitHub thì chọn **Propose changes**). CI xanh mới gộp được, không cần người duyệt. Gộp xong thì tự triển khai; có lỗi thì website
+giữ nguyên bản cũ.
 
 Một lời lưu bút:
 
