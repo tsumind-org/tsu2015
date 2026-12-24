@@ -2,7 +2,7 @@
 
 Theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/), đánh số theo SemVer.
 
-## Chưa phát hành
+## [1.1.1] - 24/12/2026
 
 ### Đổi
 
