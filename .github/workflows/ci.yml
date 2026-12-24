@@ -149,3 +149,14 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      # Chỉ chạy khi chủ dự án đã tạo hai ứng dụng Access và đặt biến (docs/HA_TANG.md mục 3).
+      - run: npm run trien-khai -- --quan-tri
+        if: vars.QUAN_TRI_MIEN != ''
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          EMAIL_QUAN_TRI: ${{ secrets.EMAIL_QUAN_TRI }}
+          QUAN_TRI_MIEN: ${{ vars.QUAN_TRI_MIEN }}
+          ACCESS_NHOM: ${{ vars.ACCESS_NHOM }}
+          ACCESS_AUD: ${{ vars.ACCESS_AUD }}
+          ACCESS_AUD_NHAY: ${{ vars.ACCESS_AUD_NHAY }}

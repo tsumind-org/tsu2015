@@ -21,6 +21,7 @@ PLAN đặt trang quản trị ở `/quan-tri` trong Worker công khai. `CONTROL
   mã quản trị lọt vào `dist/`.
 - Worker chưa có tên miền. `CONTROL_PLANE.md` chỉ cho mở vùng điều hành ngoài `console.tsumind.com` khi chủ dự án ghi
   sản phẩm vào mục 4 của ADR-0037. **Đây là quyết định của chủ dự án.** Chưa có thì Worker không được triển khai.
+  Chủ dự án chọn trang quản trị riêng ngày 24/12/2026 (`WEB-0048`); ngoại lệ là mục 7 của ADR-0037, chờ gộp.
 - Theo phương án L3-A/L6-A: Access là lớp đăng nhập duy nhất, Worker kiểm lại JWT ở mọi yêu cầu kể cả tệp tĩnh, đường xoá
   (`/api/sensitive/`) đòi ứng dụng Access thứ hai với phiên 15 phút.
 - Danh sách email là bí mật của Worker, không có bảng tài khoản: chỉ có một vai trò. Thêm vai trò thì phải thêm bảng.

@@ -3,7 +3,7 @@
  *
  *   npm run trien-khai -- --thu          # chỉ đóng gói thử, không cần đăng nhập, không gửi gì đi
  *   npm run trien-khai                   # Worker công khai
- *   npm run trien-khai -- --quan-tri     # Worker quản trị (sau khi Access đã phủ tên miền, docs/HA_TANG.md)
+ *   npm run trien-khai -- --quan-tri     # Worker quản trị (tạo hai ứng dụng Access trước, docs/HA_TANG.md mục 3)
  *
  * Quyền lấy từ biến CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID (docs/HA_TANG.md mục 1). Script không in giá trị bí mật nào.
  */
@@ -82,6 +82,26 @@ async function nghiemThu() {
   dung(`nghiệm thu chưa đạt sau 1 phút: ${loi.join('; ')}`);
 }
 
+/**
+ * Khách không có thẻ phải bị Access chặn ngay ở biên, đường xoá phải do ứng dụng thứ hai chặn. Tên miền chỉ có sau khi triển
+ * khai nên kiểm ở đây; trong lúc chờ, Worker vẫn tự từ chối mọi yêu cầu thiếu JWT.
+ */
+async function nghiemThuQuanTri({ QUAN_TRI_MIEN, ACCESS_NHOM, ACCESS_AUD, ACCESS_AUD_NHAY }) {
+  const loi = [];
+  for (let lan = 1; lan <= 15; lan++) {
+    loi.length = 0;
+    for (const [duong, aud] of [['/', ACCESS_AUD], ['/api/me', ACCESS_AUD], ['/api/sensitive/session', ACCESS_AUD_NHAY]]) {
+      const tl = await fetch(`https://${QUAN_TRI_MIEN}${duong}`, { redirect: 'manual', signal: AbortSignal.timeout(10_000) }).catch(() => undefined);
+      const toi = tl?.headers.get('location') ?? '';
+      if (!toi.startsWith(`https://${ACCESS_NHOM}/`)) loi.push(`${duong} chưa bị Access chặn (${tl?.status ?? 'không kết nối được'})`);
+      else if (!toi.includes(aud)) loi.push(`${duong} không do đúng ứng dụng Access chặn`);
+    }
+    if (loi.length === 0) return console.log('trien-khai: trang quản trị nằm sau đúng hai ứng dụng Access');
+    await new Promise((r) => setTimeout(r, 6000));
+  }
+  dung(`trang quản trị chưa đạt: ${loi.join('; ')}`);
+}
+
 const nguon = QUAN_TRI ? 'wrangler.quan-tri.jsonc' : 'wrangler.jsonc';
 if (THU) {
   wranglerHien(['deploy', '--config', nguon, '--dry-run', '--outdir', '.wrangler/thu']);
@@ -100,8 +120,11 @@ if (QUAN_TRI) {
   if (!QUAN_TRI_MIEN || !ACCESS_NHOM || !ACCESS_AUD || !ACCESS_AUD_NHAY) {
     dung('cần đặt QUAN_TRI_MIEN, ACCESS_NHOM, ACCESS_AUD, ACCESS_AUD_NHAY (docs/HA_TANG.md mục 3)');
   }
-  const tl = await fetch(`https://${QUAN_TRI_MIEN}/api/me`, { redirect: 'manual' }).catch(() => undefined);
-  if (!tl?.headers.get('location')?.startsWith(`https://${ACCESS_NHOM}/`)) dung(`${QUAN_TRI_MIEN} chưa nằm sau Cloudflare Access`);
+  if (!/^[a-z0-9-]+\.tsumind\.com$/.test(QUAN_TRI_MIEN) || QUAN_TRI_MIEN === MIEN) dung('QUAN_TRI_MIEN phải là tên miền con riêng của tsumind.com');
+  if (ACCESS_AUD === ACCESS_AUD_NHAY) dung('ACCESS_AUD và ACCESS_AUD_NHAY phải là hai ứng dụng Access khác nhau');
+  if (!/^[a-z0-9-]+\.cloudflareaccess\.com$/.test(ACCESS_NHOM)) dung('ACCESS_NHOM phải có dạng ten.cloudflareaccess.com');
+  const jwks = await fetch(`https://${ACCESS_NHOM}/cdn-cgi/access/certs`, { signal: AbortSignal.timeout(10_000) }).catch(() => undefined);
+  if (!jwks?.ok) dung('ACCESS_NHOM sai: không tải được khoá công khai của nhóm Access');
   cauHinh.vars = { ACCESS_NHOM, ACCESS_AUD, ACCESS_AUD_NHAY };
   cauHinh.routes = [{ pattern: QUAN_TRI_MIEN, custom_domain: true }];
 } else {
@@ -118,7 +141,12 @@ wranglerHien(['deploy', '--config', tep]);
 
 const biMat = tenBiMat(tep);
 if (QUAN_TRI) {
-  if (!biMat.has('EMAIL_QUAN_TRI')) console.log(`CÒN THIẾU: npx wrangler secret put EMAIL_QUAN_TRI --config ${tep} (chưa có thì trang trả 503)`);
+  const email = process.env.EMAIL_QUAN_TRI?.trim();
+  if (email) {
+    wrangler(['secret', 'put', 'EMAIL_QUAN_TRI', '--config', tep], { input: email });
+    console.log('trien-khai: đã đặt danh sách email quản trị');
+  } else if (!biMat.has('EMAIL_QUAN_TRI')) console.log(`CÒN THIẾU: npx wrangler secret put EMAIL_QUAN_TRI --config ${tep} (chưa có thì trang trả 503)`);
+  await nghiemThuQuanTri(process.env);
 } else {
   if (!biMat.has('BI_MAT_BAM')) {
     wrangler(['secret', 'put', 'BI_MAT_BAM', '--config', tep], { input: randomBytes(32).toString('base64url') });

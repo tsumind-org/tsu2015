@@ -37,15 +37,23 @@ quyền Turnstile thì sổ lưu bút chỉ đọc; phần còn lại của webs
 
 ## 3. Trang quản trị
 
-Chỉ làm sau khi chủ dự án duyệt tên miền (ADR-0004 mục 2). Thứ tự quan trọng: Access trước, Worker sau.
+Tên miền `quantri-2015.tsumind.com` (ngoại lệ ở ADR-0037 mục 7 của bộ quy ước, chờ gộp). Access tạo trước, Worker triển khai sau. Chủ dự án
+làm một lần:
 
-1. Zero Trust > Access > Applications, tạo ứng dụng self-hosted thứ nhất phủ cả tên miền, phiên tối đa 24 giờ.
-2. Tạo ứng dụng thứ hai phủ đường `api/sensitive`, phiên 15 phút.
-3. Cả hai: policy Allow theo đúng email chủ dự án; tắt One-time PIN; chỉ dùng nhà cung cấp đăng nhập có xác minh hai bước; bật MFA độc
-   lập của Access.
-4. Đặt biến `QUAN_TRI_MIEN`, `ACCESS_NHOM`, `ACCESS_AUD` (ứng dụng thứ nhất), `ACCESS_AUD_NHAY` (ứng dụng thứ hai), rồi chạy
-   `npm run trien-khai -- --quan-tri`. Script dừng nếu tên miền chưa nằm sau Access.
-5. `npx wrangler secret put EMAIL_QUAN_TRI --config wrangler.trien-khai-quan-tri.json`.
+1. Cloudflare Dashboard > **Zero Trust**. Nhóm đã có (đang che `console.tsumind.com`) thì dùng lại, không tạo mới. Tên nhóm có dạng `<nhóm>.cloudflareaccess.com`.
+2. Thêm nhà cung cấp đăng nhập Google hoặc GitHub; tài khoản đó phải đang bật xác minh hai bước. Bật MFA độc lập của Access nếu tài khoản có.
+3. **Access controls** > **Applications**, tạo ứng dụng self-hosted `tsu2015-quan-tri`: tên miền `quantri-2015.tsumind.com`, đường dẫn để
+   trống, phiên 24 giờ.
+4. Tạo ứng dụng thứ hai `tsu2015-quan-tri-nhay`: cùng tên miền, đường dẫn `api/sensitive`, phiên 15 phút.
+5. Cả hai ứng dụng: policy **Allow**, **Include** > **Emails** > đúng email quản trị. Chỉ bật nhà cung cấp ở bước 2, **tắt One-time PIN**.
+6. Repo GitHub > **Settings** > **Environments** > **production**:
+   - secret `EMAIL_QUAN_TRI`: đúng email ở bước 5, nhiều email thì cách nhau bằng dấu phẩy.
+   - biến `ACCESS_NHOM` (tên nhóm đầy đủ), `ACCESS_AUD` (Application Audience Tag của ứng dụng thứ nhất), `ACCESS_AUD_NHAY` (của ứng dụng
+     thứ hai).
+   - biến `QUAN_TRI_MIEN` = `quantri-2015.tsumind.com`. Đặt biến này **sau cùng**: có nó thì CI bắt đầu triển khai trang quản trị.
+
+Lần `main` xanh kế tiếp, CI triển khai Worker rồi kiểm khách không có thẻ bị đúng hai ứng dụng Access chặn. Thiếu cấu hình thì Worker trả
+503. AUD và tên nhóm không phải bí mật (Access tự đưa vào địa chỉ đăng nhập); email thì là bí mật.
 
 **Cửa khẩn cấp** khi Access hỏng: khoá sổ lưu bút bằng cách xoá secret `TURNSTILE_SECRET` của Worker `tsu2015` ở Cloudflare Dashboard (sổ thành
 chỉ đọc), rồi sửa Access. Trong mã không có tài khoản cửa sau.
@@ -65,4 +73,14 @@ trong 2 ngày làm việc, xoá trong 20 ngày. Lời đã xoá rời khỏi b�
 
 - **Staging**: chỉ dùng khi có Access che; hiện thay bằng `npm run preview` với R2, Durable Object cục bộ.
 - **WAF, DNS, chuyển hướng cấp zone**: thuộc repo hạ tầng của `tsumind.com`.
-- **CodeQL, secret scanning, ruleset**: cấu hình ở GitHub, bật khi repo thành Public (ADR-0005).
+- **CodeQL, secret scanning**: cấu hình ở GitHub, đã bật.
+
+## 7. Bảo vệ nhánh `main` và tag (chủ dự án làm một lần)
+
+Repo > **Settings** > **Rules** > **Rulesets** > **New ruleset**.
+
+1. **New branch ruleset**, tên `main-bao-ve`, trạng thái **Active**, đích **Default branch**. Bật:
+   - **Restrict deletions** và **Block force pushes**.
+   - **Require a pull request before merging**, số lượt duyệt **0** (dự án một người, đòi duyệt thì không ai gộp được).
+   - **Require status checks to pass**, thêm năm mục: `Quy ước, bí mật, quét mã`, `Kiểu, đơn vị, dựng, HTML`, `E2E chromium`, `E2E firefox`, `E2E webkit`.
+2. **New tag ruleset**, tên `release-tags`, trạng thái **Active**, đích `v*`. Bật **Restrict updates**, **Restrict deletions**, **Block force pushes**.
