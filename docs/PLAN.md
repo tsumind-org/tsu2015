@@ -254,7 +254,7 @@ Theo `.standards/docs/CERTIFICATION.md` mục 3. Sản phẩm chỉ là website.
 
 | Mã | Huy hiệu | Trạng thái | Hồ sơ | Hạn | Người làm |
 | --- | --- | --- | --- | --- | --- |
-| C1 | OpenSSF Best Practices | đang soạn: hồ sơ xong 24/12/2026, chờ nộp | `docs/certification/openssf-best-practices.md` | 31/01/2027 | agent |
+| C1 | OpenSSF Best Practices | đạt passing (18666) | `docs/certification/openssf-best-practices.md` | 31/01/2027 | agent |
 | C2 | OpenSSF Scorecard | đang chạy, 6.5/10 ngày 24/12/2026; lý do ở `docs/THREAT_MODEL.md` | `.github/workflows/scorecard.yml` | 31/01/2027 | agent |
 | C3 | Chữ ký và chứng thực bản phát hành | không áp dụng: không phát hành tệp cài | - | - | - |
 | C9 | Search Console + Bing (Domain `tsumind.com`) | website đạt mục 2.2 | `public/robots.txt` | khi website lên | phiên điều phối |

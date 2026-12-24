@@ -13,8 +13,7 @@
 - [x] Đơn giản hoá: nội dung trong mã nguồn, gỡ trang quản trị và biểu mẫu lưu bút (v1.1.0, ADR-0007)
 - [x] Gom các PR Dependabot #12 đến #15 vào một PR, gồm TypeScript 6
 - [x] CI và triển khai chạy Node 26.15.0
-- [x] Huy hiệu C2 (OpenSSF Scorecard); hồ sơ C1 đã soạn
-- [ ] Nộp hồ sơ C1 lên bestpractices.dev (`docs/certification/`): cần phiên trình duyệt đã đăng nhập
+- [x] Huy hiệu C2 (OpenSSF Scorecard) và C1 (OpenSSF Best Practices, passing, hồ sơ 18666)
 
 ## Đang thực hiện
 
@@ -23,6 +22,7 @@
 
 ## Đã hoàn thành (mới nhất trên cùng)
 
+- 24/12/2026 - Nộp hồ sơ OpenSSF Best Practices, đạt passing (agent-tsu2015)
 - 24/12/2026 - Xoá lời gửi qua biểu mẫu lưu bút cũ khỏi CSDL (agent-tsu2015)
 - 24/12/2026 - Bật ruleset `main-protection` (chủ dự án chạy lệnh): PR + CI xanh, 0 người duyệt. Đề xuất cho bộ quy ước: `XD-0092` (agent-tsu2015)
 - 24/12/2026 - v1.1.1: bỏ khỏi website các ghi chú giải thích việc thay, gỡ nội dung; lý do chỉ còn ở `docs/CONTENT_MAP.md`. Ghi công ảnh CC giữ nguyên (agent-tsu2015)

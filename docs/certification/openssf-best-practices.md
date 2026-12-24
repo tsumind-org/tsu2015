@@ -3,7 +3,7 @@
 Hồ sơ tự chứng nhận mức *passing* trên [bestpractices.dev](https://www.bestpractices.dev/), theo `.standards/docs/CERTIFICATION.md`. Dữ liệu để điền:
 [`openssf-best-practices.json`](openssf-best-practices.json).
 
-- **Trạng thái**: đã soạn 24/12/2026, chưa nộp. Việc nộp cần phiên trình duyệt đã đăng nhập.
+- **Trạng thái**: đạt *passing* ngày 24/12/2026, hồ sơ [18666](https://www.bestpractices.dev/projects/18666). Câu trả lời nào không còn đúng thì sửa cả ở đây và trên trang.
 
 | Tiêu chí | Trả lời | Bằng chứng |
 | --- | --- | --- |
