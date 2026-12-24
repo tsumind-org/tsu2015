@@ -1,6 +1,7 @@
 # Tsu 2015
 
 [![CI](https://github.com/tsumind-org/tsu2015/actions/workflows/ci.yml/badge.svg)](https://github.com/tsumind-org/tsu2015/actions/workflows/ci.yml)
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18666/badge)](https://www.bestpractices.dev/projects/18666)
 [![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/tsumind-org/tsu2015/badge)](https://scorecard.dev/viewer/?uri=github.com/tsumind-org/tsu2015)
 
 Bảo tàng số các website đồ án thời sinh viên năm 2015 của **TsuMIND**: *Khu du lịch Cáp treo Núi Cấm*,
