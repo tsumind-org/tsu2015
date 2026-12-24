@@ -1,4 +1,4 @@
-/** Danh sách route P2: 13 trang gốc + cổng + Về đồ án. */
+/** Danh sách route P2: 13 trang gốc + trang chung. */
 export const TRANG_GOC = [
   '/nui-cam/',
   '/nui-cam/gioi-thieu/',

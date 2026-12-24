@@ -1,15 +1,19 @@
 ---
 /** Trang service worker trả về khi mất mạng và trang cần xem chưa được lưu. */
-import LayoutCong from '../layouts/LayoutCong.astro';
+import Goc from '../layouts/Goc.astro';
 ---
 
-<LayoutCong title="Mất kết nối" description="Máy của bạn đang không có mạng." tieuDe="Mất kết nối" khongChiMuc>
-  <h1>Máy của bạn đang không có mạng</h1>
-  <p>Trang này chưa được lưu trên máy. Các trang bạn đã xem vẫn mở được:</p>
-  <ul>
-    <li><a href="/">Trang cổng Tsu 2015</a></li>
-    <li><a href="/nui-cam/">Núi Cấm</a></li>
-    <li><a href="/20-11/">Kỷ niệm 20/11</a></li>
-    <li><a href="/thk5/">Núi Cấm THK5</a></li>
-  </ul>
-</LayoutCong>
+<Goc title="Mất kết nối" description="Máy của bạn đang không có mạng." khongChiMuc>
+  <div class="khung cuoi-muc">
+    <header class="dau-muc">
+      <h1>Máy của bạn đang không có mạng</h1>
+      <p>Trang này chưa được lưu trên máy. Các trang sau vẫn mở được:</p>
+    </header>
+    <ul class="van-ban">
+      <li><a href="/">Trang cổng Tsu 2015</a></li>
+      <li><a href="/nui-cam/">Núi Cấm</a></li>
+      <li><a href="/20-11/">Kỷ niệm 20/11</a></li>
+      <li><a href="/thk5/">Núi Cấm THK5</a></li>
+    </ul>
+  </div>
+</Goc>

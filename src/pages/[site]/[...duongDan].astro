@@ -1,12 +1,10 @@
 ---
-/** Route 13 trang gốc: `/<site>/` và `/<site>/<duongDan>/`, layout theo site. */
+/** Route 13 trang gốc: `/<site>/` và `/<site>/<duongDan>/`. */
 import type { GetStaticPaths } from 'astro';
 import { getCollection, render } from 'astro:content';
-import LayoutNuiCam from '../../layouts/LayoutNuiCam.astro';
-import Layout2011 from '../../layouts/Layout2011.astro';
-import LayoutThk5 from '../../layouts/LayoutThk5.astro';
-import { anhKhung, anhMoTrongThan, gopAnhGhiCong, laySite, menuSite, trangCuaSite, type Trang } from '../../lib/du-lieu';
-import { anhTrongThan, coTieuDeCap1, duongDanTrang } from '../../lib/duong-dan';
+import KhungDoAn from '../../layouts/KhungDoAn.astro';
+import { laySite, trangCuaSite, type Trang } from '../../lib/du-lieu';
+import { coTieuDeCap1 } from '../../lib/duong-dan';
 
 export const getStaticPaths = (async () => {
   const tatCa = await getCollection('trang');
@@ -21,27 +19,8 @@ interface Props {
 }
 const { trang } = Astro.props;
 const site = await laySite(trang.data.site);
-const menu = await menuSite(site);
-const than = trang.body ?? '';
-const anh = await anhKhung(trang.data.anh, anhTrongThan(than));
-const banner = await anhKhung(site.data.banner);
-const anhThan = await anhMoTrongThan(trang);
-const ghiCong = gopAnhGhiCong(anhThan, anh, banner);
-const trangChu = (await trangCuaSite(site.id))[0];
-const chuChay = trang.data.chuChay ?? (site.id === 'nui-cam' ? trangChu?.data.chuChay : undefined);
+const cacTrang = await trangCuaSite(trang.data.site);
 const { Content } = await render(trang);
-const props = {
-  trang,
-  site,
-  menu,
-  hienTai: duongDanTrang(trang.data.site, trang.data.duongDan),
-  anh,
-  banner,
-  ghiCong,
-  chuChay,
-  coH1: coTieuDeCap1(than),
-};
-const Layout = { 'nui-cam': LayoutNuiCam, '20-11': Layout2011, thk5: LayoutThk5 }[trang.data.site];
 ---
 
-<Layout {...props}><Content /></Layout>
+<KhungDoAn trang={trang} site={site} cacTrang={cacTrang} coH1={coTieuDeCap1(trang.body ?? '')}><Content /></KhungDoAn>

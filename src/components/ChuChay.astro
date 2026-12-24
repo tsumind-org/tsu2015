@@ -7,14 +7,12 @@ interface Props {
   chu: string;
   /** id duy nhất trong trang cho ô dừng. */
   id: string;
-  /** Kiểu màu theo site. */
-  kieu?: 'nc' | 'nh' | 'cong';
 }
-const { chu, id, kieu = 'nc' } = Astro.props;
+const { chu, id } = Astro.props;
 const thoiLuong = chu.length > 120 ? 'dai' : chu.length > 60 ? 'vua' : 'ngan';
 ---
 
-<section class={`chu-chay chu-chay--${kieu}`} aria-label="Dòng chữ chạy">
+<section class="chu-chay" aria-label="Dòng chữ chạy">
   <p class="chu-chay__khung">
     <span class={`chu-chay__chu chu-chay__chu--${thoiLuong}`}>{chu}</span>
   </p>
@@ -22,34 +20,46 @@ const thoiLuong = chu.length > 120 ? 'dai' : chu.length > 60 ? 'vua' : 'ngan';
 </section>
 
 <style>
+  .nut-dung {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    font-size: 0.9375rem;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .nut-dung input {
+    width: 1.25rem;
+    height: 1.25rem;
+    margin: 0;
+    accent-color: var(--sao-2);
+  }
+
+  .nut-dung input:focus-visible {
+    outline-color: var(--sao-2);
+  }
+
   .chu-chay {
     display: flex;
     align-items: center;
-    gap: 8px;
-    min-height: 40px;
-    padding: 0 6px;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    padding: 1.5rem;
+    color: var(--dem-chu);
+    background: var(--dem);
+    border-radius: var(--bo-lon);
   }
 
   .chu-chay__khung {
-    flex: 1;
+    flex: 1 1 20rem;
     min-width: 0;
     margin: 0;
     overflow: hidden;
     white-space: nowrap;
-    font-weight: bold;
-  }
-
-  .chu-chay--nc .chu-chay__khung {
-    color: var(--nc-chu-chay);
-  }
-
-  .chu-chay--nh .chu-chay__khung {
-    color: var(--nh-chu);
-    font-weight: normal;
-  }
-
-  .chu-chay--cong .chu-chay__khung {
-    color: var(--nc-chu-tieu-de);
+    font-size: 1.25rem;
+    font-weight: 700;
   }
 
   .chu-chay__chu {

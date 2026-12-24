@@ -1,24 +1,25 @@
 ---
 /** Tìm kiếm trong toàn bộ website, chạy hoàn toàn ở máy người đọc. */
-import LayoutCong from '../layouts/LayoutCong.astro';
+import Goc from '../layouts/Goc.astro';
 ---
 
-<LayoutCong
+<Goc
   title="Tìm kiếm"
   description="Tìm trong Tsu 2015: gõ có dấu hay không dấu đều ra các trang về Núi Cấm, 20/11 và những website làm năm 2015."
-  tieuDe="Tìm kiếm"
   coOTim={false}
 >
-  <h1 class="an-nhin">Tìm kiếm trong Tsu 2015</h1>
-  <form class="tim" role="search" aria-label="Tìm trong Tsu 2015" action="/search/" method="get">
-    <label for="tim-q">Từ cần tìm</label>
-    <input id="tim-q" type="search" name="q" maxlength="100" autocomplete="off" data-tim data-o-tim />
-    <button type="submit">Tìm</button>
-  </form>
-  <p class="tim-bao" role="status" data-tim-bao>Gõ có dấu hay không dấu đều được.</p>
-  <noscript><p>Tìm kiếm cần JavaScript. Bạn có thể xem danh sách trang ở <a href="/">trang cổng</a>.</p></noscript>
-  <ol class="tim-ds" data-ket-qua></ol>
-</LayoutCong>
+  <div class="khung cuoi-muc">
+    <header class="dau-muc"><h1>Tìm kiếm</h1></header>
+    <form class="tim" role="search" aria-label="Tìm trong Tsu 2015" action="/search/" method="get">
+      <label for="tim-q">Từ cần tìm</label>
+      <input id="tim-q" type="search" name="q" maxlength="100" autocomplete="off" data-tim data-o-tim />
+      <button class="nut" type="submit">Tìm</button>
+    </form>
+    <p class="phu bao" role="status" data-tim-bao>Gõ có dấu hay không dấu đều được.</p>
+    <noscript><p>Tìm kiếm cần JavaScript. Bạn có thể mở từng trang từ <a href="/ve-do-an/">danh sách 13 trang</a>.</p></noscript>
+    <ol class="ds" data-ket-qua></ol>
+  </div>
+</Goc>
 
 <script>
   import { ganTim } from '../truc-tiep/tim';
@@ -29,67 +30,58 @@ import LayoutCong from '../layouts/LayoutCong.astro';
 <style>
   .tim {
     display: grid;
-    gap: 6px;
-    max-width: 560px;
-    margin: 12px auto;
-    font-weight: bold;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.5rem 0.75rem;
+    max-width: var(--cot-doc);
+  }
+
+  .tim label {
+    grid-column: 1 / -1;
+    font-weight: 700;
   }
 
   .tim input {
-    min-height: 48px;
-    padding: 6px 12px;
-    font: inherit;
-    font-weight: normal;
-    color: var(--mau-chu);
-    background: var(--nh-giay);
-    border: 2px solid var(--cong-vien-the);
-    border-radius: 0;
+    min-width: 0;
+    min-height: 3.25rem;
+    padding: 0.5rem 1rem;
+    font-size: 1.125rem;
+    background: var(--nen-noi);
+    border: 1px solid var(--vien-dk);
+    border-radius: var(--bo-nho);
   }
 
-  .tim button {
-    justify-self: center;
-    min-height: 44px;
-    padding: 4px 24px;
-    font: inherit;
-    color: var(--mau-chu);
-    background: var(--nc-nen-tieu-de);
-    border: 1px solid var(--mau-chu);
-    cursor: pointer;
+  .bao {
+    margin-top: 0.75rem;
   }
 
-  .tim-bao {
-    text-align: center;
-  }
-
-  .tim-ds {
+  .ds {
     display: grid;
-    gap: 12px;
-    max-width: 760px;
-    min-height: 240px;
-    margin: 0 auto;
+    max-width: var(--cot-doc);
+    min-height: 15rem;
+    margin-top: 1rem;
     padding: 0;
     align-content: start;
     list-style: none;
   }
 
-  .tim-ds :global(li) {
-    padding: 10px 14px;
-    background: var(--cong-nen-the);
-    border: 1px dashed var(--cong-vien-the);
+  .ds :global(li) {
+    display: grid;
+    gap: 0.25rem;
+    padding-block: 1.25rem;
+    border-top: 1px solid var(--vien);
   }
 
-  .tim-ds :global(a) {
-    display: inline-block;
-    padding: 4px 0;
-    font-weight: bold;
+  .ds :global(a) {
+    justify-self: start;
+    padding-block: 0.125rem;
+    font-size: 1.125rem;
+    font-weight: 700;
   }
 
-  .tim-ds :global(p) {
-    margin: 4px 0 0;
-  }
-
-  .tim-ds :global(mark) {
-    color: var(--mau-chu);
-    background: var(--nh-hoa-2);
+  .ds :global(mark) {
+    padding-inline: 0.125em;
+    color: var(--dem);
+    background: var(--sao-2);
+    border-radius: 0.2em;
   }
 </style>

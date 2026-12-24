@@ -10,9 +10,9 @@ function duongSao(): Path2D {
   return d;
 }
 
-/** `data-so` giới hạn số sao cho ô nhỏ (ô nổi góc phải); mặc định đúng 100 sao như bản gốc. */
+/** `data-so` giới hạn số sao cho ô nhỏ (ô ở trang cổng); mặc định đúng 100 sao như bản gốc. */
 export function gan(canvas: HTMLCanvasElement): void {
-  const mauSao = mau(['--nc-sao-1', '--nh-hoa-2', '--nh-hoa-1', '--mau-chu-trang']);
+  const mauSao = mau(['--sao-1', '--sao-2', '--sao-3', '--sao-4']);
   const toiDa = Number(canvas.dataset['so'] ?? SO_SAO);
   const hinh = duongSao();
   const sao: Sao[] = [];

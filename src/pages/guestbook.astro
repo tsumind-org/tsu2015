@@ -1,62 +1,73 @@
 ---
 /** Sổ lưu bút: các lời nằm trong `src/content/luu-but.json`, sửa tệp rồi triển khai (ADR-0007). Trang không nhận dữ liệu từ khách. */
 import { getCollection } from 'astro:content';
-import LayoutCong from '../layouts/LayoutCong.astro';
+import Goc from '../layouts/Goc.astro';
 
 const loi = (await getCollection('luu-but')).sort((a, b) => b.data.ngay.localeCompare(a.data.ngay));
 const ngayViet = (n: string): string => n.split('-').reverse().join('/');
 ---
 
-<LayoutCong
-  title="Sổ lưu bút"
-  description="Sổ lưu bút của Tsu 2015: vài dòng của bạn bè và thầy cô về những năm học làm web."
-  tieuDe="Sổ lưu bút"
-  phuDe="Vài dòng cho những năm học làm web"
->
-  <h1 class="an-nhin">Sổ lưu bút Tsu 2015</h1>
-  {
-    loi.length === 0 ? (
-      <p class="lb-trong">Sổ chưa có lời nào.</p>
-    ) : (
-      <ol class="lb-ds">
-        {loi.map(({ data }) => (
-          <li>
-            <p>{data.loi}</p>
-            <p class="ghi-chu"><strong>{data.ten}</strong> - <time datetime={data.ngay}>{ngayViet(data.ngay)}</time></p>
-          </li>
-        ))}
-      </ol>
-    )
-  }
-  <p class="lb-trong">
-    Bạn muốn góp vài dòng? Viết cho <a href="mailto:contact@tsumind.com">contact@tsumind.com</a>, kèm tên bạn muốn hiển thị. Lời của bạn
-    sẽ được chép vào trang này. Xem <a href="/privacy/">cách xử lý dữ liệu</a>.
-  </p>
-</LayoutCong>
+<Goc title="Sổ lưu bút" description="Sổ lưu bút của Tsu 2015: lời của bạn bè và thầy cô.">
+  <div class="khung cuoi-muc">
+    <header class="dau-muc"><h1>Sổ lưu bút</h1></header>
+    {
+      loi.length === 0 ? (
+        <p class="trong">Sổ chưa có lời nào.</p>
+      ) : (
+        <ol class="ds">
+          {loi.map(({ data }) => (
+            <li>
+              <p class="loi">{data.loi}</p>
+              <p class="phu"><strong>{data.ten}</strong>, <time datetime={data.ngay}>{ngayViet(data.ngay)}</time></p>
+            </li>
+          ))}
+        </ol>
+      )
+    }
+    <p class="gop">
+      Góp lời qua thư: <a href="mailto:contact@tsumind.com">contact@tsumind.com</a>. Tên và lời của bạn sẽ hiện công khai ở đây
+      (<a href="/privacy/">dữ liệu cá nhân</a>).
+    </p>
+  </div>
+</Goc>
 
 <style>
-  .lb-trong {
-    max-width: 640px;
-    margin: 16px auto;
+  .trong {
+    padding: clamp(2.5rem, 8vw, 5rem) 1.5rem;
+    font-family: var(--phong-tho);
+    font-size: clamp(1.25rem, 1rem + 1.4vw, 1.75rem);
     text-align: center;
+    background: var(--nen-noi);
+    border: 1px solid var(--vien);
+    border-radius: var(--bo-lon);
   }
 
-  .lb-ds {
-    display: grid;
-    gap: 10px;
+  .gop {
+    max-width: var(--cot-doc);
+    margin-top: 1.5rem;
+  }
+
+  .ds {
+    columns: 22rem;
+    column-gap: 1.5rem;
     padding: 0;
-    margin: 0;
     list-style: none;
   }
 
-  .lb-ds li {
-    padding: 10px 14px;
-    background: var(--cong-nen-the);
-    border: 1px dashed var(--cong-vien-the);
+  .ds li {
+    display: grid;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+    padding: 1.5rem;
+    break-inside: avoid;
+    background: var(--nen-noi);
+    border: 1px solid var(--vien);
+    border-radius: var(--bo-lon);
   }
 
-  .lb-ds p {
-    margin: 0;
+  .loi {
+    font-family: var(--phong-tho);
+    font-size: 1.1875rem;
     white-space: pre-line;
   }
 </style>

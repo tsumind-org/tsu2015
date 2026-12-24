@@ -6,7 +6,6 @@ titleGoc: Tìm hiểu Danh thắng
 order: 4
 tepGoc: THK5/index/TimHieuDanhThang.html
 moTa: Danh lam thắng cảnh trên núi Cấm (An Giang) - nội dung phiên bản đầu website lớp THK5 năm 2015, nguồn Wikipedia.
-cotTrai: 'Núi Cấm: Là ngọn núi cao nhất trong dãy núi Thất Sơn hùng vĩ, với chiều dài 700m so với *-.| mực nước biển |.-*'
 anh: [thk5-danhthang, thk5-toancanhnc]
 nguon:
   - ten: Wikipedia tiếng Việt - Núi Cấm (phiên bản năm 2015)
@@ -16,8 +15,6 @@ nguon:
     giayPhepUrl: https://creativecommons.org/licenses/by-sa/3.0/
     ghiChu: Chia sẻ lại theo CC BY-SA 3.0.
 ---
-
-[Tìm hiểu Nguồn gốc](/thk5/vi-tri-ten-nui/) &nbsp; [Tìm hiểu Danh thắng](/thk5/danh-thang/)
 
 # Danh thắng
 
@@ -36,5 +33,3 @@ khá rộng lên đến đỉnh, đặc biệt có cáp treo núi Cấm đã đ�
 
 Bên cạnh các nguồn lợi từ du lịch, hành hương, cây trái... núi Cấm còn có các nguồn lợi khác từ tài nguyên, như đá xây
 dựng, cát núi, đất sét cao-lanh và nước khoáng thiên nhiên... nhưng chưa được chính quyền địa phương cấp phép khai thác.
-
-_Nguồn: Wikipedia tiếng Việt, bài “Núi Cấm” (CC BY-SA 3.0)._

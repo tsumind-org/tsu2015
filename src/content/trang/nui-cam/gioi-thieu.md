@@ -13,7 +13,7 @@ nguon:
     ghiChu: Website trưng bày phi thương mại, không liên kết hay đại diện cho doanh nghiệp.
 ---
 
-# KHU DU LỊCH NÚI CẤM
+# Khu du lịch Núi Cấm
 
 ![Núi Cấm, An Giang nhìn từ chân núi](../../../assets/goc/nui-cam/nui-cam-an-giang.jpg)
 
@@ -38,5 +38,5 @@ hang Bác Vật Lang, hang Ông Thẻ, hang Ông Hổ, điện Rau Tần…
 **Khu vui chơi giải trí Lâm Viên Núi Cấm:** nằm dưới chân núi, có nhà hàng, khu vui chơi, sân chơi rộng cho hội nghị,
 cắm trại; món ăn đặc sản vùng Bảy Núi.
 
-**Định hướng phát triển (theo thông tin năm 2015):** khu hội nghị, vui chơi giải trí, khu dịch vụ hành hương, khu nghỉ
+**Định hướng phát triển:** khu hội nghị, vui chơi giải trí, khu dịch vụ hành hương, khu nghỉ
 dưỡng - theo hành trình “viếng chùa - thưởng ngoạn - giải trí thư giãn và ẩm thực”.

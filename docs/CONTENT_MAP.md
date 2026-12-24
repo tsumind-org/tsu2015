@@ -3,6 +3,7 @@
 > Nguồn sự thật cho dữ liệu: `src/content/*.json` + `src/content/trang/**`. Bảng ảnh và hiệu ứng dưới đây SINH TỪ JSON
 > (phiên P1); sửa quyết định thì sửa JSON rồi cập nhật bảng. Chính sách pháp lý: `docs/adr/ADR-0002-noi-dung-phong-anh-astro7.md`.
 > Bản gốc ở `legacy/goc/` (gitignore, KHÔNG commit). Cổng tự động: `npm run check` (`scripts/kiem-noi-dung.ts`).
+> Từ v2.0.0 (ADR-0008) giao diện không theo bản 2015 nữa: chỗ nào ghi bố cục, Dancing Script hay minh hoạ dựng lại là trạng thái của v1.x.
 
 Ký hiệu quyết định: **Giữ** (nguyên văn/nguyên tệp) - **Thay** (dựng lại/thay bằng nội dung có quyền) - **Gỡ** (không đưa
 lên website).

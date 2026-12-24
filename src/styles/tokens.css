@@ -1,78 +1,66 @@
 /*
  * Token giao diện Tsu 2015 - NGUỒN DUY NHẤT của mã màu (cổng `scripts/kiem-giao-dien.ts` chặn mã màu ở nơi khác).
- *
- * Màu lấy từ thuộc tính HTML của bản 2015 (bgcolor, color, bordercolor). Điểm chỉnh so với bản gốc để đạt WCAG 2.1 AA
- * (cổng `scripts/kiem-tuong-phan.ts`, ghi ở ADR-0003):
- *   - Đen #000000 / trắng #FFFFFF tuyệt đối -> #111111 / #FAFAFA (ACCESSIBILITY.md mục 2).
- *   - 20/11 tiêu đề cam #FF6600 trên nền kem (2,9:1) -> #B84A00.
- *   - Núi Cấm chân trang xanh lá #009900 (3,7:1) -> #007A00.
- *   - Núi Cấm cột phải xám #999999 (liên kết 3,3:1) -> #C4C4C4.
- * Trang chỉ có chế độ Sáng: bảo tàng giữ đúng diện mạo 2015 (ADR-0003).
+ * Màu đổi theo chế độ viết `light-dark(<sáng>, <tối>)`; cổng `scripts/kiem-tuong-phan.ts` đo cả hai chế độ (ADR-0008).
  */
 :root {
+  color-scheme: light dark;
+
+  /* Nền, viền, chữ */
+  --nen: light-dark(#f3f5f8, #0e1116);
+  --nen-noi: light-dark(#fcfdfe, #161a21);
+  --nen-chim: light-dark(#e7ebf0, #1f252e);
+  --vien: light-dark(#d5dce4, #2a313c);
+  --vien-dk: light-dark(#64748b, #7c899a); /* viền ô nhập, nút: >= 3:1 */
+  --chu: light-dark(#14181f, #eceff3);
+  --chu-phu: light-dark(#47525f, #a9b3c0);
+  --chu-tren-nhan: light-dark(#fbfcfd, #10131a);
+
+  /* Màu nhấn: trang chung và từng đồ án. Lớp trên <body> chọn màu nào làm --nhan. */
+  --nhan-chung: light-dark(#5440a4, #b6a9f2);
+  --nhan-nui-cam: light-dark(#0a6549, #62d2a8);
+  --nhan-20-11: light-dark(#a81345, #ff94b4);
+  --nhan-thk5: light-dark(#1f43c8, #98b1fc);
+
+  /* Mảng đậm, giống nhau ở hai chế độ: ô 20/11, Phòng hiệu ứng, khung canvas */
+  --dam-20-11: #8a1140;
+  --dam-20-11-so: #ffb3c8;
+  --dem: #0c1126;
+  --dem-chu: #f3f5fb;
+  --dem-vien: #7f8bb5;
+
+  /* Màu vẽ của hiệu ứng: canvas đọc giá trị thô nên không dùng light-dark() */
+  --sao-1: #7fd6ff;
+  --sao-2: #ffd166;
+  --sao-3: #ff9ec4;
+  --sao-4: #f3f5fb;
+  --hoa-1: #ff9ec4;
+  --hoa-2: #f2743d;
+  --hoa-3: #7fcf8f;
+  --hoa-nhuy: #ffd166;
+
+  /* Phông */
+  --phong: 'Be Vietnam Pro', 'Be Vietnam Pro du phong', 'Segoe UI', Roboto, system-ui, sans-serif;
+  --phong-tho: 'Lora', Georgia, 'Times New Roman', serif;
+
+  /* Kích thước */
+  --khung: 75rem;
+  --cot-doc: 44rem;
+  --le: 1rem;
+  --cao-dau: 4rem;
+  --bo-nho: 0.5rem;
+  --bo-lon: 1.25rem;
+}
+
+:root[data-che-do='sang'] {
   color-scheme: light;
+}
 
-  /* --- Chung --- */
-  --mau-nen-kem: #ffffcc; /* body bgcolor của Núi Cấm, 20/11, ô nội dung THK5 */
-  --mau-chu: #111111; /* chữ mặc định trình duyệt 2015 (#000000) */
-  --mau-chu-trang: #fafafa; /* chữ trắng trên nền đậm (#FFFFFF) */
-  --mau-lien-ket: #0000ee; /* liên kết mặc định trình duyệt 2015 */
-  --mau-lien-ket-da-xem: #551a8b;
-  --mau-vien-trang: #fafafa; /* bordercolor="#FFFFFF" của bảng Núi Cấm, THK5 */
-  --mau-tieu-diem: #b30000; /* vòng tiêu điểm bàn phím, >= 3:1 trên mọi nền 2015 */
-  --mau-ghi-chu: #4a4a4a; /* chữ phụ (chú thích ảnh, nguồn) */
-  --mau-o-giu-cho: #e6e6b8; /* nền ô giữ chỗ minh hoạ */
+:root[data-che-do='toi'] {
+  color-scheme: dark;
+}
 
-  /* --- Núi Cấm (TrangChu.html ...) --- */
-  --nc-nen-tieu-de: #00ffff; /* ô tiêu đề */
-  --nc-chu-tieu-de: #000099;
-  --nc-chu-chay: #0000ff; /* marquee + lời chào */
-  --nc-sao-1: #00ccff; /* dòng *** trang trí (chỉ hiển thị qua ::before) */
-  --nc-sao-2: #ff0000;
-  --nc-sao-3: #0000ff;
-  --nc-sao-4: #00cc00;
-  --nc-nen-logo: #111111; /* ô logo THK5 (#000000) */
-  --nc-nen-cot-phai: #c4c4c4; /* gốc #999999 */
-  --nc-chan-trang: #006600;
-  --nc-chan-trang-phu: #007a00; /* gốc #009900 */
-  --nc-banner-1: #6fa8dc; /* nền thay AnhBanner1.jpg (tham chiếu gãy năm 2015) */
-  --nc-banner-2: #b6d7a8;
-  --nc-qc-nen-1: #fff2cc; /* ô quảng cáo giả lập */
-  --nc-qc-nen-2: #ffd966;
-  --nc-qc-vien: #cc0000;
-  --nc-qc-chu: #7f0000;
-
-  /* --- Kỷ niệm 20/11 (Su-KTlan2) --- */
-  --nh-chu: #cc0000; /* body text */
-  --nh-vien: #990033; /* bordercolor bảng */
-  --nh-nen-menu: #ff99ff; /* ô menu hồng */
-  --nh-nen-anh: #330000; /* ô ảnh cột phải */
-  --nh-tieu-de: #b84a00; /* gốc #FF6600 */
-  --nh-chu-xanh: #0000ff; /* lời bài hát / nội dung xanh */
-  --nh-hoa-1: #ff99cc; /* minh hoạ SVG 20/11 */
-  --nh-hoa-2: #ffcc00;
-  --nh-hoa-3: #66cc66;
-  --nh-giay: #fffaf0;
-  --nh-muc: #333399;
-
-  /* --- THK5 (THK5/index) --- */
-  --t5-nen-bang: #00ffff;
-  --t5-nen-menu: #0000ff;
-  --t5-nen-cot-trai: #00ff99;
-  --t5-chu-cot-trai: #000099;
-  --t5-nen-cot-phai: #ff3300;
-  --t5-nen-chan-trang: #ffff00;
-
-  /* --- Trang cổng + Về đồ án --- */
-  --cong-nen-the: #ffffe8;
-  --cong-vien-the: #000099;
-  --cong-nen-moc: #00ffff;
-
-  /* --- Kích thước bố cục 2015 --- */
-  --khung-nc: 1050px;
-  --khung-nh: 1100px;
-  --khung-t5: 1200px;
-  --cot-qc: 150px;
-  --phong-thu-phap: 'Dancing Script', 'Times New Roman', Times, serif;
-  --phong-2015: 'Times New Roman', Times, serif;
+@media (min-width: 48rem) {
+  :root {
+    --le: 1.5rem;
+  }
 }

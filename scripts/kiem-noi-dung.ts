@@ -2,7 +2,7 @@
  * Cổng kiểm nội dung (P1) - chạy trong `npm run check` và Vitest.
  *
  * Astro content layer chỉ GHI LOG khi `reference()` gãy (không làm lệnh thất bại), nên cổng này kiểm lại chặt:
- *  1. Mọi id tham chiếu (site.menu/banner, trang.anh, anh-goc.thayBang, hieu-ung.trang) tồn tại.
+ *  1. Mọi id tham chiếu (site.anh, trang.anh, anh-goc.thayBang, hieu-ung.trang) tồn tại.
  *  2. Ảnh trong thân Markdown trỏ tới tệp có thật, là ảnh của `anh-mo`, và trang có khai báo ảnh gốc được thay bằng nó.
  *  3. Pháp lý (PLAN Q4-Q6): không còn từ cấm trong `src/` + `public/`; không còn ảnh/nhạc/Flash bên thứ ba trong repo.
  *  4. Đủ 13 trang gốc; khi có `legacy/goc/` (máy chủ dự án) thì 100% ảnh gốc phải có trong `anh-goc.json`.
@@ -63,15 +63,14 @@ export function kiemNoiDung(): string[] {
   const idTrang = new Set(trang.map((t) => t.id));
   const anhGoc = docJson<{ id: string; tepGoc: string; quyetDinh: string; thayBang?: string }[]>('anh-goc.json');
   const anhMo = docJson<{ id: string; tep: string }[]>('anh-mo.json');
-  const site = docJson<{ id: string; menu: { trang?: string }[]; banner?: string[] }[]>('site.json');
+  const site = docJson<{ id: string; anh?: string }[]>('site.json');
   const hieuUng = docJson<{ id: string; trang: string[] }[]>('hieu-ung.json');
   const idAnhGoc = new Map(anhGoc.map((a) => [a.id, a]));
   const idAnhMo = new Map(anhMo.map((a) => [a.id, a]));
 
   // 1. Tham chiếu.
   for (const s of site) {
-    for (const m of s.menu) if (m.trang && !idTrang.has(m.trang)) loi.push(`site ${s.id}: menu trỏ trang không có "${m.trang}"`);
-    for (const b of s.banner ?? []) if (!idAnhGoc.has(b)) loi.push(`site ${s.id}: banner trỏ ảnh không có "${b}"`);
+    if (s.anh && !idAnhMo.has(s.anh)) loi.push(`site ${s.id}: ảnh đại diện không có "${s.anh}"`);
   }
   for (const h of hieuUng) for (const t of h.trang) if (!idTrang.has(t)) loi.push(`hieu-ung ${h.id}: trỏ trang không có "${t}"`);
   for (const a of anhGoc) {

@@ -4,8 +4,19 @@ Theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/), đánh số theo 
 
 ## Chưa phát hành
 
+## [2.0.0] - 24/12/2026
+
+### Đổi
+
+- Giao diện mới cho toàn bộ website (ADR-0008): một khung chung, mỗi đồ án một màu nhấn, phông Be Vietnam Pro và Lora.
+- Chế độ Sáng, Tối, Hệ thống.
+- Trang đồ án chỉ còn nội dung năm 2015; ghi công ảnh, văn bản, phông gom ở trang Về đồ án.
+- Hiệu ứng năm 2015 gom về trang Hiệu ứng.
+- Ảnh chia sẻ mới, trang tải nhẹ hơn.
+
 ### Gỡ
 
+- Bố cục bảng, nền vàng, quảng cáo giả lập và các đoạn giới thiệu viết thêm.
 - Xoá các lời gửi qua biểu mẫu lưu bút cũ khỏi cơ sở dữ liệu.
 
 ## [1.1.1] - 24/12/2026

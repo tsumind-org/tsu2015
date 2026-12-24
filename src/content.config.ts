@@ -2,8 +2,7 @@
  * Content collections của Tsu 2015 (P1). Đối chiếu từng mục với `docs/CONTENT_MAP.md`.
  *
  * Quan hệ chặt bằng `reference()` - id sai là lỗi build:
- *   site.menu[]        -> trang
- *   site.banner[]      -> anh-goc
+ *   site.anh           -> anh-mo        (ảnh đại diện của đồ án)
  *   trang.anh[]        -> anh-goc
  *   anh-goc.thayBang   -> anh-mo        (ảnh giấy phép mở thay ảnh 2015 không rõ quyền)
  *   hieu-ung.trang[]   -> trang
@@ -44,10 +43,8 @@ const trang = defineCollection({
     moTa: z.string().min(20).max(180),
     anh: z.array(reference('anh-goc')).default([]),
     nguon: z.array(nguon).default([]),
-    /** Cột giới thiệu bên trái (site THK5). */
-    cotTrai: z.string().optional(),
-    /** Dòng chữ chạy (marquee) của trang, nếu có. */
-    chuChay: z.string().optional(),
+    /** Đoạn dẫn của trang năm 2015 (chữ chạy ở Núi Cấm, cột giới thiệu bên trái ở THK5). */
+    dan: z.string().optional(),
     /** Trang có biểu mẫu 2015 chỉ trưng bày (không thu dữ liệu - PLAN Q3). */
     bieuMauTrungBay: z.boolean().default(false),
     capNhatGoc: z.string().optional(),
@@ -91,21 +88,11 @@ const site = defineCollection({
   loader: file('src/content/site.json'),
   schema: z.object({
     ten: z.string(),
-    tenGoc: z.string(),
+    tenNgan: z.string(),
+    /** Bài làm năm 2015 thuộc loại nào: đồ án nhóm, bài kiểm tra, giờ thực hành. */
+    loai: z.string(),
     duongDan: z.string().regex(/^\/[a-z0-9-]+\/$/),
-    thuMucGoc: z.string(),
-    mauNen: z.string().regex(/^#[0-9A-F]{6}$/),
-    menu: z.array(
-      z.object({
-        nhan: z.string(),
-        /** Mục menu 2015 không có trang (href="#") - hiển thị nhưng không bấm được. */
-        trang: reference('trang').optional(),
-      }),
-    ),
-    /** Ảnh dùng chung ở khung (banner chạy, nền tiêu đề) của mọi trang trong site. */
-    banner: z.array(reference('anh-goc')).default([]),
-    chanTrang: z.string(),
-    nguon: z.array(nguon).default([]),
+    anh: reference('anh-mo').optional(),
   }),
 });
 
@@ -119,7 +106,9 @@ const hieuUng = defineCollection({
     /** Cách làm lại ở P4. */
     thayBang: z.enum(['canvas', 'css', 'svg', 'khong']),
     trang: z.array(reference('trang')).default([]),
-    /** Hiệu ứng không gắn trang nào ở 2015 - chỉ trưng bày trong /ve-do-an. */
+    /** Mục của hiệu ứng ở /effects/ (id của tiêu đề). */
+    neo: z.string().optional(),
+    /** Hiệu ứng không gắn trang nào ở 2015. */
     trungBay: z.boolean().default(false),
     thongSo: z.record(z.string(), z.union([z.number(), z.string(), z.boolean()])).default({}),
   }),

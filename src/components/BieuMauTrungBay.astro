@@ -11,37 +11,35 @@ const thang = Array.from({ length: 12 }, (_, i) => i + 1);
 ---
 
 <fieldset class="bieu-mau" disabled>
-  <legend>
-    {loai === 'ho-tro' ? 'Gửi Email' : 'Đăng ký'} - bản trưng bày năm 2015 (đã vô hiệu, không gửi dữ liệu)
-  </legend>
+  <legend>{loai === 'ho-tro' ? 'Gửi Email' : 'Thông tin đăng ký'}</legend>
+  <p class="phu">Biểu mẫu trưng bày, không gửi dữ liệu.</p>
   {
     loai === 'ho-tro' ? (
       <div class="bieu-mau__luoi">
         <label for="bm-ten">Tên*</label>
-        <input id="bm-ten" type="text" size="30" />
+        <input id="bm-ten" type="text" />
         <label for="bm-email">Email*</label>
-        <input id="bm-email" type="text" size="30" />
+        <input id="bm-email" type="text" />
         <label for="bm-tieu-de">Tiêu đề*</label>
-        <input id="bm-tieu-de" type="text" size="30" />
+        <input id="bm-tieu-de" type="text" />
         <label for="bm-noi-dung">Nội dung*</label>
-        <textarea id="bm-noi-dung" rows="5" cols="30"></textarea>
-        <span />
+        <textarea id="bm-noi-dung" rows="5"></textarea>
         <span class="bieu-mau__nut">
-          <button type="button">Gửi</button>
+          <button class="nut" type="button">Gửi</button>
         </span>
       </div>
     ) : (
       <div class="bieu-mau__luoi">
         <label for="bm-ho-ten">Họ và tên:</label>
-        <input id="bm-ho-ten" type="text" size="30" />
+        <input id="bm-ho-ten" type="text" />
         <label for="bm-ten-dn">Tên đăng nhập:</label>
-        <input id="bm-ten-dn" type="text" size="30" />
+        <input id="bm-ten-dn" type="text" />
         <label for="bm-mk">Mật khẩu:</label>
-        <input id="bm-mk" type="password" size="25" autocomplete="new-password" />
+        <input id="bm-mk" type="password" autocomplete="new-password" />
         <label for="bm-mk2">Nhập lại mật khẩu:</label>
-        <input id="bm-mk2" type="password" size="25" autocomplete="new-password" />
+        <input id="bm-mk2" type="password" autocomplete="new-password" />
         <label for="bm-email-dk">Email:</label>
-        <input id="bm-email-dk" type="text" size="30" />
+        <input id="bm-email-dk" type="text" />
         <span id="bm-gt">Giới tính:</span>
         <span role="radiogroup" aria-labelledby="bm-gt">
           <label>
@@ -73,9 +71,8 @@ const thang = Array.from({ length: 12 }, (_, i) => i + 1);
             Năm <input type="text" size="3" />
           </label>
         </span>
-        <span />
         <span class="bieu-mau__nut">
-          <button type="button">Đăng Ký</button> <button type="button">Nhập lại</button>
+          <button class="nut" type="button">Đăng Ký</button> <button class="nut nut--phu" type="button">Nhập lại</button>
         </span>
       </div>
     )
@@ -84,49 +81,80 @@ const thang = Array.from({ length: 12 }, (_, i) => i + 1);
 
 <style>
   .bieu-mau {
-    max-width: 34rem;
-    margin: 1rem auto;
-    text-align: left;
-    border: 1px solid var(--mau-ghi-chu);
+    display: grid;
+    gap: 1.25rem;
+    min-width: 0;
+    margin: 0.75rem 0 0;
+    padding: clamp(1.25rem, 4vw, 2rem);
+    background: var(--nen-noi);
+    border: 1px solid var(--vien);
+    border-radius: var(--bo-lon);
   }
 
   .bieu-mau legend {
-    font-weight: bold;
-    padding: 0 4px;
+    float: left;
+    padding: 0;
+    font-size: 1.25rem;
+    font-weight: 700;
   }
 
   .bieu-mau__luoi {
     display: grid;
-    grid-template-columns: max-content minmax(0, 1fr);
-    gap: 8px 10px;
-    align-items: center;
+    gap: 0.375rem;
   }
 
-  .bieu-mau__luoi > label:not(:has(input)),
+  .bieu-mau__luoi > label:not(:first-child):not(:has(input)),
+  .bieu-mau__luoi > span[id]:not(:first-child) {
+    margin-top: 0.75rem;
+  }
+
+  .bieu-mau__luoi > label,
   .bieu-mau__luoi > span[id] {
-    text-align: right;
+    font-weight: 700;
   }
 
   .bieu-mau input[type='text'],
   .bieu-mau input[type='password'],
+  .bieu-mau select,
   .bieu-mau textarea {
     width: 100%;
-    max-width: 20rem;
-    font: inherit;
+    min-height: 2.75rem;
+    padding: 0.5rem 0.75rem;
+    background: var(--nen-chim);
+    border: 1px solid var(--vien-dk);
+    border-radius: var(--bo-nho);
   }
 
-  .bieu-mau label > input[type='text'] {
-    width: 4em;
+  .bieu-mau [role] {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.5rem;
   }
 
-  @media (max-width: 479px) {
-    .bieu-mau__luoi {
-      grid-template-columns: minmax(0, 1fr);
-    }
+  .bieu-mau [role] label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
 
-    .bieu-mau__luoi > label:not(:has(input)),
-    .bieu-mau__luoi > span[id] {
-      text-align: left;
-    }
+  .bieu-mau [role] select,
+  .bieu-mau [role] input[type='text'] {
+    width: 5rem;
+  }
+
+  .bieu-mau__nut {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 1rem;
+  }
+
+  .bieu-mau .nut {
+    cursor: not-allowed;
+  }
+
+  .bieu-mau .nut--phu {
+    color: var(--chu);
+    background: var(--nen-chim);
+    box-shadow: inset 0 0 0 1px var(--vien-dk);
   }
 </style>

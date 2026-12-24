@@ -1,28 +1,26 @@
 ---
 /** Điều khoản sử dụng, rút từ mẫu của bộ quy ước, chỉ giữ phần áp dụng cho website này. */
-import LayoutCong from '../layouts/LayoutCong.astro';
+import Goc from '../layouts/Goc.astro';
 ---
 
-<LayoutCong
+<Goc
   title="Điều khoản sử dụng"
   description="Điều khoản khi đọc Tsu 2015: nội dung trưng bày, sổ lưu bút, bản quyền, cách liên hệ và khiếu nại."
-  tieuDe="Điều khoản sử dụng"
 >
-  <div class="van-ban">
+  <div class="khung cuoi-muc"><div class="van-ban phap-ly">
     <h1>Điều khoản sử dụng</h1>
-    <p class="ghi-chu">Áp dụng cho 2015.tsumind.com. Cập nhật lần cuối: 24/12/2026.</p>
+    <p class="phu">Áp dụng cho 2015.tsumind.com. Cập nhật lần cuối: 24/12/2026.</p>
 
     <h2>1. Website này là gì</h2>
     <p>
-      Tsu 2015 trưng bày ba website làm trong giờ học năm 2015, dựng lại bằng công nghệ hiện nay. Thông tin du lịch, tin tức, giá vé
+      Tsu 2015 trưng bày ba website làm trong giờ học năm 2015 với giao diện mới. Thông tin du lịch, tin tức, giá vé
       trên các trang trưng bày là của năm 2015, không dùng để lên kế hoạch hôm nay. Website không đại diện cho doanh nghiệp hay cơ
       quan nào được nhắc tới.
     </p>
 
     <h2>2. Miễn phí</h2>
     <p>
-      Website miễn phí, không bán hàng, không nhận tiền ủng hộ. Ai nhân danh TsuMIND để xin tiền là giả mạo. Các ô "quảng cáo giả
-      lập" chỉ là vật trưng bày.
+      Website miễn phí, không bán hàng, không nhận tiền ủng hộ. Ai nhân danh TsuMIND để xin tiền là giả mạo.
     </p>
 
     <h2>3. Sổ lưu bút</h2>
@@ -35,7 +33,7 @@ import LayoutCong from '../layouts/LayoutCong.astro';
     <h2>4. Bản quyền</h2>
     <p>
       Mã nguồn thuộc về TsuMIND và được phát hành theo giấy phép AGPL-3.0. Phần nội dung do TsuMIND viết thuộc về TsuMIND. Ảnh, thơ và tài liệu của người khác giữ nguyên quyền của tác giả;
-      nguồn và giấy phép ghi ở chân từng trang và ở mục <a href="/ve-do-an/#ban-quyen">Bản quyền và nguồn</a>. Nếu bạn là chủ của
+      nguồn và giấy phép ghi ở mục <a href="/ve-do-an/#nguon">Nguồn ảnh và văn bản</a>. Nếu bạn là chủ của
       một nội dung và muốn gỡ, hãy viết cho <a href="mailto:contact@tsumind.com">contact@tsumind.com</a>.
     </p>
 
@@ -50,17 +48,11 @@ import LayoutCong from '../layouts/LayoutCong.astro';
       Viết cho <a href="mailto:contact@tsumind.com">contact@tsumind.com</a>. Yêu cầu về dữ liệu cá nhân gửi theo
       <a href="/privacy/">chính sách dữ liệu cá nhân</a>. Điều khoản này theo pháp luật Việt Nam; hai bên ưu tiên thương lượng trước.
     </p>
-  </div>
-</LayoutCong>
+  </div></div>
+</Goc>
 
 <style>
-  .van-ban {
-    max-width: 760px;
-    margin: 0 auto;
-  }
-
-  .van-ban h1 {
-    text-align: center;
-    color: var(--nc-chu-tieu-de);
+  .phap-ly {
+    padding-top: clamp(2.5rem, 6vw, 4.5rem);
   }
 </style>

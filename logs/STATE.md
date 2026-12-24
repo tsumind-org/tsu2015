@@ -14,6 +14,7 @@
 - [x] Gom các PR Dependabot #12 đến #15 vào một PR, gồm TypeScript 6
 - [x] CI và triển khai chạy Node 26.15.0
 - [x] Huy hiệu C2 (OpenSSF Scorecard) và C1 (OpenSSF Best Practices, passing, hồ sơ 18666)
+- [x] Giao diện hiện đại, chỉ nội dung năm 2015 (v2.0.0, ADR-0008)
 
 ## Đang thực hiện
 
@@ -22,6 +23,7 @@
 
 ## Đã hoàn thành (mới nhất trên cùng)
 
+- 24/12/2026 - v2.0.0: thiết kế lại toàn bộ giao diện, bỏ chữ viết thêm. Chủ dự án chọn "hiện đại toàn bộ" và uỷ quyền chọn phương án (agent-tsu2015)
 - 24/12/2026 - Nộp hồ sơ OpenSSF Best Practices, đạt passing (agent-tsu2015)
 - 24/12/2026 - Xoá lời gửi qua biểu mẫu lưu bút cũ khỏi CSDL (agent-tsu2015)
 - 24/12/2026 - Bật ruleset `main-protection` (chủ dự án chạy lệnh): PR + CI xanh, 0 người duyệt. Đề xuất cho bộ quy ước: `XD-0092` (agent-tsu2015)
@@ -51,6 +53,7 @@
 - 24/12/2026 - Repo Public, AGPL-3.0-only, thông tin pháp lý ghi TsuMIND - `docs/adr/ADR-0005-repo-public-giay-phep-phap-ly.md`
 - 24/12/2026 - Dữ liệu trong SQLite của Durable Object thay D1 - `docs/adr/ADR-0006-du-lieu-trong-durable-object.md`
 - 24/12/2026 - Nội dung trong mã nguồn, không trang quản trị - `docs/adr/ADR-0007-noi-dung-trong-ma-nguon.md`
+- 24/12/2026 - Giao diện hiện đại thay diện mạo 2015 - `docs/adr/ADR-0008-giao-dien-hien-dai.md`
 
 ## Sự cố bảo mật
 

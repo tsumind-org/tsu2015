@@ -1,0 +1,389 @@
+---
+/**
+ * Khung chung của ba đồ án: thanh tên đồ án + các trang của nó, rồi trang chủ (mở đầu có ảnh) hoặc bài đọc, cuối cùng là
+ * nguồn một dòng và trang kế.
+ */
+import { Picture } from 'astro:assets';
+import BieuMauTrungBay from '../components/BieuMauTrungBay.astro';
+import { layAnhMo, type Site, type Trang } from '../lib/du-lieu';
+import { duongDanTrang, giuCum } from '../lib/duong-dan';
+import { CHAT_LUONG_ANH } from '../lib/rehype-anh.mjs';
+import Goc from './Goc.astro';
+
+interface Props {
+  trang: Trang;
+  site: Site;
+  /** Mọi trang của đồ án, đúng thứ tự. */
+  cacTrang: Trang[];
+  /** Thân bài đã có tiêu đề cấp 1. */
+  coH1: boolean;
+}
+const { trang, site, cacTrang, coH1 } = Astro.props;
+const d = trang.data;
+const laTrangChu = d.duongDan === '';
+const duong = (t: Trang): string => duongDanTrang(t.data.site, t.data.duongDan);
+const ke = cacTrang[cacTrang.findIndex((t) => t.id === trang.id) + 1];
+const anh = laTrangChu && site.data.anh ? await layAnhMo(site.data.anh.id) : undefined;
+const la2011 = site.id === '20-11';
+---
+
+<Goc title={`${d.title} - ${site.data.ten}`} description={d.moTa} lop={`da-${site.id}`}>
+  <nav class="thanh" slot="tren" aria-label={`Các trang của ${site.data.tenNgan}`}>
+    <div class="khung thanh__hang">
+      <p class="thanh__ten">{site.data.tenNgan}</p>
+        <ul>
+          {
+            cacTrang.map((t) => (
+              <li>
+                <a href={duong(t)} aria-current={t.id === trang.id ? 'page' : undefined}>
+                  {t.data.title}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+    </div>
+  </nav>
+
+  {
+    laTrangChu && (
+      <div class={`khung mo-dau${anh || la2011 ? '' : ' mo-dau--don'}`}>
+        <div class="mo-dau__chu">
+          <p class="mo-dau__loai">{site.data.loai}, 2015</p>
+          <h1>{giuCum(site.data.ten)}</h1>
+          {d.dan && <p class="mo-dau__dan">{d.dan}</p>}
+        </div>
+        {anh && (
+          <Picture
+            src={anh.data.tep}
+            alt={anh.data.alt}
+            formats={['avif', 'webp']}
+            width={720}
+            height={540}
+            widths={[400, 720, 1080]}
+            sizes="(max-width: 63.99rem) calc(100vw - 2rem), 36rem"
+            fit="cover"
+            quality={CHAT_LUONG_ANH}
+            loading="eager"
+            fetchpriority="high"
+            class="mo-dau__anh"
+          />
+        )}
+        {la2011 && (
+          <p class="mo-dau__so" aria-hidden="true">
+            20/11
+          </p>
+        )}
+      </div>
+    )
+  }
+
+  <article class={`khung bai${laTrangChu ? ' bai--chu' : ''}`} data-bai={trang.id}>
+    {!laTrangChu && d.capNhatGoc && <p class="phu">Cập nhật {d.capNhatGoc}</p>}
+    {!laTrangChu && !coH1 && <h1>{d.title}</h1>}
+    <slot />
+    {!laTrangChu && d.dan && <p class="bai__dan">{d.dan}</p>}
+    {d.bieuMauTrungBay && <BieuMauTrungBay loai={site.id === '20-11' ? 'dang-ky' : 'ho-tro'} />}
+    <footer class="bai__chan">
+      {
+        d.nguon.length > 0 && (
+          <div class="nguon phu">
+            <p>Nguồn:</p>
+            <ul>
+              {d.nguon.map((n) => (
+                <li>
+                  {n.url ? <a href={n.url} rel="noopener noreferrer external">{n.ten}</a> : n.ten}
+                  {n.giayPhep && <> (<a href={n.giayPhepUrl} rel="noopener noreferrer license external">{n.giayPhep}</a>)</>}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )
+      }
+      {
+        ke && (
+          <a class="ke" href={duong(ke)}>
+            <span class="phu">Trang kế</span>
+            <strong>{ke.data.title}</strong>
+          </a>
+        )
+      }
+    </footer>
+  </article>
+</Goc>
+
+<style>
+  .thanh {
+    background: var(--nen-noi);
+    border-bottom: 1px solid var(--vien);
+  }
+
+  .thanh__hang {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 1.5rem;
+  }
+
+  .thanh__ten {
+    padding-block: 0.625rem;
+    font-weight: 700;
+    color: var(--nhan);
+  }
+
+  .thanh ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.25rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  .thanh a {
+    display: flex;
+    align-items: center;
+    min-height: 3rem;
+    font-size: 0.9375rem;
+    color: var(--chu-phu);
+    text-decoration: none;
+    border-block: 3px solid transparent;
+  }
+
+  .thanh a:hover {
+    color: var(--chu);
+  }
+
+  .thanh a[aria-current='page'] {
+    font-weight: 700;
+    color: var(--chu);
+    border-bottom-color: var(--nhan);
+  }
+
+  .mo-dau {
+    display: grid;
+    gap: 2rem;
+    align-items: center;
+    padding-block: clamp(2rem, 5vw, 4rem);
+  }
+
+  .mo-dau__chu {
+    display: grid;
+    gap: 1rem;
+    max-width: 36rem;
+  }
+
+  .mo-dau__loai {
+    font-weight: 700;
+    color: var(--nhan);
+  }
+
+  .mo-dau h1 {
+    font-size: clamp(2.25rem, 1.5rem + 3.4vw, 4rem);
+    line-height: 1.12;
+  }
+
+  .mo-dau__dan {
+    font-size: 1.0625rem;
+    color: var(--chu-phu);
+  }
+
+  .mo-dau :global(.mo-dau__anh) {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: var(--bo-lon);
+  }
+
+  .mo-dau__so {
+    display: grid;
+    place-items: center;
+    min-height: clamp(12rem, 34vw, 26rem);
+    font-size: clamp(5rem, 17vw, 11rem);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.06em;
+    color: var(--dam-20-11-so);
+    background: var(--dam-20-11);
+    border-radius: var(--bo-lon);
+  }
+
+  @media (min-width: 64rem) {
+    .mo-dau:not(.mo-dau--don) {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 36rem);
+      gap: 4rem;
+    }
+  }
+
+  /* Bài đọc: chữ ở cột hẹp căn giữa, ảnh rộng hơn chữ. */
+  .bai {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, var(--cot-doc)) minmax(0, 1fr);
+    gap: 1.5rem 0;
+    padding-block: clamp(2.5rem, 6vw, 4.5rem) clamp(3rem, 8vw, 6rem);
+  }
+
+  .bai > :global(*) {
+    grid-column: 2;
+  }
+
+  .bai--chu {
+    grid-template-columns: minmax(0, 1fr);
+    padding-top: 0;
+  }
+
+  .bai--chu > :global(*) {
+    grid-column: 1;
+  }
+
+  .bai :global(h2) {
+    margin-top: 1.5rem;
+  }
+
+  .bai--chu :global(h2:first-child) {
+    margin-top: 0;
+  }
+
+  .bai :global(ul),
+  .bai :global(ol) {
+    display: grid;
+    gap: 0.625rem;
+    padding-left: 1.25rem;
+  }
+
+  .bai :global(li)::marker {
+    color: var(--nhan);
+  }
+
+  .bai > :global(p:has(> img:only-child)) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: 100%;
+    max-width: 56rem;
+    margin-block: 0.75rem;
+  }
+
+  .bai :global(img) {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: var(--bo-lon);
+  }
+
+  .bai--chu :global(img) {
+    aspect-ratio: 3 / 2;
+  }
+
+  .bai :global(blockquote) {
+    margin: 0.75rem 0;
+    font-family: var(--phong-tho);
+    font-size: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem);
+    line-height: 1.6;
+  }
+
+  .bai :global(blockquote em) {
+    font-style: normal;
+  }
+
+  /* Dòng cuối của trích dẫn là tên tác giả hoặc nguồn. */
+  .bai :global(blockquote p:last-child:not(:first-child)) {
+    margin-top: 0.75rem;
+    font-family: var(--phong);
+    font-size: 0.9375rem;
+    color: var(--chu-phu);
+  }
+
+  .bai__dan {
+    color: var(--chu-phu);
+  }
+
+  .bai__chan {
+    display: grid;
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--vien);
+  }
+
+  .bai__chan:not(:has(*)) {
+    display: none;
+  }
+
+  .nguon {
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  .nguon ul {
+    gap: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .ke {
+    display: grid;
+    gap: 0.125rem;
+    padding: 1rem 1.25rem;
+    color: var(--chu);
+    background: var(--nen-noi);
+    border: 1px solid var(--vien);
+    border-radius: var(--bo-nho);
+    text-decoration: none;
+  }
+
+  .ke strong {
+    font-size: 1.125rem;
+    color: var(--nhan);
+  }
+
+  .ke:hover {
+    border-color: var(--nhan);
+  }
+
+  /* Trang chủ Núi Cấm: mỗi ảnh đi cùng một bài thơ, đổi bên luân phiên. */
+  @media (min-width: 64rem) {
+    [data-bai='nui-cam/trang-chu'] {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-auto-flow: dense;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    [data-bai='nui-cam/trang-chu'] > :global(h2),
+    [data-bai='nui-cam/trang-chu'] > .bai__chan {
+      grid-column: 1 / -1;
+    }
+
+    [data-bai='nui-cam/trang-chu'] > :global(p:has(> img:only-child)),
+    [data-bai='nui-cam/trang-chu'] > :global(blockquote:nth-of-type(even)) {
+      grid-column: 1;
+      margin: 0;
+    }
+
+    [data-bai='nui-cam/trang-chu'] > :global(p:has(> img:only-child):nth-of-type(even)),
+    [data-bai='nui-cam/trang-chu'] > :global(blockquote) {
+      grid-column: 2;
+      margin: 0;
+    }
+
+    [data-bai='nui-cam/trang-chu'] > :global(blockquote:nth-of-type(even)) {
+      justify-self: end;
+    }
+  }
+
+  /* Trang chủ THK5: ba bài thơ đặt cạnh nhau. */
+  @media (min-width: 64rem) {
+    [data-bai='thk5/trang-chu'] {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 3rem;
+    }
+
+    [data-bai='thk5/trang-chu'] > :global(blockquote) {
+      grid-column: auto;
+      font-size: 1.25rem;
+    }
+
+    [data-bai='thk5/trang-chu'] > .bai__chan {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

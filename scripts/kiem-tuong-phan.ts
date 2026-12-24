@@ -7,52 +7,32 @@ import { fileURLToPath } from 'node:url';
 
 export type CapMau = readonly [chu: string, nen: string, nguong: number, ghiChu: string];
 
+const NEN = ['--nen', '--nen-noi', '--nen-chim'];
+const NHAN = ['--nhan-chung', '--nhan-nui-cam', '--nhan-20-11', '--nhan-thk5'];
+
 export const CAP: readonly CapMau[] = [
-  ['--mau-chu', '--mau-nen-kem', 4.5, 'chữ thường trên nền kem'],
-  ['--mau-lien-ket', '--mau-nen-kem', 4.5, 'liên kết'],
-  ['--mau-lien-ket-da-xem', '--mau-nen-kem', 4.5, 'liên kết đã xem'],
-  ['--mau-ghi-chu', '--mau-nen-kem', 4.5, 'chú thích, nguồn'],
-  ['--mau-tieu-diem', '--mau-nen-kem', 3, 'vòng tiêu điểm'],
-  ['--mau-tieu-diem', '--nc-nen-tieu-de', 3, 'vòng tiêu điểm trên cyan'],
-  ['--mau-tieu-diem', '--nh-nen-menu', 3, 'vòng tiêu điểm trên hồng'],
-  ['--mau-tieu-diem', '--t5-nen-cot-trai', 3, 'vòng tiêu điểm trên xanh lá'],
-  ['--mau-chu', '--mau-o-giu-cho', 4.5, 'chữ trong ô giữ chỗ'],
-  ['--nc-chu-tieu-de', '--nc-nen-tieu-de', 4.5, 'Núi Cấm tiêu đề'],
-  ['--nc-chu-chay', '--mau-nen-kem', 4.5, 'Núi Cấm chữ chạy'],
-  ['--mau-lien-ket', '--nc-nen-cot-phai', 4.5, 'Núi Cấm liên kết cột phải'],
-  ['--mau-chu', '--nc-nen-cot-phai', 4.5, 'Núi Cấm chữ cột phải'],
-  ['--mau-chu-trang', '--nc-nen-logo', 4.5, 'Núi Cấm ô logo'],
-  ['--nc-chan-trang', '--mau-nen-kem', 4.5, 'Núi Cấm chân trang'],
-  ['--nc-chan-trang-phu', '--mau-nen-kem', 4.5, 'Núi Cấm chân trang phụ'],
-  ['--nc-qc-chu', '--nc-qc-nen-1', 4.5, 'quảng cáo giả lập'],
-  ['--nc-qc-chu', '--nc-qc-nen-2', 4.5, 'quảng cáo giả lập'],
-  ['--mau-chu', '--nc-banner-2', 4.5, 'chữ trên nền banner'],
-  ['--nh-chu', '--mau-nen-kem', 4.5, '20/11 chữ đỏ'],
-  ['--nh-tieu-de', '--mau-nen-kem', 4.5, '20/11 tiêu đề cam'],
-  ['--nh-chu-xanh', '--mau-nen-kem', 4.5, '20/11 chữ xanh'],
-  ['--mau-lien-ket', '--nh-nen-menu', 4.5, '20/11 menu hồng'],
-  ['--mau-chu-trang', '--nh-nen-anh', 4.5, '20/11 chữ trên ô ảnh'],
-  ['--nh-muc', '--nh-giay', 4.5, '20/11 chữ trong minh hoạ'],
-  ['--mau-chu-trang', '--t5-nen-menu', 4.5, 'THK5 menu'],
-  ['--t5-chu-cot-trai', '--t5-nen-cot-trai', 4.5, 'THK5 cột trái'],
-  ['--mau-chu', '--t5-nen-chan-trang', 4.5, 'THK5 chân trang'],
-  ['--mau-lien-ket', '--t5-nen-chan-trang', 4.5, 'THK5 liên kết chân trang'],
-  ['--mau-chu', '--t5-nen-bang', 4.5, 'THK5 nền bảng'],
-  ['--mau-chu-trang', '--t5-nen-cot-phai', 3, 'THK5 cột phải (chữ lớn)'],
-  ['--mau-chu', '--cong-nen-the', 4.5, 'cổng thẻ site'],
-  ['--mau-lien-ket', '--cong-nen-the', 4.5, 'cổng liên kết thẻ'],
-  ['--cong-vien-the', '--cong-nen-the', 4.5, 'cổng tiêu đề thẻ'],
-  ['--mau-chu', '--cong-nen-moc', 4.5, 'cổng mốc thời gian'],
-  ['--nc-sao-1', '--nc-nen-logo', 4.5, 'bộ đếm, đồng hồ số'],
-  ['--mau-chu', '--nh-hoa-2', 4.5, 'nút ảnh đang chọn, chữ tô sáng khi tìm'],
-  ['--mau-chu', '--nh-giay', 4.5, 'chữ trên nền giấy'],
-  ['--mau-chu', '--nc-nen-tieu-de', 4.5, 'nút Gửi'],
-  ['--mau-ghi-chu', '--cong-nen-the', 4.5, 'chú thích trên thẻ'],
+  ...NEN.flatMap((n): CapMau[] => [
+    ['--chu', n, 10, 'chữ chính'],
+    ['--chu-phu', n, 4.5, 'chữ phụ'],
+    ['--vien-dk', n, 3, 'viền ô nhập, nút'],
+    ...NHAN.map((m): CapMau => [m, n, 4.5, 'liên kết, nhãn, vòng tiêu điểm']),
+  ]),
+  ...NHAN.map((m): CapMau => ['--chu-tren-nhan', m, 4.5, 'chữ trên nút chính']),
+  ['--dem-chu', '--dam-20-11', 4.5, 'ô 20/11'],
+  ['--dam-20-11-so', '--dam-20-11', 4.5, 'số 20/11, nhãn'],
+  ['--dem-chu', '--dem', 4.5, 'chữ trên nền đêm'],
+  ['--dem-vien', '--dem', 3, 'viền nút trình chiếu'],
+  ['--sao-1', '--dem', 4.5, 'đồng hồ, chữ động'],
+  ['--sao-2', '--dem', 4.5, 'chữ động, nút đang chọn, chữ tô sáng khi tìm'],
 ];
 
-export function docToken(css: string): Map<string, string> {
+export type CheDo = 'sang' | 'toi';
+
+/** Giá trị thô của token ở một chế độ: `#hex` dùng chung, hoặc vế tương ứng của `light-dark(#hex, #hex)`. */
+export function docToken(css: string, cheDo: CheDo): Map<string, string> {
   const m = new Map<string, string>();
-  for (const [, ten, gt] of css.matchAll(/(--[a-z0-9-]+)\s*:\s*(#[0-9a-fA-F]{6})\s*;/g)) m.set(ten!, gt!.toLowerCase());
+  const mau = /(--[a-z0-9-]+)\s*:\s*(?:(#[0-9a-f]{6})|light-dark\((#[0-9a-f]{6}), (#[0-9a-f]{6})\))\s*;/gi;
+  for (const [, ten, chung, sang, toi] of css.matchAll(mau)) m.set(ten!, (chung ?? (cheDo === 'sang' ? sang : toi))!.toLowerCase());
   return m;
 }
 
@@ -68,20 +48,22 @@ export function tiLe(a: string, b: string): number {
 }
 
 export function kiemTuongPhan(css: string): string[] {
-  const token = docToken(css);
   const loi: string[] = [];
-  for (const [chu, nen, nguong, ghiChu] of CAP) {
-    const a = token.get(chu);
-    const b = token.get(nen);
-    if (!a || !b) {
-      loi.push(`Thiếu token ${!a ? chu : nen} (${ghiChu})`);
-      continue;
+  for (const cheDo of ['sang', 'toi'] as const) {
+    const token = docToken(css, cheDo);
+    for (const [chu, nen, nguong, ghiChu] of CAP) {
+      const a = token.get(chu);
+      const b = token.get(nen);
+      if (!a || !b) {
+        loi.push(`Thiếu token ${!a ? chu : nen} (${ghiChu})`);
+        continue;
+      }
+      const r = tiLe(a, b);
+      if (r < nguong) loi.push(`[${cheDo}] ${chu} trên ${nen}: ${r.toFixed(2)}:1 < ${nguong}:1 (${ghiChu})`);
     }
-    const r = tiLe(a, b);
-    if (r < nguong) loi.push(`${chu} trên ${nen}: ${r.toFixed(2)}:1 < ${nguong}:1 (${ghiChu})`);
-  }
-  for (const [ten, gt] of token) {
-    if (gt === '#000000' || gt === '#ffffff') loi.push(`${ten} dùng đen/trắng tuyệt đối ${gt}`);
+    for (const [ten, gt] of token) {
+      if (gt === '#000000' || gt === '#ffffff') loi.push(`[${cheDo}] ${ten} dùng đen/trắng tuyệt đối ${gt}`);
+    }
   }
   return loi;
 }
@@ -92,5 +74,5 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     console.error(`kiem-tuong-phan: ${loi.length} lỗi\n- ${loi.join('\n- ')}`);
     process.exit(1);
   }
-  console.log(`kiem-tuong-phan: ${CAP.length} cặp đạt ngưỡng`);
+  console.log(`kiem-tuong-phan: ${CAP.length} cặp đạt ngưỡng ở cả hai chế độ`);
 }

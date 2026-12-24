@@ -1,6 +1,6 @@
 # ADR-0003 - Giao diện 2015: bảng màu riêng, chỉ chế độ Sáng, 0 JavaScript
 
-- **Trạng thái**: Chấp nhận - 30/11/2026 (phiên P2)
+- **Trạng thái**: Bị thay bởi ADR-0008 (24/12/2026). Trước đó: chấp nhận 30/11/2026 (phiên P2)
 - **Căn cứ**: PLAN Q1 (bảo tàng số, khôi phục nguyên vẹn bố cục), P2 (token từ màu gốc, chỉnh nhẹ màu chữ nếu < 4.5:1);
   `.standards/docs/DESIGN_SYSTEM.md` mục 1, `ACCESSIBILITY.md` mục 2, `SECURITY_BASELINE.md` (CSP)
 

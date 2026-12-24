@@ -1,4 +1,5 @@
 /* CSS nền dùng chung mọi trang. Chỉ dùng token trong tokens.css. */
+
 *,
 *::before,
 *::after {
@@ -8,63 +9,198 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--cao-dau) + 1rem);
 }
 
 body {
+  --nhan: var(--nhan-chung);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
   margin: 0;
-  padding: 8px; /* lề mặc định của trình duyệt 2015 */
-  background: var(--mau-nen-kem);
-  color: var(--mau-chu);
-  font-family: var(--phong-2015);
+  background: var(--nen);
+  color: var(--chu);
+  font-family: var(--phong);
   font-size: 1rem;
-  line-height: 1.45;
-  overflow-wrap: anywhere;
+  line-height: 1.65;
+  overflow-wrap: break-word;
+}
+
+body.da-nui-cam {
+  --nhan: var(--nhan-nui-cam);
+}
+
+body.da-20-11 {
+  --nhan: var(--nhan-20-11);
+}
+
+body.da-thk5 {
+  --nhan: var(--nhan-thk5);
+}
+
+main {
+  flex: 1;
+}
+
+.khung {
+  width: 100%;
+  max-width: calc(var(--khung) + 2 * var(--le));
+  margin-inline: auto;
+  padding-inline: var(--le);
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(2rem, 1.4rem + 2.6vw, 3.25rem);
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+}
+
+h2 {
+  font-size: clamp(1.375rem, 1.2rem + 0.8vw, 1.75rem);
+}
+
+h3 {
+  font-size: 1.125rem;
+}
+
+p,
+ul,
+ol {
+  margin: 0;
 }
 
 img,
 svg,
 picture {
+  display: block;
   max-width: 100%;
   height: auto;
 }
 
-picture {
-  display: inline-block;
-}
-
 a {
-  color: var(--mau-lien-ket);
+  color: var(--nhan);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
 }
 
-a:visited {
-  color: var(--mau-lien-ket-da-xem);
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
 }
 
 :focus-visible {
-  outline: 3px solid var(--mau-tieu-diem);
-  outline-offset: 2px;
+  outline: 3px solid var(--nhan);
+  outline-offset: 3px;
+  border-radius: 2px;
 }
 
-blockquote {
-  margin: 1em auto;
-  max-width: 36em;
-  font-style: italic;
-}
-
-blockquote p:last-child {
-  font-style: normal;
+code {
+  font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  font-size: 0.9em;
+  overflow-wrap: anywhere;
 }
 
 table {
+  width: 100%;
   border-collapse: collapse;
 }
 
 th,
 td {
-  border: 1px solid var(--mau-ghi-chu);
-  padding: 4px 8px;
+  padding: 0.75rem 1rem 0.75rem 0;
   text-align: left;
   vertical-align: top;
+  border-bottom: 1px solid var(--vien);
+}
+
+thead th {
+  color: var(--chu-phu);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+/* Bảng rộng tự cuộn trong khung của nó, trang không cuộn ngang. */
+.cuon {
+  overflow-x: auto;
+}
+
+/* Cột đọc của các trang chữ. */
+.van-ban {
+  display: grid;
+  gap: 1.25rem;
+  max-width: var(--cot-doc);
+}
+
+.van-ban > * {
+  min-width: 0;
+}
+
+.van-ban h2 {
+  margin-top: 1.5rem;
+}
+
+.van-ban ul,
+.van-ban ol {
+  display: grid;
+  gap: 0.5rem;
+  padding-left: 1.25rem;
+}
+
+.van-ban li::marker {
+  color: var(--nhan);
+}
+
+.dau-muc {
+  display: grid;
+  gap: 1rem;
+  padding-block: clamp(2.5rem, 6vw, 4.5rem) clamp(1.5rem, 4vw, 2.5rem);
+}
+
+.cuoi-muc {
+  padding-bottom: clamp(3rem, 8vw, 6rem);
+}
+
+.phu {
+  color: var(--chu-phu);
+  font-size: 0.9375rem;
+}
+
+.nut {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 1.25rem;
+  font-weight: 700;
+  color: var(--chu-tren-nhan);
+  background: var(--nhan);
+  border: 0;
+  border-radius: var(--bo-nho);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.nut:hover {
+  background: color-mix(in srgb, var(--nhan) 88%, var(--chu));
 }
 
 /* Ẩn khỏi mắt nhưng trình đọc màn hình vẫn đọc. */
@@ -82,37 +218,23 @@ td {
 
 .bo-qua {
   position: absolute;
-  left: 8px;
-  top: -100px;
-  z-index: 100;
-  background: var(--mau-nen-kem);
-  padding: 8px 12px;
-  border: 2px solid var(--mau-tieu-diem);
+  left: 0.5rem;
+  top: -6rem;
+  z-index: 1100;
+  padding: 0.5rem 1rem;
+  color: var(--chu);
+  background: var(--nen-noi);
+  border-radius: var(--bo-nho);
 }
 
 .bo-qua:focus {
-  top: 8px;
+  top: 0.5rem;
 }
 
-.ghi-chu {
-  color: var(--mau-ghi-chu);
-  font-size: 0.875rem;
-}
-
-/* Nút dừng hiệu ứng chạy (WCAG 2.2.2) - checkbox thuần CSS, không JavaScript. */
-.nut-dung {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  font-size: 0.8125rem;
-  cursor: pointer;
-  white-space: nowrap;
-}
-
-.nut-dung input {
-  margin: 0;
-  width: 16px;
-  height: 16px;
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
 }
 
 /* Nút "Tắt hiệu ứng" ở chân trang (hieu-ung/khoi-dong.ts). */
@@ -137,7 +259,7 @@ td {
   *::after {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 0.001ms !important;
+    transition: none !important;
     scroll-behavior: auto !important;
   }
 }
