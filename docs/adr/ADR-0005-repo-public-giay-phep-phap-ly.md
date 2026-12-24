@@ -1,6 +1,7 @@
 # ADR-0005: Repo Public, AGPL-3.0 và thông tin pháp lý
 
 - **Trạng thái**: chấp nhận 24/12/2026. Chủ dự án yêu cầu mở Public và uỷ quyền chọn phương án pháp lý.
+- **Đã thay một phần**: mục 4 không còn hiệu lực, mục 5 thu hẹp, xem ADR-0007.
 - **Thay**: phần "giữ Private" cho `tsu2015` ở HD-0248, HD-0250 và ADR-0046 mục 2.4 của bộ quy ước.
 
 ## 1. Repo Public

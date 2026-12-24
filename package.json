@@ -1,7 +1,7 @@
 {
   "name": "tsu2015",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Tsu 2015 - bảo tàng số các website dự án thời sinh viên của TsuMIND",
   "type": "module",
   "license": "AGPL-3.0-only",
@@ -10,8 +10,8 @@
   },
   "scripts": {
     "dev": "ASTRO_TELEMETRY_DISABLED=1 astro dev",
-    "build": "ASTRO_TELEMETRY_DISABLED=1 astro build && tsx scripts/sinh-tim-kiem.ts && tsx scripts/sinh-headers.ts && tsx scripts/sinh-site-json.ts && tsx scripts/dung-quan-tri.ts",
-    "preview": "wrangler dev --local --port 4329 --show-interactive-dev-session=false --var TURNSTILE_HOST: --var TURNSTILE_SITE_KEY:1x00000000000000000000AA --var TURNSTILE_SECRET:1x0000000000000000000000000000000AA --var BI_MAT_BAM:chi-dung-o-may-phat-trien-khong-phai-bi-mat",
+    "build": "ASTRO_TELEMETRY_DISABLED=1 astro build && tsx scripts/sinh-tim-kiem.ts && tsx scripts/sinh-headers.ts && tsx scripts/sinh-site-json.ts",
+    "preview": "wrangler dev --local --port 4329 --show-interactive-dev-session=false --var BI_MAT_BAM:chi-dung-o-may-phat-trien-khong-phai-bi-mat",
     "check": "ASTRO_TELEMETRY_DISABLED=1 astro check && tsc --noEmit -p tsconfig.scripts.json && tsc --noEmit -p tsconfig.worker.json && tsx scripts/kiem-noi-dung.ts && tsx scripts/xoa-exif.ts --kiem && tsx scripts/kiem-tuong-phan.ts && tsx scripts/kiem-giao-dien.ts && tsx scripts/sinh-chuyen-huong.ts --kiem",
     "test": "vitest run",
     "trich": "tsx scripts/trich-noi-dung.ts",
@@ -32,9 +32,7 @@
     "@astrojs/markdown-remark": "7.4.0",
     "@fontsource/dancing-script": "5.3.1",
     "astro": "7.5.3",
-    "hono": "5.0.5",
-    "jose": "6.3.1",
-    "zod": "4.6.7"
+    "hono": "5.0.5"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",

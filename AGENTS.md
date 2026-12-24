@@ -40,8 +40,8 @@ xuất tại repo `tsudev-standards` theo `.standards/docs/SYNC.md` mục 1.
 - **Sản phẩm**: **Tsu 2015** - bảo tàng số các website đồ án thời sinh viên năm 2015 của TsuMIND (Cáp treo Núi Cấm,
   Kỷ niệm 20/11, Núi Cấm THK5), giữ diện mạo 2015, nền tảng 2026.
 - **Loại**: website (hình trạng A). **Stack**: Astro 7 + TypeScript (ADR-0002), islands TS thuần, Cloudflare Workers (static
-  assets + Hono) + Durable Objects (SQLite, ADR-0006) + R2 + Turnstile + Access; tìm kiếm tự viết (ADR-0004). Lý do: `docs/adr/ADR-0001-kien-truc-tsu2015.md`.
-- **Tên miền**: `https://2015.tsumind.com` (không có staging, xem `docs/HA_TANG.md` mục 6). **Repo**: `tsumind-org/tsu2015` (Public từ khi chủ dự án đổi, AGPL-3.0-only, ADR-0005).
+  assets + Hono) + Durable Object (SQLite, ADR-0006) cho bộ đếm; tìm kiếm tự viết (ADR-0004); nội dung trong mã nguồn (ADR-0007). Lý do: `docs/adr/ADR-0001-kien-truc-tsu2015.md`.
+- **Tên miền**: `https://2015.tsumind.com` (không có staging, xem `docs/HA_TANG.md` mục 5). **Repo**: `tsumind-org/tsu2015` (Public từ khi chủ dự án đổi, AGPL-3.0-only, ADR-0005).
 - **Nền tảng theo giai đoạn**: chỉ website. **Website sản phẩm**: chính nó (`docs/ARCHITECTURE.md`).
 - **Kế hoạch theo Phase**: `docs/PLAN.md` - MỘT Phase mỗi ngữ cảnh, xong thì bàn giao và DỪNG.
 
@@ -79,7 +79,7 @@ npm run trien-khai -- --thu  # đóng gói thử
 - Tác giả chỉ ghi **TsuMIND**; không họ tên thật, không trường. Tên người xuất hiện trong bản gốc (`data.xml`) MUST NOT
   vào repo.
 - Nội dung bên thứ ba (quảng cáo, nhúng ngoài, bài báo AGO, 2 bài hát) xử lý theo PLAN Q4 - KHÔNG chép lại nguyên văn.
-- Không có đăng nhập/đăng ký cho khách. Quản trị chỉ qua Cloudflare Access + Worker tự xác minh JWT.
+- Không đăng nhập, không biểu mẫu nhận dữ liệu, không trang quản trị hay phê duyệt (ADR-0007). Quy trình chỉ là: sửa, CI xanh, triển khai.
 - Không văn bản "do AI thực hiện" trong README/giao diện/commit (quy tắc máy chủ dự án).
 - Token Cloudflare chỉ nằm trong environment `production` của GitHub (`docs/HA_TANG.md` mục 1). Agent không đọc `~/.config/tsumind`.
 - Repo Public: không ghi thông tin riêng của máy, tài khoản hay repo Private vào tệp, commit, PR.

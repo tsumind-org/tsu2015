@@ -1,6 +1,6 @@
 /**
  * Service worker. scripts/sinh-tim-kiem.ts thay hai hằng dưới bằng băm bản dựng và danh sách tệp rồi ghi ra dist/sw.js.
- * Trang: mạng trước, bộ đệm khi mất mạng. Tệp có băm: bộ đệm trước. /api và /media: không bao giờ đụng tới.
+ * Trang: mạng trước, bộ đệm khi mất mạng. Tệp có băm: bộ đệm trước. /api: không bao giờ đụng tới.
  */
 const BAN = '__BAN__';
 const TEP = ['__TEP__'];
@@ -50,7 +50,7 @@ async function tep(yeuCau) {
 self.addEventListener('fetch', (e) => {
   const url = new URL(e.request.url);
   if (e.request.method !== 'GET' || url.origin !== location.origin) return;
-  if (/^\/(?:api|media|\.well-known)\//.test(url.pathname)) return;
+  if (/^\/(?:api|\.well-known)\//.test(url.pathname)) return;
   if (e.request.mode === 'navigate') e.respondWith(trang(e.request));
   else if (url.pathname.startsWith('/_astro/') || TEP.includes(url.pathname)) e.respondWith(tep(e.request));
 });

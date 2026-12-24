@@ -13,7 +13,7 @@ import LayoutCong from '../layouts/LayoutCong.astro';
     <p class="ghi-chu">Áp dụng cho 2015.tsumind.com. Cập nhật lần cuối: 24/12/2026.</p>
     <p>
       Bạn đọc Tsu 2015 mà không cần tài khoản. Website không có quảng cáo, không dùng cookie theo dõi và không bán dữ liệu.
-      Dữ liệu cá nhân chỉ phát sinh khi bạn viết sổ lưu bút.
+      Website không có biểu mẫu nào nhận dữ liệu của bạn.
     </p>
 
     <h2>1. Bên kiểm soát dữ liệu</h2>
@@ -32,14 +32,19 @@ import LayoutCong from '../layouts/LayoutCong.astro';
         </thead>
         <tbody>
           <tr>
-            <td>Tên hiển thị, lời lưu bút, thời điểm gửi</td>
-            <td>Duyệt và hiện công khai ở sổ lưu bút</td>
-            <td>Tới khi bạn yêu cầu xoá. Lời không được duyệt xoá sau 30 ngày kể từ khi bị ẩn.</td>
+            <td>Mã băm của địa chỉ IP khi trang đang mở</td>
+            <td>Giới hạn số kết nối của bộ đếm người đang xem. Mã đổi theo ngày, không suy ngược ra địa chỉ.</td>
+            <td>Tới khi bạn đóng trang</td>
           </tr>
           <tr>
-            <td>Mã băm của địa chỉ IP khi gửi lời</td>
-            <td>Giới hạn 3 lời mỗi giờ. Mã đổi theo ngày, không suy ngược ra địa chỉ.</td>
-            <td>Khoảng 24 giờ</td>
+            <td>Tên và lời bạn gửi qua thư để đưa vào sổ lưu bút</td>
+            <td>Hiện công khai ở sổ lưu bút</td>
+            <td>Tới khi bạn yêu cầu xoá. Lịch sử mã nguồn công khai của website có thể còn bản cũ.</td>
+          </tr>
+          <tr>
+            <td>Tên, lời gửi qua biểu mẫu lưu bút trước khi biểu mẫu đóng (24/12/2026)</td>
+            <td>Không hiện công khai và không dùng vào việc gì khác</td>
+            <td>Tới khi bạn yêu cầu xoá hoặc TsuMIND dọn dữ liệu cũ</td>
           </tr>
           <tr>
             <td>Địa chỉ IP và thông tin trình duyệt trong lúc kết nối</td>
@@ -61,15 +66,14 @@ import LayoutCong from '../layouts/LayoutCong.astro';
 
     <h2>3. Đồng ý và rút lại</h2>
     <p>
-      Bạn đồng ý khi bấm Gửi ở <a href="/guestbook/">sổ lưu bút</a>. Bạn rút lại bất cứ lúc nào bằng cách yêu cầu xoá lời, theo mục
-      5. Đừng ghi số điện thoại, địa chỉ hay thông tin riêng của người khác; những lời như vậy sẽ không được duyệt.
+      Đọc website không cần gửi gì. Khi bạn viết thư góp lời cho <a href="/guestbook/">sổ lưu bút</a>, bạn đồng ý để tên và lời đó hiện
+      công khai. Bạn rút lại bất cứ lúc nào bằng cách yêu cầu xoá theo mục 5.
     </p>
 
     <h2>4. Bên cùng xử lý</h2>
     <ul>
       <li>
-        <strong>Cloudflare</strong> lưu trữ và truyền website. Khi bạn bắt đầu viết lưu bút, công cụ Turnstile của Cloudflare kiểm
-        tra bạn là người thật. Xem
+        <strong>Cloudflare</strong> lưu trữ và truyền website. Xem
         <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener noreferrer external">chính sách của Cloudflare</a>.
       </li>
     </ul>
@@ -81,8 +85,8 @@ import LayoutCong from '../layouts/LayoutCong.astro';
     <h2>5. Quyền của bạn</h2>
     <p>
       Bạn có quyền biết, xem, sửa, xoá, hạn chế xử lý, phản đối, rút lại đồng ý và khiếu nại. Gửi thư tới
-      <a href="mailto:privacy@tsumind.com">privacy@tsumind.com</a>, nêu tên hiển thị, nội dung lời và thời điểm gửi để TsuMIND tìm
-      đúng lời của bạn.
+      <a href="mailto:privacy@tsumind.com">privacy@tsumind.com</a>, nêu tên hiển thị và nội dung lời để TsuMIND tìm đúng lời
+      của bạn.
     </p>
     <ul>
       <li>Phản hồi trong 2 ngày làm việc.</li>
@@ -94,12 +98,12 @@ import LayoutCong from '../layouts/LayoutCong.astro';
 
     <h2>6. Trẻ em</h2>
     <p>
-      Sổ lưu bút không hướng tới trẻ em. Cha mẹ hoặc người giám hộ thấy lời của trẻ trên website có thể yêu cầu xoá theo mục 5.
+      Website không hướng tới việc thu thập dữ liệu của trẻ em. Cha mẹ hoặc người giám hộ thấy lời của trẻ trên website có thể yêu cầu xoá theo mục 5.
     </p>
 
     <h2>7. Bảo mật</h2>
     <p>
-      Kết nối được mã hoá, trang quản trị tách riêng và mọi thao tác duyệt, xoá đều có nhật ký. Nếu có vi phạm dữ liệu gây hại,
+      Kết nối được mã hoá. Nếu có vi phạm dữ liệu gây hại,
       TsuMIND báo cơ quan chuyên trách trong 72 giờ và báo trên trang cổng. Báo lỗ hổng tới
       <a href="mailto:security@tsumind.com">security@tsumind.com</a>.
     </p>

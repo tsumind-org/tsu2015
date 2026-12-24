@@ -1,6 +1,7 @@
 # ADR-0004 - Phần động, Worker quản trị riêng, tìm kiếm tự viết
 
 - **Trạng thái**: Chấp nhận về kỹ thuật - 24/12/2026 (P5 tới P7). Mục 2 chờ chủ dự án duyệt tên miền trước khi triển khai.
+- **Đã thay một phần**: mục 2 và phần lưu bút của mục 1 không còn hiệu lực, xem ADR-0007.
 - **Căn cứ**: `docs/PLAN.md` P5, P6, P7; `.standards/docs/CONTROL_PLANE.md`; ADR-0037 của bộ quy ước, mục 2.3 và 2.3.1
 
 ## 1. Phần động (P5)

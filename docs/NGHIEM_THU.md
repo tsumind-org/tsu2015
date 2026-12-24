@@ -1,6 +1,6 @@
 # Nghiệm thu Tsu 2015
 
-Đo ngày 24/12/2026.
+Đo ngày 24/12/2026. ZAP và Semgrep đo ở v1.0.0; số còn lại là v1.1.0.
 
 ## Production, `https://2015.tsumind.com`
 
@@ -11,7 +11,6 @@
 | Header: CSP, HSTS, COOP, CORP, `Permissions-Policy`, `nosniff` | đủ |
 | MDN Observatory | A+, 140 điểm |
 | WebSocket: bộ đếm và số người đang xem | chạy ở cả hai trình duyệt |
-| Turnstile thật | khung hiện đúng; mã giả bị từ chối; gửi từ website khác bị từ chối |
 | Liên kết tới GitHub trên website (`quet-lien-ket-web.py`) | 0 |
 
 | Trang | Lighthouse | LCP | CLS | Dung lượng |
@@ -31,9 +30,9 @@ CI trên `main` xanh, gồm WebKit (Safari) 1366 và 360, OSV-Scanner và CodeQL
 | Kiểm tra | Kết quả |
 | --- | --- |
 | `npm run check` (kiểu, nội dung, tương phản, màu, chuyển hướng) | 0 lỗi |
-| Vitest | 54 đạt |
-| Test trong môi trường Workers (Durable Object, R2 cục bộ) | 45 đạt |
-| Playwright: Chromium 1366, 768, 360 và Firefox | 178 đạt, 15 bỏ qua |
+| Vitest | 45 đạt |
+| Test trong môi trường Workers (Durable Object cục bộ) | 12 đạt |
+| Playwright: Chromium 1366, 768, 360 và Firefox | 150 đạt, 15 bỏ qua |
 | axe | 0 lỗi |
 | html-validate | 0 lỗi |
 | Semgrep, gitleaks toàn lịch sử | 0 phát hiện |
@@ -45,6 +44,4 @@ CI trên `main` xanh, gồm WebKit (Safari) 1366 và 360, OSV-Scanner và CodeQL
 ## Chưa kiểm
 
 - [ ] Thiết bị thật (Safari trên iPhone và Mac, Chrome trên Android, Edge trên Windows).
-- [ ] Gửi một lời lưu bút qua Turnstile thật, rồi duyệt và đo độ trễ tới các tab: cần trang quản trị.
-- [ ] Trang quản trị sau Cloudflare Access thật.
 - [ ] ZAP trên production (đã quét bản chạy ở máy).

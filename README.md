@@ -14,13 +14,31 @@ chạy trên nền tảng web hiện nay.
 
 ## Chạy ở máy
 
-Cần Node.js 22.
+Cần Node.js 22 trở lên (CI chạy bản 26).
 
 ```bash
 npm ci --ignore-scripts
 npm run build && npm run preview    # http://localhost:4329, đủ API, CSDL và WebSocket cục bộ
 npm run check && npm test && npm run test:worker
 npm run kiem-html && npm run test:e2e
+```
+
+## Sửa nội dung
+
+| Muốn sửa | Tệp |
+| --- | --- |
+| Bài viết của ba website 2015 | `src/content/trang/` |
+| Tên, menu, chân trang của từng website | `src/content/site.json` |
+| Ảnh và ghi công ảnh | `src/content/anh-mo.json` |
+| Sổ lưu bút | `src/content/luu-but.json` |
+| Trang cổng, giới thiệu, chính sách, điều khoản | `src/pages/` |
+
+Đẩy thay đổi lên `main` (hoặc sửa thẳng trên GitHub). CI kiểm xong thì tự triển khai; có lỗi thì website giữ nguyên bản cũ.
+
+Một lời lưu bút:
+
+```json
+{ "id": "ban-cu-1", "ten": "Bạn cũ", "loi": "Nhớ giờ thực hành năm ấy!", "ngay": "2026-12-24" }
 ```
 
 ## Tài liệu

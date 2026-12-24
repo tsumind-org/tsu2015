@@ -1,6 +1,6 @@
 /**
  * Lược đồ SQLite, mỗi phần tử là một bước nâng cấp chạy đúng một lần theo thứ tự. CHỈ THÊM phần tử mới ở cuối, không sửa phần tử đã
- * triển khai.
+ * triển khai. Từ ADR-0007 chỉ còn dùng bảng `luot_xem`; các bảng khác giữ nguyên để không mất dữ liệu đã có.
  */
 export const LUOC_DO: readonly string[] = [
   `

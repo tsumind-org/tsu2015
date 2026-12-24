@@ -5,16 +5,13 @@
 
 ## Chờ chủ dự án
 
-1. `[OWNER]` **Trang quản trị** (chủ dự án chọn phương án B của `WEB-0048`): duyệt PR #528 của bộ quy ước, rồi tạo hai ứng dụng Access
-   theo `docs/HA_TANG.md` mục 3. Chưa có thì lời lưu bút nằm chờ.
-2. `[OWNER]` **Hồ sơ đánh giá tác động dữ liệu cá nhân**: ADR-0005 mục 5. Tính từ lời lưu bút đầu tiên.
-3. `[OWNER]` **Token Cloudflare hết hạn sau 90 ngày** (khoảng 24/03/2027): tạo lại theo `docs/HA_TANG.md` mục 1. Bỏ quyền D1 vì không còn dùng.
-4. `[OWNER]` **Ruleset bảo vệ `main` và tag `v*`**: agent không được phép tạo. Cách làm: `docs/HA_TANG.md` mục 7.
+1. `[OWNER]` **Token Cloudflare hết hạn sau 90 ngày** (khoảng 24/03/2027): tạo lại theo `docs/HA_TANG.md` mục 1.
+2. `[OWNER]` Không gấp: xoá tài nguyên thừa (`docs/HA_TANG.md` mục 4); quyết định có xoá lời gửi qua biểu mẫu cũ không (ADR-0007).
 
 ## Hàng đợi task (làm từ trên xuống)
 
 - [x] P1 đến P9 - website chạy ở `https://2015.tsumind.com`, v1.0.0. Phần còn mở: `docs/NGHIEM_THU.md` mục "Chưa kiểm"
-- [ ] Trang quản trị production (sau việc 1). Trước khi dùng thật: rà độc lập, diễn tập sao lưu và khôi phục CSDL (ADR-0037 mục 2.3, 2.4)
+- [x] Đơn giản hoá: nội dung trong mã nguồn, gỡ trang quản trị và biểu mẫu lưu bút (v1.1.0, ADR-0007)
 - [x] Gom các PR Dependabot #12 đến #15 vào một PR, gồm TypeScript 6
 - [x] CI và triển khai chạy Node 26.15.0
 - [ ] Huy hiệu C1, C2 (`docs/PLAN.md` mục "Kế hoạch huy hiệu")
@@ -26,6 +23,7 @@
 
 ## Đã hoàn thành (mới nhất trên cùng)
 
+- 24/12/2026 - v1.1.0: gỡ quản trị, phê duyệt, Turnstile, R2 theo quyết định của chủ dự án (agent-tsu2015)
 - 24/12/2026 - Repo Public; PR #11, #16 gộp; triển khai lần đầu; v1.0.0 (agent-tsu2015)
 - 24/12/2026 - P3 đến P9 phần làm được ở máy: PR #4 đến #10 xếp chồng. Số liệu: `docs/NGHIEM_THU.md` (agent-tsu2015)
 - 23/12/2026 - Gộp PR #1 (phiếu bàn giao) và #3 (bộ quy ước 13.128.0) (agent-tsu2015)
@@ -49,6 +47,7 @@
 - 24/12/2026 - Quản trị là Worker riêng, tìm kiếm tự viết, API tên tiếng Anh - `docs/adr/ADR-0004-phan-dong-quan-tri-tim-kiem.md`
 - 24/12/2026 - Repo Public, AGPL-3.0-only, thông tin pháp lý ghi TsuMIND - `docs/adr/ADR-0005-repo-public-giay-phep-phap-ly.md`
 - 24/12/2026 - Dữ liệu trong SQLite của Durable Object thay D1 - `docs/adr/ADR-0006-du-lieu-trong-durable-object.md`
+- 24/12/2026 - Nội dung trong mã nguồn, không trang quản trị - `docs/adr/ADR-0007-noi-dung-trong-ma-nguon.md`
 
 ## Sự cố bảo mật
 

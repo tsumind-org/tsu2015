@@ -3,7 +3,7 @@
 - **Mã phiếu**: BG-0028
 - **Từ**: agent-tsu2015 - **Đến**: phiên kế tiếp của repo
 - **Thời điểm**: 24/12/2026
-- **Trạng thái**: MỞ (còn đường duyệt lưu bút)
+- **Trạng thái**: ĐÃ ĐÓNG 24/12/2026
 - **Nhánh git**: `feat/p9-nghiem-thu` (đầu chuỗi PR #4 đến #10)
 
 ## 1. Đã xong
@@ -17,7 +17,7 @@
 - [x] Chủ dự án nạp token rồi chạy `npm run trien-khai` từ `origin/main` (`docs/HA_TANG.md` mục 1, 2).
 - [x] Đo production theo mục "Chưa kiểm" của `docs/NGHIEM_THU.md`, bổ sung số liệu.
 - [x] Sửa ngày ở `CHANGELOG.md`, nâng `version` lên 1.0.0, tag `v1.0.0` và Release.
-- [ ] Trang quản trị: chỉ sau khi chủ dự án duyệt tên miền (`docs/HA_TANG.md` mục 3).
+- [x] Trang quản trị: không làm, đã gỡ (ADR-0007).
 - [x] Gửi phiếu sang repo `tsumind` để thêm liên kết ở trang ứng dụng (`WEB-0048`).
 
 ## 3. Lưu ý
@@ -27,4 +27,4 @@
 
 ## Kết quả (phiên nhận điền)
 
--
+- v1.0.0 đã chạy. Chủ dự án chọn sửa nội dung trong mã nguồn rồi triển khai, không cần quản trị: v1.1.0.

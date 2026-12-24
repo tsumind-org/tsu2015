@@ -1,5 +1,7 @@
 # ADR-0001 - Kiến trúc Tsu 2015
 
+> Phần D1 đã thay ở ADR-0006. Phần R2, Turnstile, Access và quản trị đã gỡ ở ADR-0007.
+
 - **Trạng thái**: Chấp nhận - 30/11/2026; sửa một phần bởi ADR-0002 (Astro 5 -> Astro 7 do lỗ hổng bảo mật)
 - **Bối cảnh quyết định**: chủ dự án chốt Q1-Q7 (xem `docs/PLAN.md`)
 
