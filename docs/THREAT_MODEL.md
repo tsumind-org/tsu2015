@@ -22,7 +22,8 @@ trị (ADR-0007).
 
 ## OpenSSF Scorecard
 
-Lượt đầu 24/12/2026: 6.5/10. Mọi mục về mã và chuỗi cung ứng đạt 10. Năm cảnh báo còn mở, không cái nào là lỗ hổng:
+Lượt đầu 24/12/2026: 6.5/10. Mọi mục về mã và chuỗi cung ứng đạt 10. Các mục chưa đủ điểm, không mục nào là lỗ hổng. Cảnh báo tương ứng ở
+Code scanning đã đóng kèm lý do dưới đây; điểm công bố của Scorecard không đổi vì việc đóng này:
 
 | Mục | Vì sao còn | Khi nào hết |
 | --- | --- | --- |
@@ -30,4 +31,4 @@ Lượt đầu 24/12/2026: 6.5/10. Mọi mục về mã và chuỗi cung ứng �
 | CII-Best-Practices | Đã đạt mức *passing* (hồ sơ 18666); mục này chỉ đủ 10 điểm ở mức *gold* | chấp nhận |
 | Branch-Protection | `main` đã bắt buộc PR và CI xanh; chủ dự án chọn không đòi người duyệt | chấp nhận |
 | Code-Review | Dự án một người, không có người duyệt thứ hai | chấp nhận |
-| Fuzzing | Website tĩnh, không có bộ đọc dữ liệu lạ nào đáng fuzz | chấp nhận |
+| Fuzzing | Đã có kiểm thử ngẫu nhiên bằng fast-check (`tests/ngau-nhien.test.ts`) cho tìm kiếm, HTML, dữ liệu nhúng, tệp ảnh | tự hết ở lượt chấm sau |

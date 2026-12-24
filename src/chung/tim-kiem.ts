@@ -42,7 +42,7 @@ export function lechChu(a: string, b: string, tran: number): number {
     if (Math.min(...nay) > tran) return tran + 1;
     truoc = nay;
   }
-  return truoc[b.length]!;
+  return Math.min(truoc[b.length]!, tran + 1);
 }
 
 /** Từ gần giống nhất trong các mục, dùng khi từ gõ không có ở đâu. */
@@ -79,8 +79,11 @@ function trichDoan(m: MucTim, tu: readonly string[]): Pick<KetQuaTim, 'trich' | 
   for (const t of than.includes(cum) ? [cum] : tu) {
     for (let i = than.indexOf(t); i >= 0; i = than.indexOf(t, i + t.length)) to.push([i + truoc.length, i + t.length + truoc.length]);
   }
-  to.sort((a, b) => a[0] - b[0]);
-  return { trich: truoc + m.b.slice(dau, cuoi) + (cuoi < m.b.length ? '...' : ''), to: to.filter((v, i) => i === 0 || v[0] >= to[i - 1]![1]) };
+  // Từ gõ lồng nhau ("nui", "nu") cho đoạn chồng nhau: giữ đoạn dài, bỏ đoạn đè lên, nếu không chữ hiện lặp.
+  to.sort((x, y) => x[0] - y[0] || y[1] - x[1]);
+  const roi: [number, number][] = [];
+  for (const v of to) if (v[0] >= (roi.at(-1)?.[1] ?? 0)) roi.push(v);
+  return { trich: truoc + m.b.slice(dau, cuoi) + (cuoi < m.b.length ? '...' : ''), to: roi };
 }
 
 /** Tìm mọi mục chứa đủ các từ. Khớp cả dấu xếp trên khớp bỏ dấu; tiêu đề xếp trên thân bài. */

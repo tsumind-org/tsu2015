@@ -27,6 +27,16 @@ describe('tìm kiếm', () => {
     expect(tim(ds, 'thu vien').map((k) => k.muc.u)).toEqual(['/x/', '/y/']);
   });
 
+  it('từ gõ lồng nhau không làm đoạn tô sáng chồng nhau', () => {
+    const [k] = tim([muc('/x/', 'A', 'aa')], 'aa a');
+    expect(k!.to).toEqual([[0, 2]]);
+  });
+
+  it('khoảng cách sửa chữ vượt trần thì trả trần cộng một', () => {
+    expect(lechChu('abcde', 'xy', 3)).toBe(4);
+    expect(lechChu('xy', 'abcde', 3)).toBe(4);
+  });
+
   it('chấp nhận gõ sai một ký tự ở từ dài', () => {
     expect(ra('websitw')).toEqual(['/b/']);
     expect(lechChu('abc', 'abd', 1)).toBe(1);

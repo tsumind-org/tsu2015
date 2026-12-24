@@ -4,6 +4,16 @@ Theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/), đánh số theo 
 
 ## Chưa phát hành
 
+## [2.0.1] - 24/12/2026
+
+### Thêm
+
+- Kiểm thử ngẫu nhiên cho tìm kiếm, đọc HTML, dữ liệu nhúng và tệp ảnh.
+
+### Sửa
+
+- Trang tìm kiếm: gõ các từ lồng nhau không còn làm chữ tô sáng bị lặp.
+
 ## [2.0.0] - 24/12/2026
 
 ### Đổi
