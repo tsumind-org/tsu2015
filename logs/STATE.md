@@ -14,7 +14,8 @@
 - [x] Đơn giản hoá: nội dung trong mã nguồn, gỡ trang quản trị và biểu mẫu lưu bút (v1.1.0, ADR-0007)
 - [x] Gom các PR Dependabot #12 đến #15 vào một PR, gồm TypeScript 6
 - [x] CI và triển khai chạy Node 26.15.0
-- [ ] Huy hiệu C1, C2 (`docs/PLAN.md` mục "Kế hoạch huy hiệu")
+- [x] Huy hiệu C2 (OpenSSF Scorecard); hồ sơ C1 đã soạn
+- [ ] Nộp hồ sơ C1 lên bestpractices.dev (`docs/certification/`): cần phiên trình duyệt đã đăng nhập
 
 ## Đang thực hiện
 

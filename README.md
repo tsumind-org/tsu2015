@@ -1,5 +1,8 @@
 # Tsu 2015
 
+[![CI](https://github.com/tsumind-org/tsu2015/actions/workflows/ci.yml/badge.svg)](https://github.com/tsumind-org/tsu2015/actions/workflows/ci.yml)
+[![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/tsumind-org/tsu2015/badge)](https://scorecard.dev/viewer/?uri=github.com/tsumind-org/tsu2015)
+
 Bảo tàng số các website đồ án thời sinh viên năm 2015 của **TsuMIND**: *Khu du lịch Cáp treo Núi Cấm*,
 *Kỷ niệm ngày Nhà giáo Việt Nam 20/11* và *Núi Cấm - THK5*. Giữ diện mạo năm 2015 (bố cục bảng, chữ chạy, banner trượt, sao rơi),
 chạy trên nền tảng web hiện nay.
@@ -46,7 +49,13 @@ Một lời lưu bút:
 - [Kiến trúc](docs/ARCHITECTURE.md), [quyết định](docs/adr/), [mô hình đe doạ](docs/THREAT_MODEL.md)
 - [Triển khai và vận hành](docs/HA_TANG.md)
 - [Nghiệm thu](docs/NGHIEM_THU.md), [nhật ký thay đổi](CHANGELOG.md), [kế hoạch](docs/PLAN.md)
-- [Báo lỗ hổng](SECURITY.md)
+- [Đóng góp](CONTRIBUTING.md), [báo lỗ hổng](SECURITY.md)
+
+## English
+
+Tsu 2015 is a digital museum of three student websites that TsuMIND built in 2015. It keeps the original look (table layouts, marquees, sliding
+banners, falling stars) on a modern static site: Astro, TypeScript and Cloudflare Workers. The site is in Vietnamese at <https://2015.tsumind.com>.
+Run it locally with `npm ci --ignore-scripts`, then `npm run build && npm run preview`. See [CONTRIBUTING.md](CONTRIBUTING.md#english).
 
 ## Giấy phép
 
