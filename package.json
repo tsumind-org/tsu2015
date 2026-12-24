@@ -1,7 +1,7 @@
 {
   "name": "tsu2015",
   "private": true,
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Tsu 2015 - bảo tàng số các website dự án thời sinh viên của TsuMIND",
   "type": "module",
   "license": "AGPL-3.0-only",

@@ -19,7 +19,7 @@ Hồ sơ tự chứng nhận mức *passing* trên [bestpractices.dev](https://w
 | `sites_https` | Met | https://2015.tsumind.com is HTTPS only (HTTP redirects, HSTS); the repository is on GitHub over HTTPS. |
 | `discussion` | Met | GitHub Issues and pull requests are public, searchable and addressable by URL: https://github.com/tsumind-org/tsu2015/issues |
 | `english` | Met | README.md, CONTRIBUTING.md and SECURITY.md have English sections and reports in English are accepted: https://github.com/tsumind-org/tsu2015/blob/main/SECURITY.md#english |
-| `maintained` | Met | Actively maintained, latest release v1.1.0 on 2026-12-24: https://github.com/tsumind-org/tsu2015/releases |
+| `maintained` | Met | Actively maintained, latest release v1.1.1 on 2026-12-24: https://github.com/tsumind-org/tsu2015/releases |
 | `repo_public` | Met | Public git repository: https://github.com/tsumind-org/tsu2015 |
 | `repo_track` | Met | git records who changed what and when: https://github.com/tsumind-org/tsu2015/commits/main |
 | `repo_interim` | Met | Changes between releases are pushed to public branches and merged through pull requests: https://github.com/tsumind-org/tsu2015/pulls?q=is%3Apr |

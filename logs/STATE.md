@@ -5,7 +5,10 @@
 
 ## Chờ chủ dự án
 
-1. `[OWNER]` Không gấp: quyết định có xoá lời gửi qua biểu mẫu cũ không (ADR-0007).
+1. `[OWNER]` Nhánh `main` chưa có ruleset (Scorecard báo mức cao), dù bộ quy ước bắt buộc. Agent không tự sửa ruleset (phiếu RQ1). Bật thì
+   sửa nội dung phải qua PR, không đẩy thẳng lên `main` được nữa.
+2. `[OWNER]` Thử trên thiết bị thật: `docs/NGHIEM_THU.md` mục "Chưa kiểm".
+3. `[OWNER]` Không gấp: quyết định có xoá lời gửi qua biểu mẫu cũ không (ADR-0007).
 
 ## Hàng đợi task (làm từ trên xuống)
 
@@ -23,7 +26,7 @@
 
 ## Đã hoàn thành (mới nhất trên cùng)
 
-- 24/12/2026 - Bỏ khỏi website các ghi chú giải thích việc thay, gỡ nội dung; lý do chỉ còn ở `docs/CONTENT_MAP.md`. Ghi công ảnh CC giữ nguyên (agent-tsu2015)
+- 24/12/2026 - v1.1.1: bỏ khỏi website các ghi chú giải thích việc thay, gỡ nội dung; lý do chỉ còn ở `docs/CONTENT_MAP.md`. Ghi công ảnh CC giữ nguyên (agent-tsu2015)
 - 24/12/2026 - v1.1.0: gỡ quản trị, phê duyệt, Turnstile, R2 theo quyết định của chủ dự án (agent-tsu2015)
 - 24/12/2026 - Repo Public; PR #11, #16 gộp; triển khai lần đầu; v1.0.0 (agent-tsu2015)
 - 24/12/2026 - P3 đến P9 phần làm được ở máy: PR #4 đến #10 xếp chồng. Số liệu: `docs/NGHIEM_THU.md` (agent-tsu2015)
