@@ -21,6 +21,8 @@ hay phê duyệt.
 Biểu mẫu từng mở trong ngày 24/12/2026. Lời đã nhận, nếu có, vẫn nằm trong bảng `luu_but` của Durable Object, không hiện ra ngoài. Không bảng nào bị
 xoá; xoá là quyết định của chủ dự án. `/privacy/` nêu rõ điều này.
 
+Cập nhật 24/12/2026: chủ dự án giao xử lý, đã chọn xoá (website chưa có người dùng thật). Bước 3 của `LUOC_DO` xoá mọi dòng, giữ bảng rỗng.
+
 ## Hệ quả
 
 - `/guestbook/` dùng chung CSP với mọi trang và có Trusted Types: website không còn nguồn bên thứ ba nào.

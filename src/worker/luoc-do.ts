@@ -1,6 +1,6 @@
 /**
  * Lược đồ SQLite, mỗi phần tử là một bước nâng cấp chạy đúng một lần theo thứ tự. CHỈ THÊM phần tử mới ở cuối, không sửa phần tử đã
- * triển khai. Từ ADR-0007 chỉ còn dùng bảng `luot_xem`; các bảng khác giữ nguyên để không mất dữ liệu đã có.
+ * triển khai. Từ ADR-0007 chỉ còn dùng bảng `luot_xem`; các bảng khác giữ cấu trúc để bản cũ vẫn chạy được khi quay lại.
  */
 export const LUOC_DO: readonly string[] = [
   `
@@ -67,6 +67,10 @@ CREATE TRIGGER nhat_ky_cam_xoa BEFORE DELETE ON nhat_ky
 BEGIN
   SELECT RAISE(ABORT, 'nhat_ky chi them');
 END;
+`,
+  `
+-- Xoá lời gửi qua biểu mẫu lưu bút đã đóng (ADR-0007). Giữ bảng rỗng.
+DELETE FROM luu_but;
 `,
 ];
 

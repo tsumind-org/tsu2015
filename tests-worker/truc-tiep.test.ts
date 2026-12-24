@@ -89,20 +89,30 @@ describe('trực tiếp', () => {
 });
 
 describe('dữ liệu', () => {
-  it('nâng cấp chạy lại không mất gì; lời đã nhận trước đây còn nguyên', async () => {
+  it('nâng từ bản 2 lên bản 3 xoá lời gửi qua biểu mẫu cũ, giữ lượt xem', async () => {
+    await sql('DELETE FROM phien_ban WHERE so > 2');
     await sql("INSERT INTO luu_but (ten, loi, tao_luc, doi_luc) VALUES ('a', 'x', 1, 1)");
+    await sql("INSERT INTO luot_xem VALUES ('2026-12-24', '/', 5)");
     await runInDurableObject(phong(), (_, ctx) => nangCap(ctx.storage));
+    expect(await soDong('luu_but')).toBe(0);
+    expect(await sql('SELECT so FROM luot_xem')).toEqual([{ so: 5 }]);
     expect(await soDong('phien_ban')).toBe(LUOC_DO.length);
-    expect(await soDong('luu_but')).toBe(1);
   });
 
-  it('lượt dọn cuối xoá mã băm IP còn sót, không đụng lời đã nhận', async () => {
+  it('chạy nâng cấp lần nữa thì không làm gì', async () => {
+    await sql("INSERT INTO luot_xem VALUES ('2026-12-24', '/', 5)");
+    await runInDurableObject(phong(), (_, ctx) => nangCap(ctx.storage));
+    expect(await soDong('phien_ban')).toBe(LUOC_DO.length);
+    expect(await soDong('luot_xem')).toBe(1);
+  });
+
+  it('lượt dọn cuối xoá mã băm IP còn sót, không đụng lượt xem', async () => {
     await sql("INSERT INTO gioi_han VALUES ('m', 1)");
-    await sql("INSERT INTO luu_but (ten, loi, tao_luc, doi_luc) VALUES ('a', 'x', 1, 1)");
+    await sql("INSERT INTO luot_xem VALUES ('2026-12-24', '/', 5)");
     await runInDurableObject(phong(), (_, ctx) => ctx.storage.setAlarm(Date.now() + 60_000));
     expect(await runDurableObjectAlarm(phong())).toBe(true);
     expect(await soDong('gioi_han')).toBe(0);
-    expect(await soDong('luu_but')).toBe(1);
+    expect(await soDong('luot_xem')).toBe(1);
   });
 
   it('mã băm IP đổi theo ngày', async () => {
