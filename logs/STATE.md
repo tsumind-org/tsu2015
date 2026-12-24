@@ -5,8 +5,7 @@
 
 ## Chờ chủ dự án
 
-1. `[OWNER]` **Token Cloudflare hết hạn sau 90 ngày** (khoảng 24/03/2027): tạo lại theo `docs/HA_TANG.md` mục 1.
-2. `[OWNER]` Không gấp: xoá tài nguyên thừa (`docs/HA_TANG.md` mục 4); quyết định có xoá lời gửi qua biểu mẫu cũ không (ADR-0007).
+1. `[OWNER]` Không gấp: xoá tài nguyên thừa (`docs/HA_TANG.md` mục 4); quyết định có xoá lời gửi qua biểu mẫu cũ không (ADR-0007).
 
 ## Hàng đợi task (làm từ trên xuống)
 
