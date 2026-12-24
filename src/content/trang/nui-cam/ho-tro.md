@@ -6,7 +6,7 @@ titleGoc: Hỗ trợ
 order: 3
 tepGoc: HoTro.html
 moTa: Trang Hỗ trợ của website đồ án Núi Cấm năm 2015 - biểu mẫu liên hệ chỉ để trưng bày, không tiếp nhận dữ liệu.
-anh: [nui-cam-congvaocaptreo, nui-cam-dc, nui-cam-dt, nui-cam-email]
+anh: [nui-cam-congvaocaptreo]
 bieuMauTrungBay: true
 nguon: []
 ---
@@ -21,9 +21,6 @@ và đảm bảo uy tín nhất.
 
 **LIÊN HỆ:**
 
-_Thông tin liên hệ của bản 2015 (tên, số điện thoại, email, địa chỉ lớp học) đã được lược bỏ để bảo vệ dữ liệu cá nhân._
 Liên hệ về Tsu 2015: [tsumind.com](https://tsumind.com).
 
-**Gửi Email:** (Tên\*, Email\*, Tiêu đề\*, Nội dung\*)
-
-_\*Lưu ý: Những phần có dấu \* chỉ là nội dung minh họa, không có công dụng tiếp nhận._ (ghi chú nguyên văn từ bản 2015)
+_\*Lưu ý: Những phần có dấu \* chỉ là nội dung minh họa, không có công dụng tiếp nhận._

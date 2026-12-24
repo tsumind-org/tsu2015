@@ -11,7 +11,6 @@ anh: [nui-cam-tintuc]
 nguon:
   - ten: Báo Người Lao Động Online (NLĐO), tháng 9/2015
     url: https://nld.com.vn
-    ghiChu: Bản 2015 chép toàn bài. Nay chỉ giữ trích dẫn đoạn mở đầu; chưa tìm lại được địa chỉ bài gốc nên liên kết trang chủ báo.
 ---
 
 # Hồ chứa nước trên Núi Cấm an toàn
@@ -22,5 +21,3 @@ nguon:
 > \- Trích Báo Người Lao Động Online (NLĐO), 2015
 
 ![Ảnh minh hoạ: mặt hồ Thủy Liêm trên núi Cấm](../../../assets/goc/nui-cam/ho-thuy-liem.jpg)
-
-Bài báo đầy đủ thuộc bản quyền của tòa soạn; vui lòng đọc tại trang báo.

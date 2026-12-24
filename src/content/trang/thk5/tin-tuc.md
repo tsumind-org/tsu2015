@@ -11,7 +11,6 @@ anh: [thk5-uudainuicam]
 nguon:
   - ten: Báo An Giang Online (AGO), năm 2015
     url: https://baoangiang.com.vn
-    ghiChu: Bản 2015 chép toàn bài kèm ảnh. Nay chỉ giữ 1 câu trích (PLAN Q4); chưa tìm lại được địa chỉ bài gốc nên liên kết trang chủ báo. Ảnh bài báo đã gỡ.
 ---
 
 # Nhiều ưu đãi thu hút du khách đến núi Cấm
@@ -20,5 +19,3 @@ nguon:
 > hiện chính sách ưu đãi dành cho các đơn vị lữ hành và công ty du lịch, khách đoàn…_
 >
 > \- Trích Báo An Giang Online (AGO), 2015
-
-Bài báo đầy đủ thuộc bản quyền của tòa soạn; vui lòng đọc tại trang báo.

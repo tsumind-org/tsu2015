@@ -12,7 +12,7 @@ lên website).
 | Nhóm | Số lượng | Quyết định |
 | --- | --- | --- |
 | Trang HTML | 13 (Núi Cấm 4, 20/11 4, THK5 5) | Nội dung -> `src/content/trang/<site>/*.md` (mục 2) |
-| Ảnh JPG/PNG/GIF | 72 tệp + 1 tham chiếu gãy (`image/AnhBanner1.jpg`) | 39 Thay, 34 Gỡ, 0 Giữ (mục 3) |
+| Ảnh JPG/PNG/GIF | 72 tệp + 1 tham chiếu gãy (`image/AnhBanner1.jpg`) | 36 Thay, 37 Gỡ, 0 Giữ (mục 3) |
 | Flash `.swf` (+ `.fla` nguồn) | 12 `.swf`, 11 `.fla` + 1 Flash nhúng ngoài | Viết lại bằng Canvas/CSS ở P4 (mục 4) |
 | Nhạc `.mp3` | 2 | Gỡ, chỉ dẫn nơi nghe (mục 5) |
 | Khác | `data.xml`, `swfobject.js`, `CODE SAO RƠI.txt`, 2 `.doc`, phông `.ttf` + `.zip` | mục 5 |
@@ -114,10 +114,10 @@ trang chủ) -> menu dùng chung theo site, trỏ đúng trang.
 | `image/Banner5.jpg` | 800x526 | Thay | `tuong-phat-di-lac` | Ảnh 2015 lấy từ web khác, không rõ tác giả/giấy phép (kích thước thumbnail tìm kiếm ảnh hoặc ảnh của trang du lịch) - thay ảnh giấy phép mở cùng chủ đề. |
 | `image/Banner6.jpg` | 263x192 | Thay | `duong-len-nui-cam` | Ảnh 2015 lấy từ web khác, không rõ tác giả/giấy phép (kích thước thumbnail tìm kiếm ảnh hoặc ảnh của trang du lịch) - thay ảnh giấy phép mở cùng chủ đề. |
 | `image/CongVaoCapTreo.jpg` | 259x194 | Thay | `lam-vien-nui-cam` | Ảnh 2015 lấy từ web khác, không rõ tác giả/giấy phép (kích thước thumbnail tìm kiếm ảnh hoặc ảnh của trang du lịch) - thay ảnh giấy phép mở cùng chủ đề. |
-| `image/DC.png` | 16x16 | Thay | `icon-svg-p2` | Biểu tượng 16px lấy từ web, đi kèm khối liên hệ có thông tin cá nhân (đã gỡ) - P2 dùng biểu tượng SVG tự vẽ nếu cần. |
-| `image/DT.png` | 16x16 | Thay | `icon-svg-p2` | Biểu tượng 16px lấy từ web, đi kèm khối liên hệ có thông tin cá nhân (đã gỡ) - P2 dùng biểu tượng SVG tự vẽ nếu cần. |
+| `image/DC.png` | 16x16 | Gỡ | - | Biểu tượng 16px lấy từ web, đi kèm khối liên hệ có thông tin cá nhân (đã gỡ). |
+| `image/DT.png` | 16x16 | Gỡ | - | Biểu tượng 16px lấy từ web, đi kèm khối liên hệ có thông tin cá nhân (đã gỡ). |
 | `image/DuongLenNui.jpg` | 107x80 | Gỡ | - | Ảnh nhỏ 107x80 không trang nào dùng; nguồn web không rõ quyền. |
-| `image/Email.png` | 16x16 | Thay | `icon-svg-p2` | Biểu tượng 16px lấy từ web, đi kèm khối liên hệ có thông tin cá nhân (đã gỡ) - P2 dùng biểu tượng SVG tự vẽ nếu cần. |
+| `image/Email.png` | 16x16 | Gỡ | - | Biểu tượng 16px lấy từ web, đi kèm khối liên hệ có thông tin cá nhân (đã gỡ). |
 | `image/GioiThieu1.jpg` | 800x480 | Thay | `nui-cam-an-giang` | Ảnh 2015 lấy từ web khác, không rõ tác giả/giấy phép (kích thước thumbnail tìm kiếm ảnh hoặc ảnh của trang du lịch) - thay ảnh giấy phép mở cùng chủ đề. |
 | `image/GioiThieu2.jpg` | 800x526 | Thay | `tuong-phat-di-lac` | Ảnh 2015 lấy từ web khác, không rõ tác giả/giấy phép (kích thước thumbnail tìm kiếm ảnh hoặc ảnh của trang du lịch) - thay ảnh giấy phép mở cùng chủ đề. |
 | `image/LOGO1.jpg` | 210x240 | Gỡ | - | Logo nhãn hiệu bên thứ ba ("Miền Phù Sa"), không trang nào dùng. |
@@ -184,7 +184,7 @@ Thông số sao rơi lấy từ `CODE SAO RƠI.txt`; thông số banner lấy t�
 ## 6. Việc để lại cho Phase sau
 
 - P2: hiển thị ghi công ảnh Commons (tác giả, giấy phép, liên kết) gần ảnh hoặc trang "Nguồn & bản quyền"; minh hoạ SVG
-  cho 20/11 (`minh-hoa-svg-20-11-p2`), banner THK5 bằng CSS (`banner-css-p2`), biểu tượng SVG (`icon-svg-p2`); cài
+  cho 20/11 (`minh-hoa-svg-20-11-p2`), banner THK5 bằng CSS (`banner-css-p2`); cài
   `@fontsource/dancing-script`; trang `/ve-do-an` nêu rõ khác biệt so với bản 2015 (ảnh mở, văn bản rút gọn, đã gỡ dữ liệu cá nhân).
 - P4: xem khung hình từng `.swf` ở máy (không commit ảnh khung hình chứa nội dung bên thứ ba), dựng lại theo bảng mục 4.
 - P8: rà lại toàn bộ bảng này trước phát hành (`LEGAL_COMPLIANCE.md`).

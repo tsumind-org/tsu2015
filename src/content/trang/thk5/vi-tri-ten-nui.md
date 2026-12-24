@@ -14,7 +14,7 @@ nguon:
     tacGia: Các tác giả Wikipedia
     giayPhep: CC BY-SA 3.0
     giayPhepUrl: https://creativecommons.org/licenses/by-sa/3.0/
-    ghiChu: Nội dung trang lấy từ bài Wikipedia; trích dẫn dài của GS. Nguyễn Văn Hầu (có trong bài) rút còn 1 câu.
+    ghiChu: Có lược bớt, chia sẻ lại theo CC BY-SA 3.0.
 ---
 
 [Tìm hiểu Nguồn gốc](/thk5/vi-tri-ten-nui/) &nbsp; [Tìm hiểu Danh thắng](/thk5/danh-thang/)

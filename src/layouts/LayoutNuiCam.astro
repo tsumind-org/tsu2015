@@ -21,8 +21,6 @@ import type { PropsSite } from './kieu';
 type Props = PropsSite;
 const { trang, site, menu, hienTai, anh, banner, ghiCong, chuChay, coH1 } = Astro.props;
 const d = trang.data;
-const icon = anh.filter((a) => a.loai === 'tu-lam' && a.kieu === 'icon-svg-p2');
-const anhKhac = anh.filter((a) => !(a.loai === 'tu-lam' && a.kieu === 'icon-svg-p2'));
 ---
 
 <Goc title={`${d.title} - ${site.data.ten}`} description={d.moTa} lop="trang-nc">
@@ -47,21 +45,6 @@ const anhKhac = anh.filter((a) => !(a.loai === 'tu-lam' && a.kieu === 'icon-svg-
           <slot />
           {d.bieuMauTrungBay && <BieuMauTrungBay loai="ho-tro" />}
           {
-            icon.length > 0 && (
-              <ul class="nc-lien-he">
-                {icon.map((a) => (
-                  <li>
-                    <AnhKhungHien anh={a} rong={16} cao={16} />
-                    <span>
-                      {a.id.endsWith('-dt') ? 'Điện thoại' : a.id.endsWith('-email') ? 'Email' : 'Địa chỉ'}: (đã lược bỏ -
-                      dữ liệu cá nhân năm 2015)
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            )
-          }
-          {
             d.duongDan === 'ho-tro' && (
               <p class="nc-thanh-vien">
                 <span>Các thành viên</span>
@@ -69,11 +52,10 @@ const anhKhac = anh.filter((a) => !(a.loai === 'tu-lam' && a.kieu === 'icon-svg-
               </p>
             )
           }
-          {anhKhac.map((a) => <AnhKhungHien anh={a} rong={300} />)}
+          {anh.map((a) => <AnhKhungHien anh={a} rong={300} />)}
         </main>
         <aside class="nc-cot-phai" aria-label="Liên kết">
           <p><strong>Liên kết</strong></p>
-          <p class="ghi-chu">Bản 2015 có 4 ảnh liên kết doanh nghiệp và 2 bản đồ nhúng - đã thay bằng liên kết thường.</p>
           <ul>
             <li><a href="https://vi.wikipedia.org/wiki/An_Giang" rel="noopener noreferrer external">Trung tâm Hành chính Tỉnh An Giang</a></li>
             <li>
@@ -181,26 +163,8 @@ const anhKhac = anh.filter((a) => !(a.loai === 'tu-lam' && a.kieu === 'icon-svg-
     margin-bottom: 12px;
   }
 
-  .nc-cot-phai .ghi-chu {
-    color: var(--mau-chu);
-  }
-
   .nc-cot-phai :global(svg) {
     margin: 0 auto;
-  }
-
-  .nc-lien-he {
-    list-style: none;
-    padding: 0;
-    display: grid;
-    gap: 6px;
-    justify-content: center;
-  }
-
-  .nc-lien-he li {
-    display: flex;
-    align-items: center;
-    gap: 6px;
   }
 
   @media (max-width: 767px) {

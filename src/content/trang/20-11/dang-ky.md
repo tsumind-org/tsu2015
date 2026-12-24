@@ -13,8 +13,4 @@ nguon: []
 
 # ĐĂNG KÝ
 
-_Biểu mẫu năm 2015 gồm các ô: Họ và tên, Tên đăng nhập, Mật khẩu, Nhập lại mật khẩu, Email, Giới tính, Ngày sinh và hai
-nút “Đăng Ký”, “Nhập lại”._
-
-Đây là bản trưng bày: các ô đã vô hiệu, không gửi đi đâu và không lưu dữ liệu. Tsu 2015 không có tài khoản hay đăng
-nhập cho khách.
+Đây là bản trưng bày: các ô đã vô hiệu, không gửi và không lưu dữ liệu.

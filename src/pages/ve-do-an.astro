@@ -1,5 +1,5 @@
 ---
-/** Về đồ án: bối cảnh, công nghệ 2015 so với 2026, khác biệt so với bản gốc, bản quyền và nguồn. */
+/** Về đồ án: bối cảnh, công nghệ 2015 so với 2026, bản quyền và nguồn. */
 import { getCollection } from 'astro:content';
 import LayoutCong from '../layouts/LayoutCong.astro';
 import { duongDanTrang } from '../lib/duong-dan';
@@ -9,22 +9,21 @@ const THU_TU = ['nui-cam', '20-11', 'thk5'];
 const trang = (await getCollection('trang')).sort(
   (a, b) => THU_TU.indexOf(a.data.site) - THU_TU.indexOf(b.data.site) || a.data.order - b.data.order,
 );
-const hieuUng = await getCollection('hieu-ung');
+const hieuUng = (await getCollection('hieu-ung')).filter((h) => h.data.thayBang !== 'khong');
 const anhMo = (await getCollection('anh-mo')).sort((a, b) => a.data.alt.localeCompare(b.data.alt, 'vi'));
 const CACH: Record<string, string> = {
   canvas: 'Canvas + TypeScript',
   css: 'CSS animation',
   svg: 'SVG',
-  khong: 'Không làm lại (nội dung bên thứ ba)',
 };
 const nguonVanBan = trang.flatMap((t) => t.data.nguon.map((n) => ({ trang: t, n })));
 ---
 
 <LayoutCong
   title="Về đồ án"
-  description="Bối cảnh 3 website đồ án năm 2015, công nghệ 2015 so với 2026, những gì Tsu 2015 đã thay đổi so với bản gốc, bản quyền và nguồn."
+  description="Bối cảnh 3 website đồ án năm 2015, công nghệ 2015 so với 2026, 13 trang gốc, bản quyền và nguồn."
   tieuDe="Về đồ án"
-  phuDe="Năm 2015 làm web thế nào - và Tsu 2015 đã thay đổi gì"
+  phuDe="Năm 2015 làm web thế nào?"
 >
   <h1 class="an-nhin">Về đồ án Tsu 2015</h1>
 
@@ -50,22 +49,11 @@ const nguonVanBan = trang.flatMap((t) => t.data.nguon.map((n) => ({ trang: t, n 
         <tr><th scope="row">Hiệu ứng</th><td>Flash <code>.swf</code> (ActionScript 2)</td><td>CSS/Canvas/TypeScript, tắt được</td></tr>
         <tr><th scope="row">Quảng cáo trôi</th><td>JavaScript <code>setTimeout</code> 1 ms + <code>document.write</code></td><td>Cột “quảng cáo giả lập” bằng CSS, 0 JavaScript</td></tr>
         <tr><th scope="row">Phông tiêu đề</th><td>Thư pháp cài trên máy (không nhúng)</td><td>Dancing Script (SIL OFL) tự lưu trữ</td></tr>
-        <tr><th scope="row">Ảnh</th><td>Ảnh sưu tầm trên web</td><td>Ảnh giấy phép mở (Wikimedia Commons) hoặc minh hoạ tự vẽ, AVIF/WebP</td></tr>
-        <tr><th scope="row">Lưu trữ</th><td>Thư mục trên máy, nộp bài</td><td>Cloudflare Workers, chi phí 0 đồng</td></tr>
+        <tr><th scope="row">Ảnh</th><td>JPG, PNG, GIF</td><td>AVIF, WebP, SVG</td></tr>
+        <tr><th scope="row">Lưu trữ</th><td>Thư mục trên máy, nộp bài</td><td>Cloudflare Workers</td></tr>
       </tbody>
     </table>
   </section>
-
-  <h2 id="khac-biet">Khác biệt so với bản 2015</h2>
-  <ul>
-    <li>Ảnh lấy từ web khác (không rõ tác giả, giấy phép) được thay bằng ảnh giấy phép mở có ghi công, hoặc minh hoạ SVG tự vẽ đúng kích thước gốc.</li>
-    <li>Văn bản bên thứ ba (bài báo, bài thơ, lời bài hát, bài văn sưu tầm) chỉ giữ trích dẫn ngắn kèm nguồn; nhạc nền đã gỡ, thay bằng chỉ dẫn nơi nghe.</li>
-    <li>Quảng cáo bên ngoài, Flash nhúng từ website khác, ảnh lưu trên dịch vụ ngoài và bản đồ nhúng đã gỡ (bảo mật, quyền riêng tư).</li>
-    <li>Dữ liệu cá nhân (họ tên, số điện thoại, email, lớp, trường) đã lược bỏ; tác giả chỉ ghi TsuMIND.</li>
-    <li>Biểu mẫu “Hỗ trợ” và “Đăng ký” chỉ trưng bày, đã vô hiệu, không thu thập dữ liệu nào.</li>
-    <li>Liên kết hỏng của bản gốc (mục menu trỏ <code>#</code>) giữ nguyên hiển thị nhưng không bấm được; menu thống nhất trong từng site.</li>
-    <li>Một số màu chữ chỉnh đậm nhẹ để đủ độ tương phản đọc được (WCAG 2.1 AA).</li>
-  </ul>
 
   <h2 id="trang-goc">13 trang gốc</h2>
   <section class="cuon-bang" tabindex="0" aria-label="Bảng: Đối chiếu trang 2015 và đường dẫn mới">
@@ -117,7 +105,7 @@ const nguonVanBan = trang.flatMap((t) => t.data.nguon.map((n) => ({ trang: t, n 
     <a href="https://openfontlicense.org" rel="noopener noreferrer license external">SIL Open Font License 1.1</a>.
   </p>
   <h3>Ảnh giấy phép mở</h3>
-  <p class="ghi-chu">Ảnh được thu nhỏ và đổi định dạng (AVIF/WebP), đã xoá siêu dữ liệu.</p>
+  <p class="ghi-chu">Ảnh được thu nhỏ và đổi định dạng (AVIF/WebP).</p>
   <ul>
     {
       anhMo.map((a) => (

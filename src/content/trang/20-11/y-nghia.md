@@ -14,9 +14,9 @@ nguon:
     tacGia: Các tác giả Wikipedia
     giayPhep: CC BY-SA 3.0
     giayPhepUrl: https://creativecommons.org/licenses/by-sa/3.0/
-    ghiChu: Mục “Lịch sử” lấy từ bài Wikipedia; nội dung mục này có lược bớt một câu, được chia sẻ lại theo CC BY-SA 3.0.
+    ghiChu: Mục “Lịch sử”, có lược bớt, chia sẻ lại theo CC BY-SA 3.0.
   - ten: Mục “Ý nghĩa” sưu tầm năm 2015
-    ghiChu: Chưa xác định nguồn; bản 2015 chép bài dài. Nay chỉ giữ tóm lược các mốc sự kiện (dữ kiện lịch sử) và 1 câu trích.
+    ghiChu: Chưa rõ nguồn.
 ---
 
 [Lịch sử ngày Nhà giáo Việt Nam](#lịch-sử) --- [Ý nghĩa ngày Nhà giáo Việt Nam](#ý-nghĩa)
