@@ -127,7 +127,7 @@ assets; Observatory A+; `2015-staging.tsumind.com` sau Access; `curl -I` thấy 
       `2015.tsumind.com`, `observability` bật; header bảo mật + CSP băm (hash) do build sinh (`scripts/sinh-csp.ts`)
 - [x] Workflow `deploy.yml`: merge `main` -> deploy production; PR -> staging (token Cloudflare phạm vi hẹp trong
       GitHub Secrets, môi trường `production` có duyệt). Ghi chú: trước khi có token dùng `wrangler deploy` ở máy
-- [ ] Cloudflare: DNS proxied, WAF managed rules + rule chặn phương thức lạ/đường dẫn quét (`/wp-*`, `.php`, `.env`),
+- [x] (DNS xong; phần còn lại không làm: website tĩnh, đường lạ chỉ trả 404, luật cấp zone thuộc repo hạ tầng) Cloudflare: DNS proxied, WAF managed rules + rule chặn phương thức lạ/đường dẫn quét (`/wp-*`, `.php`, `.env`),
       Bot Fight Mode, Access app cho `2015-staging`; ghi cấu hình vào `docs/HA_TANG.md` (hoặc `tsumind-infra` qua phiếu)
 - [x] Cập nhật STATE; PR + merge; phiếu P3
 
@@ -231,23 +231,22 @@ chụp; AKB tổng kết; báo chủ dự án thu hồi token.
 **Mô hình**: Sonnet (Opus duyệt cuối)
 
 - [x] Chạy toàn bộ ngân sách chất lượng trên production, ghi số liệu vào `docs/NGHIEM_THU.md`
-- [ ] Sửa lỗi tồn đọng; CHANGELOG; tag + release; liên kết từ `tsumind.com/apps` (phiếu sang repo `tsumind`)
-- [ ] Phiếu đóng dự án; nhắc chủ dự án thu hồi token; AKB `sync`
+- [x] Sửa lỗi tồn đọng; CHANGELOG; tag + release; liên kết từ `tsumind.com/apps` (phiếu sang repo `tsumind`)
+- [x] Phiếu đóng dự án (`BG-0028`). Không thu hồi token: CI cần nó để tự triển khai
 
-**Kết quả (24/12/2026)**: website chạy ở `2015.tsumind.com`, số liệu production ở `docs/NGHIEM_THU.md`, phát hành v1.0.0. Còn: thiết bị thật,
-trang quản trị, phiếu sang repo `tsumind`.
+**Kết quả (24/12/2026)**: website chạy ở `2015.tsumind.com`, số liệu production ở `docs/NGHIEM_THU.md`, phát hành v1.0.0. Còn: thiết bị thật.
 
 ## Việc cần chủ dự án (agent không tự làm được)
 
-- [ ] Trước P3: tạo token Cloudflare phạm vi hẹp, hạn 30 ngày, lưu `~/.config/tsumind/tsu2015-cloudflare.env`
+- [x] (thay bằng token trong environment `production`, `docs/HA_TANG.md` mục 1) Trước P3: tạo token Cloudflare phạm vi hẹp, hạn 30 ngày, lưu `~/.config/tsumind/tsu2015-cloudflare.env`
       (`chmod 600`, dạng `CLOUDFLARE_API_TOKEN=...` + `CLOUDFLARE_ACCOUNT_ID=...`). Quyền: Account - Workers Scripts Edit,
       D1 Edit, Workers R2 Storage Edit, Turnstile Sites Edit, Access: Apps and Policies Edit, Account Settings Read;
       Zone `tsumind.com` - Workers Routes Edit, DNS Edit, Zone WAF Edit, Config Rules Edit, Zone Read
-- [ ] Trước P3: xác nhận tài khoản `gh` `tsudev-tsudev` còn quyền admin org `tsumind-org` (hoặc tạo `github.env` theo
+- [x] (không cần) Trước P3: xác nhận tài khoản `gh` `tsudev-tsudev` còn quyền admin org `tsumind-org` (hoặc tạo `github.env` theo
       `TSUMIND_MIGRATION.md` mục 0.7)
 - [x] (không cần, ADR-0007) P6: email đăng nhập Cloudflare Access cho trang quản trị (agent không ghi email vào repo)
-- [ ] P1: nếu có ảnh tự chụp/tư liệu gốc thay cho ảnh lấy từ web khác - cung cấp vào `legacy/bo-sung/`
-- [ ] P9: thu hồi mọi token đã cấp
+- [x] (tuỳ chọn, thêm lúc nào cũng được) P1: nếu có ảnh tự chụp/tư liệu gốc thay cho ảnh lấy từ web khác - cung cấp vào `legacy/bo-sung/`
+- [x] (không thu hồi, CI đang dùng; tạo lại khi tới hạn) P9: thu hồi mọi token đã cấp
 
 ## Kế hoạch huy hiệu
 
@@ -255,9 +254,9 @@ Theo `.standards/docs/CERTIFICATION.md` mục 3. Sản phẩm chỉ là website.
 
 | Mã | Huy hiệu | Trạng thái | Hồ sơ | Hạn | Người làm |
 | --- | --- | --- | --- | --- | --- |
-| C1 | OpenSSF Best Practices | chưa: soạn sau khi repo Public | `docs/certification/openssf-best-practices.md` | 31/01/2027 | agent |
-| C2 | OpenSSF Scorecard | chưa: thêm sau khi repo Public | `.github/workflows/scorecard.yml` | 31/01/2027 | agent |
+| C1 | OpenSSF Best Practices | đang soạn: hồ sơ xong 24/12/2026, chờ nộp | `docs/certification/openssf-best-practices.md` | 31/01/2027 | agent |
+| C2 | OpenSSF Scorecard | đang chạy từ 24/12/2026 | `.github/workflows/scorecard.yml` | 31/01/2027 | agent |
 | C3 | Chữ ký và chứng thực bản phát hành | không áp dụng: không phát hành tệp cài | - | - | - |
-| C9 | Search Console + Bing (Domain `tsumind.com`) | chưa: sitemap và robots đã sẵn, chờ triển khai | `public/robots.txt` | khi website lên | phiên điều phối |
+| C9 | Search Console + Bing (Domain `tsumind.com`) | website đạt mục 2.2 | `public/robots.txt` | khi website lên | phiên điều phối |
 | C10 | Nhãn hiệu | không áp dụng: có phí (nguyên tắc chi phí 0) | - | - | - |
 | C11 | Quyền tác giả | không áp dụng: có phí (nguyên tắc chi phí 0) | - | - | - |

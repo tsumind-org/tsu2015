@@ -1,6 +1,6 @@
 # Nghiệm thu Tsu 2015
 
-Đo ngày 24/12/2026. ZAP và Semgrep đo ở v1.0.0; số còn lại là v1.1.0.
+Đo ngày 24/12/2026. ZAP quét chủ động đo ở v1.0.0; số còn lại là v1.1.0.
 
 ## Production, `https://2015.tsumind.com`
 
@@ -11,6 +11,7 @@
 | Header: CSP, HSTS, COOP, CORP, `Permissions-Policy`, `nosniff` | đủ |
 | MDN Observatory | A+, 140 điểm |
 | WebSocket: bộ đếm và số người đang xem | chạy ở cả hai trình duyệt |
+| OWASP ZAP 2.17.1, quét thụ động (v1.1.0) | 0 cảnh báo từ mức thấp trở lên, 2 mục thông tin |
 | Liên kết tới GitHub trên website (`quet-lien-ket-web.py`) | 0 |
 
 | Trang | Lighthouse | LCP | CLS | Dung lượng |
@@ -44,4 +45,3 @@ CI trên `main` xanh, gồm WebKit (Safari) 1366 và 360, OSV-Scanner và CodeQL
 ## Chưa kiểm
 
 - [ ] Thiết bị thật (Safari trên iPhone và Mac, Chrome trên Android, Edge trên Windows).
-- [ ] ZAP trên production (đã quét bản chạy ở máy).
