@@ -1,0 +1,36 @@
+# Việc một lần, gỡ tệp này sau khi xong. Chạy tay: mặc định chỉ kiểm, `xoa` mới xoá.
+name: Dọn tài nguyên thừa
+
+on:
+  workflow_dispatch:
+    inputs:
+      xoa:
+        description: Xoá widget Turnstile và secret không còn dùng
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  don:
+    name: Dọn tài nguyên thừa
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    environment: production
+    concurrency:
+      group: trien-khai
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '26.15.0'
+      - run: node scripts/don-tai-nguyen.mjs
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          XOA: ${{ inputs.xoa }}
