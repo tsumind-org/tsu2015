@@ -5,7 +5,7 @@
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { CSP_LUU_BUT, CSP_TRANG, TIEU_DE_CHUNG } from '../src/worker/tieu-de.ts';
+import { CSP_TRANG, TIEU_DE_CHUNG } from '../src/worker/tieu-de.ts';
 
 /** Lỗi nội tuyến trong một trang HTML. Khối dữ liệu JSON-LD không phải mã chạy nên được phép. */
 export function kiemNoiTuyen(html: string): string[] {
@@ -33,9 +33,6 @@ export function noiDungHeaders(): string {
     '/*',
     ...chung,
     `  Content-Security-Policy: ${CSP_TRANG}`,
-    '/guestbook/*',
-    '  ! Content-Security-Policy',
-    `  Content-Security-Policy: ${CSP_LUU_BUT}`,
     '/_astro/*',
     '  Cache-Control: public, max-age=31536000, immutable',
     '/sw.js',

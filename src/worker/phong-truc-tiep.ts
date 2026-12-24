@@ -1,19 +1,15 @@
 import { DurableObject } from 'cloudflare:workers';
-import type { LoiLuuBut, TinTrucTiep } from '../chung/luu-but';
-import { NGAY_MS } from './bam-ip';
-import type { CauLenh, Dong } from './kho';
+import type { TinTrucTiep } from '../chung/tin';
 import { nangCap } from './luoc-do';
 import type { Env } from './moi-truong';
 
 export const TOI_DA_MOI_IP = 12;
 const TOI_DA_TONG = 5000;
 const GOP_MS = 100;
-/** Lời đã ẩn được xoá hẳn sau 30 ngày (nêu ở /privacy/). */
-export const GIU_LOI_AN_MS = 30 * NGAY_MS;
 
 /**
- * Một phòng cho cả website: giữ dữ liệu trong SQLite của chính nó (gọi qua kho.ts), đếm người đang xem theo trang và phát tin. WebSocket Hibernation nên phòng ngủ khi không có
- * tin. Alarm thay cron để dọn dữ liệu hết hạn (tài khoản đã dùng hết số cron miễn phí).
+ * Một phòng cho cả website: giữ số lượt xem trong SQLite của chính nó, đếm người đang xem theo trang và báo cho các tab. Dùng
+ * WebSocket Hibernation nên phòng ngủ khi không có tin.
  */
 export class PhongTrucTiep extends DurableObject<Env> {
   private hen: ReturnType<typeof setTimeout> | undefined;
@@ -78,36 +74,26 @@ export class PhongTrucTiep extends DurableObject<Env> {
     }
   }
 
-  /** Chạy các lệnh trong một giao dịch. Chỉ Worker có binding PHONG gọi được. */
-  chayLenh(ds: CauLenh[]): Dong[][] {
-    return this.ctx.storage.transactionSync(() => ds.map(({ sql, ts }) => this.ctx.storage.sql.exec<Dong>(sql, ...ts).toArray()));
+  thongKe(homNay: string): { total: number; today: number; online: number } {
+    const dem = this.ctx.storage.sql
+      .exec<{ total: number; today: number }>(
+        'SELECT coalesce(sum(so), 0) AS total, coalesce(sum(CASE WHEN ngay = ? THEN so END), 0) AS today FROM luot_xem',
+        homNay,
+      )
+      .one();
+    return { ...dem, online: this.dangMo().length };
   }
 
-  dem(): number {
-    return this.dangMo().length;
+  demLuot(ngay: string, trang: string): void {
+    this.ctx.storage.sql.exec(
+      'INSERT INTO luot_xem (ngay, trang, so) VALUES (?, ?, 1) ON CONFLICT (ngay, trang) DO UPDATE SET so = so + 1',
+      ngay,
+      trang,
+    );
   }
 
-  phatLoi(entry: LoiLuuBut): void {
-    for (const w of this.dangMo()) this.gui(w, { type: 'entry', entry });
-  }
-
-  goLoi(id: number): void {
-    for (const w of this.dangMo()) this.gui(w, { type: 'removed', id });
-  }
-
-  /** Bảo đảm có một lượt dọn trong vòng 24 giờ tới. */
-  async henDon(): Promise<void> {
-    if ((await this.ctx.storage.getAlarm()) === null) await this.ctx.storage.setAlarm(Date.now() + NGAY_MS);
-  }
-
-  override async alarm(): Promise<void> {
-    const nay = Date.now();
-    const { sql } = this.ctx.storage;
-    sql.exec('DELETE FROM gioi_han WHERE tao_luc < ?', nay - NGAY_MS);
-    sql.exec("DELETE FROM luu_but WHERE trang_thai = 'an' AND doi_luc < ?", nay - GIU_LOI_AN_MS);
-    const con = sql
-      .exec<{ so: number }>("SELECT (SELECT count(*) FROM gioi_han) + (SELECT count(*) FROM luu_but WHERE trang_thai = 'an') AS so")
-      .one().so;
-    if (con) await this.ctx.storage.setAlarm(nay + NGAY_MS / 24);
+  /** Lượt dọn đã hẹn từ thời sổ lưu bút còn nhận lời: xoá mã băm IP còn sót rồi thôi, không hẹn lại (ADR-0007). */
+  override alarm(): void {
+    this.ctx.storage.sql.exec('DELETE FROM gioi_han');
   }
 }

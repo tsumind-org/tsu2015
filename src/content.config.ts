@@ -125,4 +125,14 @@ const hieuUng = defineCollection({
   }),
 });
 
-export const collections = { trang, 'anh-mo': anhMo, 'anh-goc': anhGoc, site, 'hieu-ung': hieuUng };
+/** Sổ lưu bút: thêm lời bằng cách sửa `luu-but.json` rồi triển khai (ADR-0007). */
+const luuBut = defineCollection({
+  loader: file('src/content/luu-but.json'),
+  schema: z.object({
+    ten: z.string().min(1).max(40),
+    loi: z.string().min(1).max(500),
+    ngay: z.iso.date(),
+  }),
+});
+
+export const collections = { trang, 'anh-mo': anhMo, 'anh-goc': anhGoc, site, 'hieu-ung': hieuUng, 'luu-but': luuBut };

@@ -1,4 +1,4 @@
-import type { TinTrucTiep } from '../chung/luu-but';
+import type { TinTrucTiep } from '../chung/tin';
 
 const CHO_DAU_MS = 1000;
 const CHO_TOI_DA_MS = 60_000;

@@ -2,9 +2,21 @@
 
 Theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/), đánh số theo SemVer.
 
-## [Chưa phát hành]
+## [1.1.0] - 24/12/2026
 
+### Đổi
+
+- Mọi nội dung sửa trong mã nguồn rồi triển khai (ADR-0007).
+- Sổ lưu bút thành trang tĩnh, đọc từ `src/content/luu-but.json`.
 - CI và triển khai chạy Node 26; nâng TypeScript 6, Playwright 1.66 và các công cụ kiểm thử.
+
+### Gỡ
+
+- Trang quản trị, biểu mẫu gửi lưu bút, Turnstile, thông báo động, kho ảnh R2.
+
+### Sửa
+
+- Thanh nút trình chiếu ở `/effects/` không còn đẩy trang khi hiện ra.
 
 ## [1.0.0] - 24/12/2026
 

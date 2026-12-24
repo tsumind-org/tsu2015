@@ -1,7 +1,6 @@
 /** Điểm vào JavaScript của mọi trang: nút Tắt hiệu ứng, ô sao nổi và nạp hiệu ứng khi trang có dùng. */
 import { ganBoDem } from '../truc-tiep/bo-dem';
 import { dangKyNgoaiTuyen } from '../truc-tiep/ngoai-tuyen';
-import { ganThongBao } from '../truc-tiep/thong-bao';
 import { dangTat, datTat, docTat } from './nen';
 
 const BO: Record<string, () => Promise<{ gan(el: never): void }>> = {
@@ -13,7 +12,6 @@ const BO: Record<string, () => Promise<{ gan(el: never): void }>> = {
 
 datTat(docTat());
 ganBoDem();
-ganThongBao();
 dangKyNgoaiTuyen();
 
 // Phím / đưa con trỏ vào ô tìm, trừ khi đang gõ ở ô khác.

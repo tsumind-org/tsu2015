@@ -1,5 +1,7 @@
 # KẾ HOẠCH - Tsu 2015 (bảo tàng số website đồ án thời sinh viên)
 
+> Từ 24/12/2026 (ADR-0007): không có trang quản trị, Access, Turnstile, R2 hay biểu mẫu lưu bút. Các mục P3, P5, P6 về những phần đó giữ lại làm lịch sử.
+
 > Mẫu theo `.standards/docs/AGENT_PROTOCOL.md` mục 4.2. **Một Phase mỗi ngữ cảnh**: xong Phase -> đánh `[x]` -> cập nhật
 > `logs/STATE.md` -> commit (+ push/PR khi đã có remote) -> phiếu bàn giao -> AKB -> DỪNG, báo một dòng
 > `✅ Phase <id> xong. Gõ /clear rồi "tiếp" để sang Phase <id kế>.` Kiến trúc: `docs/adr/ADR-0001-kien-truc-tsu2015.md`.
@@ -178,7 +180,7 @@ lưu bút, sửa thông báo, tải ảnh lên R2 (chỉ JPEG/PNG/WebP/AVIF <= 5
 D1; test xanh.
 **Mô hình**: Opus (xác thực, quyền)
 
-- [ ] Access application + policy (email chủ dự án, phiên 12 giờ, bắt buộc passkey/OTP) - qua API nếu token đủ quyền,
+- [x] (không làm, ADR-0007) Access application + policy (email chủ dự án, phiên 12 giờ, bắt buộc passkey/OTP) - qua API nếu token đủ quyền,
       không thì ghi việc OWNER kèm hướng dẫn từng bước
 - [x] Middleware xác minh Access JWT (`jose`, JWKS cache), CSRF: chỉ nhận `Content-Type: application/json` + kiểm
       `Origin`; mọi thao tác ghi `nhat_ky_quan_tri`
@@ -243,7 +245,7 @@ trang quản trị, phiếu sang repo `tsumind`.
       Zone `tsumind.com` - Workers Routes Edit, DNS Edit, Zone WAF Edit, Config Rules Edit, Zone Read
 - [ ] Trước P3: xác nhận tài khoản `gh` `tsudev-tsudev` còn quyền admin org `tsumind-org` (hoặc tạo `github.env` theo
       `TSUMIND_MIGRATION.md` mục 0.7)
-- [ ] P6: email đăng nhập Cloudflare Access cho trang quản trị (agent không ghi email vào repo)
+- [x] (không cần, ADR-0007) P6: email đăng nhập Cloudflare Access cho trang quản trị (agent không ghi email vào repo)
 - [ ] P1: nếu có ảnh tự chụp/tư liệu gốc thay cho ảnh lấy từ web khác - cung cấp vào `legacy/bo-sung/`
 - [ ] P9: thu hồi mọi token đã cấp
 

@@ -1,8 +1,6 @@
-// Tsu 2015: MỘT Worker phục vụ website tĩnh (dist/) và API công khai. Chỉ /api/* và /media/* chạy mã Worker, mọi đường
-// khác là tệp tĩnh. Trang quản trị là Worker KHÁC (wrangler.quan-tri.jsonc, CONTROL_PLANE.md mục 1).
-// Triển khai bằng `npm run trien-khai` (docs/HA_TANG.md): script tạo R2 nếu chưa có, điền biến vào bản sao rồi triển khai.
-// Dữ liệu nằm trong SQLite của Durable Object (ADR-0006), lược đồ ở src/worker/luoc-do.ts.
-// Bí mật đặt bằng `wrangler secret put`: TURNSTILE_SECRET, BI_MAT_BAM. Tệp này không chứa bí mật.
+// Tsu 2015: MỘT Worker phục vụ website tĩnh (dist/) và API của bộ đếm truy cập. Chỉ /api/* chạy mã Worker, mọi đường khác là tệp
+// tĩnh. Nội dung sửa trong mã nguồn rồi triển khai (ADR-0007). Triển khai bằng CI hoặc `npm run trien-khai` (docs/HA_TANG.md).
+// Số lượt xem nằm trong SQLite của Durable Object, lược đồ ở src/worker/luoc-do.ts. Bí mật BI_MAT_BAM do script tự sinh.
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "tsu2015",
@@ -13,13 +11,11 @@
     "binding": "ASSETS",
     "not_found_handling": "404-page",
     "html_handling": "force-trailing-slash",
-    "run_worker_first": ["/api/*", "/media/*"]
+    "run_worker_first": ["/api/*"]
   },
-  "r2_buckets": [{ "binding": "KHO_ANH", "bucket_name": "tsu2015-anh" }],
   "durable_objects": { "bindings": [{ "name": "PHONG", "class_name": "PhongTrucTiep" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["PhongTrucTiep"] }],
   "ratelimits": [{ "name": "GIOI_HAN_API", "namespace_id": "2015001", "simple": { "limit": 120, "period": 60 } }],
-  "vars": { "TURNSTILE_HOST": "2015.tsumind.com", "TURNSTILE_SITE_KEY": "" },
   // Nhật ký từng lượt gọi giữ header có địa chỉ IP: tắt, chỉ giữ dòng lỗi do mã tự ghi (/privacy/ mục 2).
   "observability": { "enabled": true, "logs": { "enabled": true, "invocation_logs": false } },
   "workers_dev": false,

@@ -1,8 +1,5 @@
-/** Bộ đếm truy cập kiểu 2015 ở chân mọi trang. Tin lưu bút được phát lại thành sự kiện cho trang /guestbook/. */
-import type { TinTrucTiep } from '../chung/luu-but';
+/** Bộ đếm truy cập kiểu 2015 ở chân mọi trang. */
 import { noiTrucTiep } from './ket-noi';
-
-export const SU_KIEN_TIN = 'tsu2015:tin';
 
 const so = (n: number): string => String(n).padStart(6, '0');
 
@@ -24,10 +21,7 @@ export function ganBoDem(): void {
       // Ngoại tuyến hoặc máy chủ bận: bộ đếm giữ trạng thái ẩn, trang vẫn đọc được bình thường.
     });
   noiTrucTiep((tin) => {
-    if (tin.type === 'online') {
-      dat('online', String(tin.total));
-      o.classList.add('co-so');
-    }
-    document.dispatchEvent(new CustomEvent<TinTrucTiep>(SU_KIEN_TIN, { detail: tin }));
+    dat('online', String(tin.total));
+    o.classList.add('co-so');
   });
 }

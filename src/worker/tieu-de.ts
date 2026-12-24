@@ -10,7 +10,7 @@ export const TIEU_DE_CHUNG: Readonly<Record<string, string>> = {
     'accelerometer=(), autoplay=(), bluetooth=(), camera=(), display-capture=(), encrypted-media=(), geolocation=(), gyroscope=(), hid=(), magnetometer=(), microphone=(), midi=(), payment=(), publickey-credentials-get=(), serial=(), usb=(), xr-spatial-tracking=()',
 };
 
-/** CSP cho phản hồi JSON/ảnh: không tài nguyên nào được nạp. */
+/** CSP cho phản hồi JSON: không tài nguyên nào được nạp. */
 export const CSP_API = "default-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'";
 
 // Không dùng upgrade-insecure-requests: mọi nguồn đều là 'self', và WebKit nâng cả http://localhost nên không kiểm thử được.
@@ -25,21 +25,12 @@ const CHUNG = [
   "base-uri 'none'",
   "form-action 'self'",
 ];
-const KET_NOI = "connect-src 'self' wss://2015.tsumind.com";
 
 /** CSP mọi trang tĩnh: chỉ script cùng nguồn, không nội tuyến, bật Trusted Types. */
 export const CSP_TRANG = [
   ...CHUNG,
   "script-src 'self'",
-  KET_NOI,
+  "connect-src 'self' wss://2015.tsumind.com",
   "require-trusted-types-for 'script'",
   'trusted-types tsu2015',
-].join('; ');
-
-/** CSP riêng `/guestbook/`: thêm Turnstile (bên thứ ba, không cam kết chạy dưới Trusted Types nên trang này không bật). */
-export const CSP_LUU_BUT = [
-  ...CHUNG,
-  "script-src 'self' https://challenges.cloudflare.com",
-  'frame-src https://challenges.cloudflare.com',
-  KET_NOI,
 ].join('; ');
