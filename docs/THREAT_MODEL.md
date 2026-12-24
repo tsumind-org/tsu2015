@@ -20,3 +20,15 @@ trị (ADR-0007).
 - **`npm audit` có thể còn lỗ hổng mức thấp** ở công cụ dựng, không vào bản chạy. Theo dõi qua Dependabot.
 - **`security.txt` chưa ký**: chưa có khoá ký của `security@tsumind.com`.
 - **Lời gửi qua biểu mẫu cũ, nếu có, còn trong CSDL.** Không đường nào đọc được từ ngoài.
+
+## OpenSSF Scorecard
+
+Lượt đầu 24/12/2026: 6.5/10. Mọi mục về mã và chuỗi cung ứng đạt 10. Năm cảnh báo còn mở, không cái nào là lỗ hổng:
+
+| Mục | Vì sao còn | Khi nào hết |
+| --- | --- | --- |
+| Maintained | Repo mới dưới 90 ngày | tự hết khi repo đủ tuổi và còn hoạt động |
+| CII-Best-Practices | Hồ sơ đã soạn, chưa nộp | sau khi nộp `docs/certification/` |
+| Branch-Protection | Chủ dự án chọn quy trình sửa rồi triển khai, không phê duyệt (ADR-0007) | chấp nhận |
+| Code-Review | Dự án một người, không có người duyệt thứ hai | chấp nhận |
+| Fuzzing | Website tĩnh, không có bộ đọc dữ liệu lạ nào đáng fuzz | chấp nhận |
