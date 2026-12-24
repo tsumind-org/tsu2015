@@ -1,7 +1,7 @@
 {
   "name": "tsu2015",
   "private": true,
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Tsu 2015 - các website đồ án thời sinh viên của TsuMIND",
   "type": "module",
   "license": "AGPL-3.0-only",
@@ -43,6 +43,7 @@
     "@playwright/test": "1.66.0",
     "@types/node": "26.6.12",
     "esbuild": "0.28.2",
+    "fast-check": "5.0.1",
     "html-validate": "11.29.0",
     "lighthouse": "13.9.1",
     "parse5": "8.1.1",
