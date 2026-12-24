@@ -39,8 +39,12 @@ Phản hồi trong 2 ngày làm việc, xoá trong 20 ngày.
 
 ## 4. Tài nguyên không còn dùng
 
-Từ v1.1.0, bucket R2 `tsu2015-anh` (trống), widget Turnstile `tsu2015` và secret `TURNSTILE_SECRET` không còn được dùng và không tốn phí. Chủ dự án
-có thể xoá ở Cloudflare Dashboard.
+Widget Turnstile `tsu2015` và secret `TURNSTILE_SECRET` đã xoá ngày 24/12/2026.
+
+Còn bucket R2 `tsu2015-anh`: trống, không Worker nào gắn, không mở công khai, không tốn phí (kiểm 24/12/2026). Agent không được phép xoá bucket; chủ
+dự án xoá ở Cloudflare Dashboard > **Storage & databases** > **R2** > `tsu2015-anh` > **Settings** > **Delete bucket**.
+
+Quay về v1.0.0 thì phải tạo lại cả ba (script triển khai của bản đó tự tạo).
 
 ## 5. Không có trong repo này
 
