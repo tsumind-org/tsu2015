@@ -34,7 +34,7 @@ npm run trien-khai              # từ đúng commit của origin/main, cần ha
 ## 3. Yêu cầu về dữ liệu cá nhân
 
 Yêu cầu tới `privacy@tsumind.com`. Lời đang hiện: xoá khỏi `src/content/luu-but.json` rồi triển khai; lịch sử git vẫn còn bản cũ, nên chỉ đăng lời
-mà người gửi đồng ý cho công khai. Lời gửi qua biểu mẫu cũ: nằm trong bảng `luu_but` của Durable Object, xoá bằng một bước mới ở `LUOC_DO`.
+mà người gửi đồng ý cho công khai. Lời gửi qua biểu mẫu cũ đã xoá ngày 24/12/2026 (bước 3 của `LUOC_DO`).
 Phản hồi trong 2 ngày làm việc, xoá trong 20 ngày.
 
 ## 4. Tài nguyên đã gỡ

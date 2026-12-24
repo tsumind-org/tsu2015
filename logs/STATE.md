@@ -6,7 +6,6 @@
 ## Chờ chủ dự án
 
 1. `[OWNER]` Thử trên thiết bị thật: `docs/NGHIEM_THU.md` mục "Chưa kiểm".
-2. `[OWNER]` Không gấp: quyết định có xoá lời gửi qua biểu mẫu cũ không (ADR-0007).
 
 ## Hàng đợi task (làm từ trên xuống)
 
@@ -24,6 +23,7 @@
 
 ## Đã hoàn thành (mới nhất trên cùng)
 
+- 24/12/2026 - Xoá lời gửi qua biểu mẫu lưu bút cũ khỏi CSDL (agent-tsu2015)
 - 24/12/2026 - Bật ruleset `main-protection` (chủ dự án chạy lệnh): PR + CI xanh, 0 người duyệt. Đề xuất cho bộ quy ước: `XD-0092` (agent-tsu2015)
 - 24/12/2026 - v1.1.1: bỏ khỏi website các ghi chú giải thích việc thay, gỡ nội dung; lý do chỉ còn ở `docs/CONTENT_MAP.md`. Ghi công ảnh CC giữ nguyên (agent-tsu2015)
 - 24/12/2026 - v1.1.0: gỡ quản trị, phê duyệt, Turnstile, R2 theo quyết định của chủ dự án (agent-tsu2015)
