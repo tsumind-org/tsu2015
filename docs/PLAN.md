@@ -4,9 +4,9 @@
 
 > Từ 24/12/2026 (ADR-0007): không có trang quản trị, Access, Turnstile, R2 hay biểu mẫu lưu bút. Các mục P3, P5, P6 về những phần đó giữ lại làm lịch sử.
 
-> Mẫu theo `.standards/docs/AGENT_PROTOCOL.md` mục 4.2. **Một Phase mỗi ngữ cảnh**: xong Phase -> đánh `[x]` -> cập nhật
-> `logs/STATE.md` -> commit (+ push/PR khi đã có remote) -> phiếu bàn giao -> AKB -> DỪNG, báo một dòng
-> `✅ Phase <id> xong. Gõ /clear rồi "tiếp" để sang Phase <id kế>.` Kiến trúc: `docs/adr/ADR-0001-kien-truc-tsu2015.md`.
+> Mẫu theo `.standards/docs/AGENT_PROTOCOL.md` mục 4.2. **Làm từng Phase**: xong Phase -> đánh `[x]` -> cập nhật
+> `logs/STATE.md` -> commit (+ push/PR khi đã có remote) -> phiếu bàn giao -> AKB -> báo một dòng
+> `✅ Phase <id> xong, sang Phase <id kế>.` rồi làm tiếp. Kiến trúc: `docs/adr/ADR-0001-kien-truc-tsu2015.md`.
 
 - **Mục tiêu**: biến 3 website học sinh/sinh viên năm 2015 (Cáp treo Núi Cấm, Kỷ niệm 20/11, Núi Cấm THK5) thành
   **"Tsu 2015" - bảo tàng số** tại `https://2015.tsumind.com`: giữ đúng giao diện năm 2015, chạy chính xác trên mọi

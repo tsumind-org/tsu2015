@@ -43,7 +43,7 @@ xuất tại repo `tsudev-standards` theo `.standards/docs/SYNC.md` mục 1.
   assets + Hono) + Durable Object (SQLite, ADR-0006) cho bộ đếm; tìm kiếm tự viết (ADR-0004); nội dung trong mã nguồn (ADR-0007). Lý do: `docs/adr/ADR-0001-kien-truc-tsu2015.md`.
 - **Tên miền**: `https://2015.tsumind.com` (không có staging, xem `docs/HA_TANG.md` mục 5). **Repo**: `tsumind-org/tsu2015` (Public từ khi chủ dự án đổi, AGPL-3.0-only, ADR-0005).
 - **Nền tảng theo giai đoạn**: chỉ website. **Website sản phẩm**: chính nó (`docs/ARCHITECTURE.md`).
-- **Kế hoạch theo Phase**: `docs/PLAN.md` - MỘT Phase mỗi ngữ cảnh, xong thì bàn giao và DỪNG.
+- **Kế hoạch theo Phase**: `docs/PLAN.md` - làm từng Phase, xong thì ghi vào tệp rồi làm tiếp Phase kế.
 
 ### B.2. Chạy trong 5 phút
 
